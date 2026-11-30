@@ -1,630 +1,202 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-MX">
 <head><script>if(location.hostname==="nojstudio.github.io"){location.replace("https://nojstudio.mx"+location.pathname.replace(/^\/nojstudio/,"")+location.search+location.hash)}</script>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>No'j Web — Diseño y Desarrollo de Sitios Web | No'j Studio</title>
-<meta name="description" content="Diseño y desarrollo de sitios web a medida en Ciudad de México. Landings, e-commerce, sitios institucionales. Esta página la diseñamos nosotros.">
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=Playfair+Display:ital,wght@0,500;1,500&family=Space+Grotesk:wght@400;600&family=Cormorant+Garamond:wght@500&family=JetBrains+Mono:wght@400;500&family=Archivo:wght@400;700;900&display=swap" rel="stylesheet">
-<style>
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{
-  --black:#0a0a0a;--white:#f4f2ed;--gray:#777;--dim:rgba(255,255,255,0.45);
-  --accent:#6fbdaa;--accent2:#c8b89a;
-  --v:#84b4c9;
-  --line:rgba(255,255,255,0.07)
-}
-html{scroll-behavior:smooth}
-body{background:var(--black);color:var(--white);font-family:'DM Sans',sans-serif;font-weight:300;overflow-x:hidden}
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sitios web · No&#x27;j Studio</title>
+<meta name="description" content="Diseño y desarrollo de sitios web a la medida en Ciudad de México. Landings, tiendas en línea y sitios institucionales.">
+<link rel="canonical" href="https://nojstudio.mx/web">
 
-/* NAV */
-body>nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:1.1rem 3rem;background:rgba(10,10,10,0.95);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.nav-brand{display:flex;align-items:center;gap:0.8rem;text-decoration:none}
-.nav-wordmark{font-family:'Bebas Neue',sans-serif;font-size:1.15rem;letter-spacing:0.18em;color:var(--white)}
-.nav-vertical{font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--v);border-left:1px solid var(--line);padding-left:0.8rem;margin-left:0.2rem}
-.nav-links{display:flex;align-items:center;gap:2rem;list-style:none}
-.nav-links a{color:var(--gray);text-decoration:none;font-size:0.74rem;letter-spacing:0.12em;text-transform:uppercase;transition:color 0.2s}
-.nav-links a:hover{color:var(--white)}
-.nav-cta{background:var(--v)!important;color:var(--black)!important;padding:0.5rem 1.3rem;font-weight:500!important;letter-spacing:0.1em!important}
-#header-spacer{height:62px}
-
-/* BUTTONS */
-.btn{display:inline-flex;align-items:center;gap:0.7rem;padding:1rem 2rem;font-family:'DM Sans',sans-serif;font-size:0.8rem;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;text-decoration:none;cursor:pointer;border:none;transition:all 0.25s}
-.btn-v{background:var(--v);color:var(--black)}.btn-v:hover{background:#a3c8d8;transform:translateY(-2px)}
-.btn-outline{background:transparent;color:var(--white);border:1px solid rgba(255,255,255,0.2)}.btn-outline:hover{border-color:var(--v);color:var(--v)}
-.btn-dark{background:var(--black);color:var(--white)}.btn-dark:hover{background:#222}
-.btn-border-dark{background:transparent;color:var(--black);border:1px solid rgba(0,0,0,0.25)}.btn-border-dark:hover{background:var(--black);color:var(--white)}
-
-/* SECTIONS */
-section{padding:7rem 3rem}
-.s-label{display:flex;align-items:center;gap:1rem;font-size:0.68rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--v);margin-bottom:0.9rem}
-.s-label::before{content:'';width:2rem;height:1px;background:var(--v)}
-.s-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.8rem,5.5vw,5rem);letter-spacing:0.03em;line-height:0.95;margin-bottom:3rem}
-.divider{width:100%;height:1px;background:var(--line)}
-
-/* HERO */
-.hero{min-height:100vh;display:grid;grid-template-rows:1fr auto;padding:5rem 3rem;position:relative;overflow:hidden}
-.hero-glow{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 55% 45% at 72% 28%,rgba(132,180,201,0.09) 0%,transparent 60%),radial-gradient(ellipse 35% 50% at 15% 80%,rgba(132,180,201,0.04) 0%,transparent 55%)}
-.hero-watermark{position:absolute;right:-5%;top:50%;transform:translateY(-50%);width:50vw;opacity:0.025;pointer-events:none}
-.hero-content{display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:2rem;position:relative}
-.hero-eyebrow{display:flex;align-items:center;gap:1rem;font-size:0.7rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--v);margin-bottom:1.4rem;animation:fadeUp 0.8s ease 0.2s both}
-.hero-eyebrow::before{content:'';width:2.5rem;height:1px;background:var(--v)}
-.hero-h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(4.2rem,10vw,9.5rem);line-height:0.88;letter-spacing:0.015em;max-width:78vw;animation:fadeUp 0.8s ease 0.35s both}
-.hero-h1 em{font-style:normal;color:var(--v)}
-.hero-foot{display:flex;align-items:flex-end;justify-content:space-between;position:relative;animation:fadeUp 0.8s ease 0.5s both;gap:2rem}
-.hero-tagline{font-size:0.95rem;color:var(--dim);font-style:italic;line-height:1.65;max-width:340px}
-.hero-tagline small{display:block;font-size:0.7rem;font-style:normal;color:rgba(255,255,255,0.2);letter-spacing:0.06em;margin-top:0.5rem}
-.hero-scroll{position:absolute;bottom:-2.5rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:0.5rem;color:rgba(255,255,255,0.2);font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase}
-.scroll-bar{width:1px;height:44px;background:linear-gradient(to bottom,rgba(255,255,255,0.3),transparent);animation:pulse 2s ease-in-out infinite}
-
-/* META */
-.meta{background:#0d0d0d;padding:5rem 3rem;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.meta-inner{max-width:1400px;margin:0 auto;display:grid;grid-template-columns:auto 1fr auto;gap:3rem;align-items:center}
-.meta-mark{font-family:'Bebas Neue',sans-serif;font-size:5rem;color:var(--v);line-height:1;letter-spacing:0.02em}
-.meta-text{font-size:1.15rem;line-height:1.55;color:var(--white);max-width:640px}
-.meta-text em{font-style:italic;color:var(--v)}
-.meta-text small{display:block;font-size:0.72rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--gray);margin-top:0.8rem;font-style:normal}
-.meta-arrow{font-family:'Bebas Neue',sans-serif;font-size:2.4rem;color:var(--v);letter-spacing:0.04em;text-decoration:none;display:flex;align-items:center;gap:0.6rem;transition:gap 0.25s}
-.meta-arrow:hover{gap:1.2rem}
-
-/* SPEC GRID */
-.spec-grid{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);gap:1px;background:var(--line)}
-.spec{background:var(--black);padding:2.8rem 2.2rem;position:relative;overflow:hidden;transition:background 0.3s}.spec:hover{background:#111}
-.spec::after{content:'';position:absolute;bottom:0;left:0;width:0;height:2px;background:var(--v);transition:width 0.4s}.spec:hover::after{width:100%}
-.spec-num{font-family:'Bebas Neue',sans-serif;font-size:2.8rem;color:rgba(255,255,255,0.04);line-height:1;margin-bottom:1rem}
-.spec-icon{font-size:1.4rem;margin-bottom:1rem;display:block;color:var(--v)}
-.spec-name{font-family:'Bebas Neue',sans-serif;font-size:1.3rem;letter-spacing:0.06em;margin-bottom:0.7rem}
-.spec-desc{font-size:0.8rem;color:var(--gray);line-height:1.8}
-.spec-tag{display:inline-block;margin-top:1.2rem;font-size:0.6rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--v);border:1px solid rgba(132,180,201,0.3);padding:0.28rem 0.7rem}
-
-/* PROCESS */
-.proceso-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:3rem}
-.step{background:var(--black);padding:2.5rem 2rem;position:relative;transition:background 0.3s}.step:hover{background:#0f0f0f}
-.step-n{font-family:'Bebas Neue',sans-serif;font-size:4rem;color:rgba(255,255,255,0.04);line-height:1;position:absolute;top:1.2rem;right:1.5rem}
-.step-title{font-family:'Bebas Neue',sans-serif;font-size:1.2rem;letter-spacing:0.05em;color:var(--v);margin-bottom:0.7rem;margin-top:0.5rem}
-.step-desc{font-size:0.78rem;color:var(--gray);line-height:1.8}
-
-/* PRICING */
-.pricing-section{background:#070707;padding:7rem 3rem}
-.pricing-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-bottom:1px}
-.plan{background:#0a0a0a;padding:2.8rem 2rem;position:relative;overflow:hidden;transition:background 0.3s;display:flex;flex-direction:column}
-.plan:hover{background:#0f0f0f}
-.plan::after{content:'';position:absolute;top:0;left:0;width:3px;height:0;background:var(--v);transition:height 0.5s}.plan:hover::after{height:100%}
-.plan.featured{background:#0d1519;border-top:2px solid var(--v)}.plan.featured::after{display:none}
-.plan-badge{display:inline-block;font-size:0.56rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--black);background:var(--v);padding:0.28rem 0.7rem;margin-bottom:1.4rem;align-self:flex-start}
-.plan-name{font-family:'Bebas Neue',sans-serif;font-size:1.6rem;letter-spacing:0.06em;color:var(--white);margin-bottom:0.4rem}
-.plan-tagline{font-size:0.75rem;color:var(--gray);margin-bottom:2rem;line-height:1.5}
-.plan-price-mxn{font-family:'Bebas Neue',sans-serif;font-size:3rem;letter-spacing:0.02em;line-height:1;color:var(--white)}
-.plan-price-mxn sup{font-size:1.1rem;vertical-align:super;color:var(--v);font-family:'DM Sans',sans-serif;font-weight:400}
-.plan-price-usd{font-size:0.72rem;color:var(--gray);letter-spacing:0.1em;margin-top:0.3rem;margin-bottom:2rem}
-.plan-divider{width:100%;height:1px;background:var(--line);margin:1.2rem 0}
-.plan-features{list-style:none;flex:1}
-.plan-features li{font-size:0.78rem;color:rgba(255,255,255,0.55);line-height:1.6;padding:0.4rem 0;border-bottom:1px solid rgba(255,255,255,0.04);display:flex;align-items:flex-start;gap:0.6rem}
-.plan-features li::before{content:'◆';font-size:0.45rem;color:var(--v);flex-shrink:0;margin-top:0.38rem}
-.plan-features li.dim::before{content:'○';color:rgba(255,255,255,0.15)}
-.plan-features li.dim{color:rgba(255,255,255,0.2)}
-.plan-cta{margin-top:2rem;display:block;padding:0.85rem 1.4rem;font-family:'DM Sans',sans-serif;font-size:0.72rem;font-weight:500;letter-spacing:0.14em;text-transform:uppercase;text-align:center;text-decoration:none;border:1px solid rgba(255,255,255,0.12);color:var(--white);transition:all 0.25s;cursor:pointer;background:transparent}
-.plan-cta:hover{border-color:var(--v);color:var(--v)}
-.plan.featured .plan-cta{background:var(--v);color:var(--black);border-color:var(--v)}
-.plan.featured .plan-cta:hover{background:#a3c8d8}
-.maint-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-top:none}
-.maint{background:#0a0a0a;padding:2.2rem 2.4rem;display:grid;grid-template-columns:1fr auto;gap:1.5rem;align-items:center;transition:background 0.3s}.maint:hover{background:#0f0f0f}
-.maint-label{font-size:0.6rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--v);margin-bottom:0.4rem}
-.maint-name{font-family:'Bebas Neue',sans-serif;font-size:1.3rem;letter-spacing:0.05em;margin-bottom:0.5rem}
-.maint-desc{font-size:0.75rem;color:var(--gray);line-height:1.65}
-.maint-price{text-align:right;flex-shrink:0}
-.maint-price-mxn{font-family:'Bebas Neue',sans-serif;font-size:2.2rem;color:var(--white);line-height:1;white-space:nowrap}
-.maint-price-mxn sup{font-size:0.85rem;vertical-align:super;color:var(--v);font-family:'DM Sans',sans-serif;font-weight:400}
-.maint-price-usd{font-size:0.65rem;color:var(--gray);letter-spacing:0.1em;margin-top:0.2rem}
-.pricing-note{font-size:0.72rem;color:rgba(255,255,255,0.2);margin-top:2rem;text-align:center;letter-spacing:0.06em}
-
-/* PORTAFOLIO */
-.port-section{background:#070707}
-.port-grid{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:140px;gap:3px;margin-top:3rem}
-.mock{background:#111;position:relative;overflow:hidden;display:flex;flex-direction:column;border:1px solid var(--line)}
-.mock.wide{grid-column:span 4;grid-row:span 4}
-.mock.tall{grid-column:span 2;grid-row:span 4}
-.mock.med{grid-column:span 3;grid-row:span 3}
-.mock.sml{grid-column:span 2;grid-row:span 2}
-.bc{background:#1a1a1a;display:flex;align-items:center;gap:0.4rem;padding:0.5rem 0.7rem;border-bottom:1px solid rgba(255,255,255,0.05);flex-shrink:0}
-.bc-dot{width:9px;height:9px;border-radius:50%;background:#2a2a2a}
-.bc-url{margin-left:0.5rem;font-family:'JetBrains Mono',monospace;font-size:0.6rem;color:rgba(255,255,255,0.35);letter-spacing:0.04em}
-.bc-pad{flex:1}
-.mock-body{flex:1;overflow:hidden;position:relative}
-.mock-label{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(to top,rgba(10,10,10,0.95),transparent);padding:1.2rem;display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;opacity:0;transition:opacity 0.3s;z-index:10}
-.mock:hover .mock-label{opacity:1}
-.mock-name{font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:0.08em;color:var(--white)}
-.mock-tag{font-size:0.58rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--v);border:1px solid rgba(132,180,201,0.3);padding:0.24rem 0.55rem;white-space:nowrap}
-
-/* MOCKUP CSS */
-.m-mole{background:#1b1410;color:#e8dfd0;font-family:'Cormorant Garamond',serif;padding:2rem;display:flex;flex-direction:column;justify-content:space-between;height:100%}
-.m-mole-top{display:flex;justify-content:space-between;align-items:center;font-size:0.55rem;letter-spacing:0.3em;text-transform:uppercase;color:#9a8466}
-.m-mole-h{font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(2rem,4vw,3.8rem);line-height:0.95;color:#e8dfd0;font-weight:500;margin:0.6rem 0}
-.m-mole-h span{display:block;font-style:normal;color:#b8915c}
-.m-mole-sub{font-size:0.78rem;color:rgba(232,223,208,0.55);max-width:280px;line-height:1.55;font-family:'DM Sans',sans-serif;font-weight:300}
-.m-mole-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:1rem}
-.m-mole-btn{font-size:0.55rem;letter-spacing:0.2em;text-transform:uppercase;color:#1b1410;background:#b8915c;padding:0.55rem 1rem;font-family:'DM Sans',sans-serif}
-.m-mole-rule{display:flex;gap:1.2rem;font-size:0.55rem;letter-spacing:0.18em;color:rgba(232,223,208,0.4);font-family:'DM Sans',sans-serif;text-transform:uppercase}
-.m-vertice{background:#f5f3ee;color:#1a1a1a;padding:1.6rem;display:flex;flex-direction:column;gap:1rem;height:100%;font-family:'DM Sans',sans-serif}
-.m-vertice-top{display:flex;justify-content:space-between;align-items:center;font-size:0.55rem;letter-spacing:0.3em;text-transform:uppercase;color:#1a1a1a}
-.m-vertice-top b{font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:0.18em;font-weight:400}
-.m-vertice-h{font-family:'Playfair Display',serif;font-size:clamp(1.5rem,3vw,2.6rem);line-height:1;font-weight:500;letter-spacing:-0.01em}
-.m-vertice-h em{font-style:italic;color:#7a6a4f}
-.m-vertice-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:0.5rem;flex:1;min-height:60px}
-.m-vertice-img{background:linear-gradient(135deg,#9aa298,#c5b89f);position:relative;overflow:hidden}
-.m-vertice-img::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 30% 70%,rgba(255,255,255,0.3),transparent 60%)}
-.m-vertice-img2{background:linear-gradient(160deg,#3d4a3a,#7a8c75)}
-.m-vertice-foot{display:flex;justify-content:space-between;align-items:center;font-size:0.6rem;color:#6a6a6a}
-.m-vertice-foot b{color:#1a1a1a;font-weight:500}
-.m-sur{background:#241910;color:#f0e6d6;padding:1.4rem 1.6rem;height:100%;display:grid;grid-template-rows:auto 1fr auto;font-family:'DM Sans',sans-serif;gap:1rem;position:relative;overflow:hidden}
-.m-sur::before{content:'';position:absolute;right:-20%;top:-10%;width:60%;height:80%;background:radial-gradient(circle,rgba(214,162,99,0.18),transparent 65%);pointer-events:none}
-.m-sur-top{display:flex;justify-content:space-between;align-items:center;font-size:0.5rem;letter-spacing:0.3em;text-transform:uppercase;color:#d6a263;position:relative}
-.m-sur-top b{font-family:'Archivo',sans-serif;font-weight:900;font-size:0.85rem;letter-spacing:-0.02em;color:#f0e6d6;text-transform:uppercase}
-.m-sur-h{font-family:'Archivo',sans-serif;font-weight:900;font-size:clamp(2rem,4.5vw,3.6rem);line-height:0.9;letter-spacing:-0.03em;text-transform:uppercase;position:relative}
-.m-sur-h em{font-style:italic;font-weight:400;color:#d6a263;font-family:'Playfair Display',serif;text-transform:none;letter-spacing:0}
-.m-sur-foot{display:flex;gap:0.5rem;position:relative}
-.m-sur-chip{font-size:0.5rem;letter-spacing:0.2em;text-transform:uppercase;color:#f0e6d6;border:1px solid rgba(240,230,214,0.25);padding:0.32rem 0.7rem;border-radius:99px}
-.m-sur-chip.fill{background:#d6a263;color:#241910;border-color:#d6a263}
-.m-lumen{background:#0a0a0a;color:#f4f2ed;padding:1.4rem;display:grid;grid-template-rows:auto 1fr;gap:1rem;height:100%;font-family:'DM Sans',sans-serif}
-.m-lumen-top{display:flex;justify-content:space-between;align-items:center;font-size:0.55rem;letter-spacing:0.32em;text-transform:uppercase;color:rgba(244,242,237,0.4)}
-.m-lumen-top b{color:#f4f2ed;font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:0.18em;font-weight:400}
-.m-lumen-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0.3rem;min-height:60px}
-.m-lumen-cell{position:relative;overflow:hidden}
-.m-lumen-cell:nth-child(1){background:linear-gradient(135deg,#6b3a30,#a86a52)}
-.m-lumen-cell:nth-child(2){background:linear-gradient(170deg,#2a2a2a,#5a5a5a);grid-row:span 2}
-.m-lumen-cell:nth-child(3){background:linear-gradient(120deg,#4a4030,#7a6a52)}
-.m-lumen-cell:nth-child(4){background:linear-gradient(160deg,#1a2a3a,#3a4a5a)}
-.m-lumen-cell:nth-child(5){background:linear-gradient(140deg,#3a2a4a,#6a4a6a)}
-.m-lumen-cap{position:absolute;bottom:0.4rem;left:0.5rem;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:0.6rem;color:rgba(255,255,255,0.85)}
-.m-tlali{background:#e8e4dc;color:#2a2a26;padding:1.6rem;height:100%;display:grid;grid-template-rows:auto 1fr auto;gap:0.9rem;font-family:'DM Sans',sans-serif}
-.m-tlali-top{display:flex;justify-content:space-between;align-items:center;font-size:0.55rem;letter-spacing:0.3em;text-transform:uppercase;color:#7a8068}
-.m-tlali-top b{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.2rem;letter-spacing:0;font-weight:500;color:#2a2a26;text-transform:none}
-.m-tlali-mid{display:grid;grid-template-columns:1fr 1.2fr;gap:1rem;align-items:center}
-.m-tlali-bottle{background:linear-gradient(170deg,#a8b09a 0%,#d4c8a8 60%,#b8a888 100%);aspect-ratio:1;position:relative;border-radius:50% 50% 48% 52% / 50%;display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-style:italic;color:rgba(42,42,38,0.5);font-size:0.7rem;letter-spacing:0.12em}
-.m-tlali-bottle::after{content:'';position:absolute;inset:18%;border-radius:50%;background:radial-gradient(circle at 30% 30%,rgba(255,255,255,0.4),transparent 50%)}
-.m-tlali-copy h3{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(1.4rem,3vw,2.3rem);line-height:1;font-weight:500;color:#2a2a26;margin-bottom:0.5rem}
-.m-tlali-copy p{font-size:0.66rem;line-height:1.5;color:#5a5a52}
-.m-tlali-foot{display:flex;justify-content:space-between;align-items:center}
-.m-tlali-price{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-style:italic;color:#2a2a26}
-.m-tlali-btn{background:#2a2a26;color:#e8e4dc;font-size:0.55rem;letter-spacing:0.22em;text-transform:uppercase;padding:0.55rem 1rem}
-.m-pivot{background:#0c1014;color:#e0e6ed;padding:1.4rem 1.6rem;height:100%;display:grid;grid-template-rows:auto 1fr auto;gap:0.9rem;font-family:'Space Grotesk',sans-serif;position:relative;overflow:hidden}
-.m-pivot::before{content:'';position:absolute;left:50%;top:60%;width:140%;height:200%;background:radial-gradient(circle,rgba(120,180,255,0.08),transparent 50%);transform:translateX(-50%);pointer-events:none}
-.m-pivot-top{display:flex;justify-content:space-between;align-items:center;position:relative}
-.m-pivot-top b{font-weight:600;letter-spacing:-0.02em;font-size:0.95rem}
-.m-pivot-top b::before{content:'';display:inline-block;width:8px;height:8px;background:#78b4ff;border-radius:50%;margin-right:0.4rem;vertical-align:middle}
-.m-pivot-nav{display:flex;gap:0.8rem;font-size:0.58rem;color:rgba(224,230,237,0.5)}
-.m-pivot-mid{position:relative;display:flex;flex-direction:column;justify-content:center;gap:0.7rem}
-.m-pivot-pill{align-self:flex-start;font-size:0.5rem;letter-spacing:0.18em;text-transform:uppercase;color:#78b4ff;background:rgba(120,180,255,0.1);border:1px solid rgba(120,180,255,0.25);padding:0.3rem 0.7rem;border-radius:99px}
-.m-pivot-h{font-weight:600;letter-spacing:-0.035em;font-size:clamp(1.4rem,3.2vw,2.4rem);line-height:0.95;color:#fff}
-.m-pivot-h span{background:linear-gradient(90deg,#78b4ff,#b8d4ff);-webkit-background-clip:text;background-clip:text;color:transparent}
-.m-pivot-sub{font-size:0.66rem;color:rgba(224,230,237,0.55);max-width:230px;line-height:1.55}
-.m-pivot-foot{display:flex;gap:0.5rem;align-items:center}
-.m-pivot-btn{background:#fff;color:#0c1014;font-size:0.55rem;letter-spacing:0.04em;font-weight:600;padding:0.55rem 0.9rem;border-radius:6px}
-.m-pivot-btn2{font-size:0.55rem;letter-spacing:0.04em;color:rgba(224,230,237,0.7);padding:0.55rem 0.4rem}
-.m-pivot-btn2::after{content:'→';margin-left:0.25rem}
-.m-vertex{background:#0a1d1a;color:#f0fff8;padding:1.6rem;height:100%;display:flex;flex-direction:column;justify-content:space-between;font-family:'Archivo',sans-serif;position:relative;overflow:hidden}
-.m-vertex::before{content:'';position:absolute;right:-30%;top:-30%;width:120%;height:120%;background:conic-gradient(from 180deg at 50% 50%,transparent,rgba(212,255,84,0.12),transparent 30%);pointer-events:none}
-.m-vertex-top{display:flex;justify-content:space-between;align-items:center;font-size:0.5rem;letter-spacing:0.3em;text-transform:uppercase;color:#d4ff54;position:relative}
-.m-vertex-top b{font-weight:900;font-size:0.95rem;letter-spacing:-0.04em;color:#f0fff8;text-transform:uppercase;font-style:italic}
-.m-vertex-h{font-weight:900;font-size:clamp(1.6rem,4vw,3rem);line-height:0.85;letter-spacing:-0.04em;text-transform:uppercase;font-style:italic;position:relative}
-.m-vertex-h span{color:#d4ff54}
-.m-vertex-foot{display:flex;gap:0.4rem;flex-wrap:wrap;position:relative}
-.m-vertex-stat{font-size:0.55rem;letter-spacing:0.06em;color:#f0fff8;border:1px solid rgba(240,255,248,0.2);padding:0.32rem 0.6rem}
-.m-vertex-stat b{color:#d4ff54;font-weight:900;margin-right:0.3rem}
-.m-vertex-btn{background:#d4ff54;color:#0a1d1a;padding:0.55rem 0.9rem;font-size:0.55rem;letter-spacing:0.18em;text-transform:uppercase;font-weight:700;align-self:flex-start}
-.m-aranxa{background:#1a1612;color:#f4ece0;height:100%;display:grid;grid-template-rows:auto 1fr;font-family:'DM Sans',sans-serif}
-.m-aranxa-top{padding:1rem 1.4rem;display:flex;justify-content:space-between;align-items:center;font-size:0.55rem;letter-spacing:0.3em;text-transform:uppercase;color:rgba(244,236,224,0.45);border-bottom:1px solid rgba(244,236,224,0.08)}
-.m-aranxa-top b{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;font-size:1.05rem;letter-spacing:0;color:#f4ece0;text-transform:none}
-.m-aranxa-grid{display:grid;grid-template-columns:1.3fr 1fr;overflow:hidden}
-.m-aranxa-img{background:linear-gradient(165deg,#3d2820 0%,#7a5040 50%,#a8765a 100%);position:relative;overflow:hidden}
-.m-aranxa-img::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 70% 30%,rgba(255,220,180,0.25),transparent 55%)}
-.m-aranxa-side{padding:1.2rem;display:flex;flex-direction:column;justify-content:space-between}
-.m-aranxa-side h3{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(1.4rem,3vw,2.3rem);line-height:1;font-weight:500;color:#f4ece0;margin-bottom:0.4rem}
-.m-aranxa-side h3 span{display:block;font-style:normal;font-family:'DM Sans',sans-serif;font-size:0.55rem;letter-spacing:0.3em;text-transform:uppercase;color:#a8765a;margin-top:0.6rem;font-weight:300}
-.m-aranxa-side p{font-size:0.66rem;color:rgba(244,236,224,0.55);line-height:1.55}
-.m-aranxa-side small{font-size:0.55rem;letter-spacing:0.18em;text-transform:uppercase;color:rgba(244,236,224,0.4)}
-.m-mantra{background:#f0e8db;color:#3a3328;padding:1.4rem 1.6rem;height:100%;display:grid;grid-template-rows:auto 1fr auto;gap:0.8rem;font-family:'DM Sans',sans-serif;position:relative;overflow:hidden}
-.m-mantra::before{content:'';position:absolute;right:-30%;bottom:-30%;width:80%;height:80%;border-radius:50%;background:radial-gradient(circle,rgba(192,128,80,0.12),transparent 65%);pointer-events:none}
-.m-mantra-top{display:flex;justify-content:space-between;align-items:center;font-size:0.55rem;letter-spacing:0.3em;text-transform:uppercase;color:#8a7458;position:relative}
-.m-mantra-top b{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.15rem;letter-spacing:0;font-weight:500;color:#3a3328;text-transform:none}
-.m-mantra-h{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(1.6rem,3.4vw,2.8rem);line-height:0.95;font-weight:500;color:#3a3328;position:relative}
-.m-mantra-h em{font-style:normal;color:#c08050;font-family:'DM Sans',sans-serif;text-transform:uppercase;font-weight:400;font-size:0.5em;letter-spacing:0.2em;display:block;margin-top:0.5rem}
-.m-mantra-foot{display:flex;justify-content:space-between;align-items:center;position:relative;font-size:0.6rem;color:#6a5f4a}
-.m-mantra-foot b{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:0.85rem;color:#3a3328;font-weight:500}
-.m-code{background:#0e0e0e;color:#d4d4d4;padding:1.3rem 1.5rem;height:100%;display:grid;grid-template-rows:auto 1fr;gap:0.8rem;font-family:'JetBrains Mono',monospace;font-size:0.62rem;line-height:1.65}
-.m-code-top{display:flex;gap:1rem;font-size:0.55rem;color:rgba(212,212,212,0.4);text-transform:lowercase}
-.m-code-top b{color:#84b4c9;font-weight:500}
-.m-code-top span.act{color:#fff;border-bottom:1px solid #84b4c9;padding-bottom:0.15rem}
-.m-code-body .kw{color:#c586c0}.m-code-body .fn{color:#dcdcaa}.m-code-body .str{color:#ce9178}.m-code-body .com{color:#6a9955;font-style:italic}.m-code-body .var{color:#9cdcfe}.m-code-body .num{color:#b5cea8}
-
-/* CONTACT */
-.contact-section{background:var(--white);color:var(--black);padding:8rem 3rem}
-.contact-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1.1fr;gap:6rem;align-items:start}
-.contact-left .s-label{color:rgba(0,0,0,0.35)}.contact-left .s-label::before{background:rgba(0,0,0,0.2)}
-.contact-left .s-title{color:var(--black);font-size:clamp(2.2rem,4.5vw,3.8rem);margin-bottom:1.5rem}
-.contact-sub{font-size:0.9rem;color:#666;line-height:1.8;margin-bottom:3rem;max-width:360px}
-.contact-channels{display:flex;flex-direction:column;gap:0}
-.channel{display:flex;align-items:center;gap:1.2rem;padding:1.1rem 0;border-bottom:1px solid rgba(0,0,0,0.08);text-decoration:none;transition:all 0.2s;color:var(--black)}
-.channel:hover{padding-left:0.5rem}
-.channel-icon{width:38px;height:38px;border:1px solid rgba(0,0,0,0.12);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all 0.2s}
-.channel:hover .channel-icon{background:var(--black);color:var(--white);border-color:var(--black)}
-.channel-info{flex:1}
-.channel-label{font-size:0.58rem;letter-spacing:0.22em;text-transform:uppercase;color:#aaa;margin-bottom:0.15rem}
-.channel-val{font-size:0.88rem;font-weight:500}
-.channel-arrow{font-size:0.8rem;color:#aaa;transition:all 0.2s}.channel:hover .channel-arrow{color:var(--black);transform:translateX(4px)}
-.contact-form{background:var(--black);padding:2.8rem;position:relative;overflow:hidden}
-.contact-form::before{content:'';position:absolute;right:-30%;top:-30%;width:80%;height:80%;background:radial-gradient(circle,rgba(132,180,201,0.06),transparent 60%);pointer-events:none}
-.form-title{font-family:'Bebas Neue',sans-serif;font-size:1.6rem;letter-spacing:0.06em;color:var(--white);margin-bottom:0.4rem}
-.form-sub{font-size:0.73rem;color:var(--gray);margin-bottom:2rem;line-height:1.6}
-.form-row{margin-bottom:1.3rem;position:relative}
-.form-row label{display:block;font-size:0.58rem;letter-spacing:0.2em;text-transform:uppercase;color:rgba(255,255,255,0.35);margin-bottom:0.5rem}
-.form-row input,.form-row select,.form-row textarea{width:100%;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);color:var(--white);font-family:'DM Sans',sans-serif;font-size:0.84rem;font-weight:300;padding:0.85rem 1rem;outline:none;transition:border-color 0.2s;-webkit-appearance:none;appearance:none;border-radius:0}
-.form-row input:focus,.form-row select:focus,.form-row textarea:focus{border-color:var(--v)}
-.form-row select{cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23777' stroke-width='1.5' fill='none' stroke-linecap='square'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 1rem center}
-.form-row select option{background:#1a1a1a;color:var(--white)}
-.form-row textarea{resize:none;height:90px;line-height:1.6}
-.form-2col{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
-.form-submit{width:100%;padding:1rem 1.5rem;background:var(--v);color:var(--black);font-family:'DM Sans',sans-serif;font-size:0.78rem;font-weight:500;letter-spacing:0.14em;text-transform:uppercase;border:none;cursor:pointer;transition:all 0.25s;display:flex;align-items:center;justify-content:center;gap:0.7rem;margin-top:0.5rem}
-.form-submit:hover{background:#a3c8d8;transform:translateY(-2px)}
-.form-note{font-size:0.65rem;color:rgba(255,255,255,0.2);text-align:center;margin-top:1rem;line-height:1.6}
-
-/* FOOTER */
-footer{background:var(--black);padding:2rem 3rem;display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line)}
-.footer-brand{display:flex;align-items:center;gap:0.7rem;text-decoration:none}
-.footer-wordmark{font-family:'Bebas Neue',sans-serif;font-size:0.95rem;letter-spacing:0.16em;color:var(--gray)}
-.footer-copy{font-size:0.68rem;color:rgba(255,255,255,0.15);letter-spacing:0.08em}
-.footer-nav{display:flex;gap:1.5rem}
-.footer-nav a{font-size:0.68rem;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.2);text-decoration:none;transition:color 0.2s}.footer-nav a:hover{color:var(--v)}
-
-@keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
-@keyframes pulse{0%,100%{opacity:.3}50%{opacity:1}}
-
-@media(max-width:1100px){.pricing-grid{grid-template-columns:repeat(2,1fr)}.contact-inner{grid-template-columns:1fr;gap:3rem}}
-@media(max-width:980px){.port-grid{grid-template-columns:repeat(4,1fr);grid-auto-rows:130px}.mock.wide{grid-column:span 4;grid-row:span 4}.mock.tall{grid-column:span 2;grid-row:span 3}.mock.med{grid-column:span 2;grid-row:span 3}.mock.sml{grid-column:span 2;grid-row:span 2}.meta-inner{grid-template-columns:1fr;gap:1.5rem}.meta-mark{font-size:3.5rem}.maint-grid{grid-template-columns:1fr}}
-@media(max-width:768px){nav{padding:1rem 1.5rem}.nav-links{display:none}section{padding:5rem 1.5rem}.hero{padding:5rem 1.5rem 4rem}.hero-h1{font-size:clamp(3.5rem,14vw,6rem);max-width:100%}.hero-foot{flex-direction:column;gap:2rem;align-items:flex-start}.spec-grid{grid-template-columns:1fr}.proceso-steps{grid-template-columns:1fr 1fr}.port-grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:110px}.mock.wide,.mock.tall,.mock.med,.mock.sml{grid-column:span 2;grid-row:span 3}.meta{padding:4rem 1.5rem}.footer-nav{display:none}.pricing-grid{grid-template-columns:1fr}.pricing-section{padding:5rem 1.5rem}.form-2col{grid-template-columns:1fr}.contact-section{padding:5rem 1.5rem}}
-
-footer{display:block}
-.footer-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem}
-.footer-bottom{display:flex;align-items:center;justify-content:space-between;margin-top:1.2rem;padding-top:1rem;border-top:1px solid rgba(255,255,255,0.05);flex-wrap:wrap;gap:0.75rem}
-.footer-legal{display:flex;gap:1.5rem;flex-wrap:wrap;justify-content:center}
-.footer-legal a{font-size:0.62rem;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.18);text-decoration:none;transition:color 0.2s}
-.footer-legal a:hover{color:#6fbdaa}
-</style>
-<script>
-(function(){
-  function setOffset(){var nav=document.querySelector('body>nav');var spacer=document.getElementById('header-spacer');if(!nav||!spacer)return;spacer.style.height=nav.getBoundingClientRect().height+'px';}
-  setOffset();window.addEventListener('resize',setOffset);window.addEventListener('load',setOffset);setTimeout(setOffset,200);
-})();
-</script>
+<meta property="og:type" content="website"><meta property="og:site_name" content="No'j Studio"><meta property="og:locale" content="es_MX">
+<meta property="og:url" content="https://nojstudio.mx/web"><meta property="og:title" content="Sitios web · No&#x27;j Studio"><meta property="og:description" content="Diseño y desarrollo de sitios web a la medida en Ciudad de México. Landings, tiendas en línea y sitios institucionales.">
+<meta property="og:image" content="https://nojstudio.mx/images/web/svc-video.jpg">
+<meta name="theme-color" content="#EEEEEC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1B1B1B" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
-
-<nav>
-  <a href="index.html" class="nav-brand">
-    <svg width="36" height="36" viewBox="0 0 100 100"><g stroke="#f4f2ed" stroke-width="6" stroke-linecap="square" fill="none"><polyline points="8,28 8,8 28,8"/><polyline points="72,8 92,8 92,28"/><polyline points="92,72 92,92 72,92"/><polyline points="28,92 8,92 8,72"/></g><line x1="20" y1="20" x2="80" y2="80" stroke="#f4f2ed" stroke-width="6" stroke-linecap="square"/><line x1="80" y1="20" x2="20" y2="80" stroke="#f4f2ed" stroke-width="6" stroke-linecap="square"/><circle cx="50" cy="50" r="6.5" fill="#0a0a0a"/><circle cx="50" cy="50" r="3.5" fill="#6fbdaa"/></svg>
-    <span class="nav-wordmark">NO'J</span><span class="nav-vertical">Sitios Web</span>
-  </a>
-  <ul class="nav-links">
-    <li><a href="index.html">← Studio</a></li>
-    <li><a href="#especialidades">Especialidades</a></li>
-    <li><a href="#precios">Precios</a></li>
-    <li><a href="#portafolio">Portafolio</a></li>
-    <li><a href="#contacto" class="nav-cta">Cotizar sitio</a></li>
-  </ul>
-</nav>
-<div id="header-spacer"></div>
-
-<section class="hero" id="inicio">
-  <div class="hero-glow"></div>
-  <svg class="hero-watermark" viewBox="0 0 100 100"><g stroke="#ffffff" stroke-width="5" stroke-linecap="square" fill="none"><polyline points="8,28 8,8 28,8"/><polyline points="72,8 92,8 92,28"/><polyline points="92,72 92,92 72,92"/><polyline points="28,92 8,92 8,72"/></g><line x1="20" y1="20" x2="80" y2="80" stroke="#ffffff" stroke-width="5" stroke-linecap="square"/><line x1="80" y1="20" x2="20" y2="80" stroke="#ffffff" stroke-width="5" stroke-linecap="square"/><circle cx="50" cy="50" r="5" fill="#ffffff"/></svg>
-  <div class="hero-content">
-    <div class="hero-eyebrow">Diseño · Desarrollo · UX · Performance</div>
-    <h1 class="hero-h1">Sitios web<br>que se ven<br><em>distintos.</em></h1>
-  </div>
-  <div class="hero-foot">
-    <p class="hero-tagline">Diseñamos y desarrollamos sitios a medida. Sin plantillas, sin atajos. Cada proyecto es una pieza editorial pensada para vender, contar o convertir.<small>— No'j Web · Ciudad de México</small></p>
-    <a href="#contacto" class="btn btn-v">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-      Cotizar sitio
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo" viewBox="0 0 100 100"><g stroke="currentColor" stroke-width="6" stroke-linecap="square" fill="none"><polyline points="8,28 8,8 28,8"/><polyline points="72,8 92,8 92,28"/><polyline points="92,72 92,92 72,92"/><polyline points="28,92 8,92 8,72"/><line x1="20" y1="20" x2="80" y2="80"/><line x1="80" y1="20" x2="20" y2="80"/></g><circle cx="50" cy="50" r="7" fill="#151515"/><circle cx="50" cy="50" r="3.8" fill="#6fbdaa"/></symbol>
+  <symbol id="logo-t" viewBox="0 0 100 100"><g stroke="#0a0a0a" stroke-width="6.5" stroke-linecap="square" fill="none"><polyline points="8,28 8,8 28,8"/><polyline points="72,8 92,8 92,28"/><polyline points="92,72 92,92 72,92"/><polyline points="28,92 8,92 8,72"/><line x1="20" y1="20" x2="80" y2="80"/><line x1="80" y1="20" x2="20" y2="80"/></g><circle cx="50" cy="50" r="6.5" fill="#6fbdaa"/><circle cx="50" cy="50" r="3.8" fill="#0a0a0a"/></symbol>
+  <symbol id="arr" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+  <symbol id="wa" viewBox="0 0 24 24"><path d="M20.5 11.6a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.5-4.3A8.5 8.5 0 1 1 20.5 11.6Z"/><path d="M9 8.6c.2-.5.5-.5.8-.5h.5c.2 0 .4.1.5.4l.7 1.6c.1.2 0 .5-.1.6l-.5.6c-.1.1-.2.3 0 .5.6 1 1.4 1.8 2.4 2.3.2.1.4.1.5 0l.6-.7c.2-.2.4-.2.6-.1l1.6.8c.2.1.3.3.3.5 0 .9-.7 1.8-1.7 1.8-2.9 0-6-3.1-6-5.9 0-.5.2-1 .4-1.4Z"/></symbol>
+  <symbol id="mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></symbol>
+  <symbol id="doc" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></symbol>
+  <symbol id="ig" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></symbol>
+  <symbol id="yt" viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="m10 9.2 5 2.8-5 2.8z"/></symbol>
+  <symbol id="spark" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"/></symbol>
+  <symbol id="cube" viewBox="0 0 24 24"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/></symbol>
+  <symbol id="cam" viewBox="0 0 24 24"><path d="M4 8h3l2-2.5h6L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+  <symbol id="tent" viewBox="0 0 24 24"><path d="M3 20 12 4l9 16zM12 4v16M8.5 20 12 13l3.5 7"/></symbol>
+  <symbol id="vol0" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m16 9 5 6M21 9l-5 6"/></symbol>
+  <symbol id="vol1" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></symbol>
+  <symbol id="max" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="menu" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></symbol>
+  <symbol id="x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="l" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+  <symbol id="r" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="drone" viewBox="0 0 24 24"><circle cx="5" cy="5" r="2.5"/><circle cx="19" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="m7 7 2.5 2.5M17 7l-2.5 2.5M7 17l2.5-2.5M17 17l-2.5-2.5"/><rect x="9.5" y="9.5" width="5" height="5" rx="1.2"/></symbol>
+  <symbol id="bolt" viewBox="0 0 24 24"><path d="M13 3 5 14h6l-1 7 8-11h-6z"/></symbol>
+  <symbol id="film" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 5v14M17 5v14M3 9.5h4M3 14.5h4M17 9.5h4M17 14.5h4"/></symbol>
+  <symbol id="music" viewBox="0 0 24 24"><path d="M9 18V6l11-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></symbol>
+  <symbol id="book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2z"/><path d="M4 20a2 2 0 0 0 2 1h13v-3M8 7h7"/></symbol>
+  <symbol id="scissors" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.5 7.8 20 18M8.5 16.2 20 6"/></symbol>
+  <symbol id="sparkle" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M18.5 15.5l.6 1.6 1.6.6-1.6.6-.6 1.6-.6-1.6-1.6-.6 1.6-.6z"/></symbol>
+  <symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+  <symbol id="bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.4 1 1.1 1 1.8V16h5v-.3c0-.7.4-1.4 1-1.8A6 6 0 0 0 12 3z"/></symbol>
+  <symbol id="building" viewBox="0 0 24 24"><path d="M4 21V5l8-3v19M12 9l8 3v9M2 21h20M8 8v.01M8 12v.01M8 16v.01M16 14v.01M16 17v.01"/></symbol>
+  <symbol id="utensils" viewBox="0 0 24 24"><path d="M7 3v8M5 3v4a2 2 0 0 0 4 0V3M7 11v10M18 3c-2 1-3 4-3 7h3v11"/></symbol>
+  <symbol id="mountain" viewBox="0 0 24 24"><path d="M3 20 9.5 8l4 7 2.5-4L21 20z"/><path d="m7.6 11.5 1.9 1.5 1.6-1.4"/></symbol>
+  <symbol id="leaf" viewBox="0 0 24 24"><path d="M5 19C5 10 10 5 20 4c-1 10-6 15-15 15z"/><path d="M5 19 13 11"/></symbol>
+  <symbol id="waves" viewBox="0 0 24 24"><path d="M3 8c3 0 3-2 6-2s3 2 6 2 3-2 6-2M3 13c3 0 3-2 6-2s3 2 6 2 3-2 6-2M3 18c3 0 3-2 6-2s3 2 6 2 3-2 6-2"/></symbol>
+  <symbol id="sunrise" viewBox="0 0 24 24"><path d="M3 18h18M6 18a6 6 0 0 1 12 0M12 4v3M4.9 9.9 7 12M19.1 9.9 17 12M7 21h10"/></symbol>
+  <symbol id="tag" viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.3"/></symbol>
+  <symbol id="gem" viewBox="0 0 24 24"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20M12 21 8 9l4-6 4 6z"/></symbol>
+  <symbol id="run" viewBox="0 0 24 24"><circle cx="15" cy="4.5" r="2"/><path d="M6 21l4-6 3 2 1.5-5 2.5 3h3M8 10l3.5-2.5L15 9"/></symbol>
+  <symbol id="ball" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m12 7.5 3.8 2.8-1.5 4.5h-4.6l-1.5-4.5z"/><path d="M12 3v4.5M21 10.3h-5.2M3 10.3h5.2M7 20l2.7-5.2M17 20l-2.7-5.2"/></symbol>
+  <symbol id="dumbbell" viewBox="0 0 24 24"><path d="M6 7v10M3 9.5v5M18 7v10M21 9.5v5M6 12h12"/></symbol>
+  <symbol id="swim" viewBox="0 0 24 24"><path d="M2 18c2 0 2-1.5 4-1.5S8 18 10 18s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5"/><circle cx="17" cy="7" r="2"/><path d="m5 14 5-4 3 2.5 3-2"/></symbol>
+  <symbol id="target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
+  <symbol id="people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.5a5 5 0 0 1 5 5"/></symbol>
+  <symbol id="palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1 0 1.5-.8 1.5-1.5 0-1.2-1-1.5-1-2.5S13.3 15 14.5 15H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/></symbol>
+  <symbol id="briefcase" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></symbol>
+  <symbol id="heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></symbol>
+  <symbol id="trophy" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 21h8M9 17h6"/></symbol>
+  <symbol id="layout" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/></symbol>
+  <symbol id="cursor" viewBox="0 0 24 24"><path d="M5 3l14 7-6 2-2 6z"/></symbol>
+  <symbol id="cart" viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/><path d="M3 4h2l2.5 11h11l2-8H6.5"/></symbol>
+  <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+  <symbol id="pen" viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></symbol>
+  <symbol id="gauge" viewBox="0 0 24 24"><path d="M4 17a8 8 0 1 1 16 0"/><path d="m12 17 4-5"/></symbol>
+  <symbol id="chart" viewBox="0 0 24 24"><path d="M4 20V11M10 20V5M16 20v-7M2 20h20"/></symbol>
+  <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7"/></symbol>
+  <symbol id="minus" viewBox="0 0 24 24"><path d="M7 12h10"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7z"/></symbol>
+  <symbol id="home" viewBox="0 0 24 24"><path d="M3 11 12 4l9 7M5 10v10h14V10"/></symbol>
+  <symbol id="chev" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+</svg>
+<header class="top">
+  <div class="wrap bar">
+    <a href="index.html" class="brand" aria-label="No'j Studio, inicio">
+      <span class="mark"><svg><use href="#logo-t"/></svg></span>
+      <span><b>No'j Studio</b><small>Foto · Video · Contenido</small></span>
     </a>
+    <nav class="nav" aria-label="Principal">
+      <button class="dd" id="ddBtn" aria-expanded="false" aria-controls="mega">Áreas<svg class="i"><use href="#down"/></svg></button>
+      <a href="index.html#servicios">Servicios</a>
+      <a href="index.html#experiencias">Experiencias</a>
+      <a href="index.html#portafolio">Portafolio</a>
+      <a href="index.html#estudio">Estudio</a>
+    </nav>
+    <a href="#contacto" class="btn dark sm">Cotizar proyecto</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Abrir menú" aria-expanded="false"><svg class="i"><use href="#menu"/></svg></button>
+    <div class="mega" id="mega"><a class="mi" href="photography.html"><span class="th"><img src="images/web/svc-fotografia.jpg" alt="" loading="lazy"></span><span><b><i style="background:#b8a4c8"></i>Fotografía</b><small>Editorial, retrato y marca</small></span></a><a class="mi" href="films.html"><span class="th"><img src="images/web/svc-video.jpg" alt="" loading="lazy"></span><span><b><i style="background:#7aaccc"></i>Video y dron</b><small>FPV, cine y contenido</small></span></a><a class="mi" href="eventos.html"><span class="th"><img src="images/web/svc-eventos.jpg" alt="" loading="lazy"></span><span><b><i style="background:#cc9a7a"></i>Eventos</b><small>Corporativos, bodas, lanzamientos</small></span></a><a class="mi" href="product.html"><span class="th"><img src="images/web/svc-producto.jpg" alt="" loading="lazy"></span><span><b><i style="background:#c8b89a"></i>Producto</b><small>E-commerce y catálogo</small></span></a><a class="mi" href="sports.html"><span class="th"><img src="images/web/svc-deportes.jpg" alt="" loading="lazy"></span><span><b><i style="background:#cc7a7a"></i>Deportes</b><small>Acción y alto rendimiento</small></span></a><a class="mi" href="outdoor.html"><span class="th"><img src="images/web/svc-naturaleza.jpg" alt="" loading="lazy"></span><span><b><i style="background:#8fbe8f"></i>Naturaleza</b><small>Montaña y aventura</small></span></a><a class="mi" href="marketing.html"><span class="th"><img src="images/web/svc-marketing.jpg" alt="" loading="lazy"></span><span><b><i style="background:#6fbdaa"></i>Marketing y marca</b><small>Identidad, estrategia e IA</small></span></a><a class="mi" href="btl.html"><span class="th"><img src="images/web/svc-btl.jpg" alt="" loading="lazy"></span><span><b><i style="background:#d4a5c9"></i>Activaciones BTL</b><small>Experiencias de marca</small></span></a><a class="mi cur" href="web.html"><span class="th th-web"><i></i><i></i><i></i></span><span><b><i style="background:#84b4c9"></i>Sitios web</b><small>Landings y e-commerce</small></span></a><div class="mega-foot"><span>Cada área tiene su propio equipo y forma de producir.</span><a href="#contacto">¿No sabes cuál? Escríbenos →</a></div></div>
   </div>
-  <div class="hero-scroll"><div class="scroll-bar"></div>scroll</div>
-</section>
+  <nav class="sheet" id="sheet" aria-label="Menú">
+    <div class="sh-t">Áreas</div>
+    <div class="sh-g"><a class="mi" href="photography.html"><span class="th"><img src="images/web/svc-fotografia.jpg" alt="" loading="lazy"></span><span><b><i style="background:#b8a4c8"></i>Fotografía</b><small>Editorial, retrato y marca</small></span></a><a class="mi" href="films.html"><span class="th"><img src="images/web/svc-video.jpg" alt="" loading="lazy"></span><span><b><i style="background:#7aaccc"></i>Video y dron</b><small>FPV, cine y contenido</small></span></a><a class="mi" href="eventos.html"><span class="th"><img src="images/web/svc-eventos.jpg" alt="" loading="lazy"></span><span><b><i style="background:#cc9a7a"></i>Eventos</b><small>Corporativos, bodas, lanzamientos</small></span></a><a class="mi" href="product.html"><span class="th"><img src="images/web/svc-producto.jpg" alt="" loading="lazy"></span><span><b><i style="background:#c8b89a"></i>Producto</b><small>E-commerce y catálogo</small></span></a><a class="mi" href="sports.html"><span class="th"><img src="images/web/svc-deportes.jpg" alt="" loading="lazy"></span><span><b><i style="background:#cc7a7a"></i>Deportes</b><small>Acción y alto rendimiento</small></span></a><a class="mi" href="outdoor.html"><span class="th"><img src="images/web/svc-naturaleza.jpg" alt="" loading="lazy"></span><span><b><i style="background:#8fbe8f"></i>Naturaleza</b><small>Montaña y aventura</small></span></a><a class="mi" href="marketing.html"><span class="th"><img src="images/web/svc-marketing.jpg" alt="" loading="lazy"></span><span><b><i style="background:#6fbdaa"></i>Marketing y marca</b><small>Identidad, estrategia e IA</small></span></a><a class="mi" href="btl.html"><span class="th"><img src="images/web/svc-btl.jpg" alt="" loading="lazy"></span><span><b><i style="background:#d4a5c9"></i>Activaciones BTL</b><small>Experiencias de marca</small></span></a><a class="mi cur" href="web.html"><span class="th th-web"><i></i><i></i><i></i></span><span><b><i style="background:#84b4c9"></i>Sitios web</b><small>Landings y e-commerce</small></span></a></div>
+    <div class="sh-t">Secciones</div>
+    <a href="index.html">Inicio</a>
+    <a href="index.html#servicios">Servicios</a>
+    <a href="index.html#experiencias">Experiencias</a>
+    <a href="index.html#portafolio">Portafolio</a>
+    <a href="index.html#estudio">Estudio</a>
+    <a href="#contacto" class="btn dark">Cotizar proyecto</a>
+  </nav>
+</header>
 
-<section class="meta">
-  <div class="meta-inner">
-    <div class="meta-mark">/01</div>
-    <p class="meta-text">Esta misma página la <em>diseñamos y desarrollamos nosotros</em> — desde el sistema tipográfico hasta cada microinteracción. Lo que ves es el nivel de cuidado que puedes esperar para tu marca.<small>· No'j Studio · 2025 ·</small></p>
-    <a href="#portafolio" class="meta-arrow">Ver más →</a>
-  </div>
-</section>
-
-<section id="especialidades">
-  <div class="s-label">Lo que hacemos</div>
-  <h2 class="s-title">Especialidades</h2>
-  <div class="spec-grid">
-    <div class="spec"><div class="spec-num">01</div><span class="spec-icon">◆</span><div class="spec-name">Sitios Editoriales</div><p class="spec-desc">Sitios institucionales con tipografía cuidada, jerarquía clara y un tono que comunica autoridad. Para marcas que se toman en serio.</p><span class="spec-tag">Brand site</span></div>
-    <div class="spec"><div class="spec-num">02</div><span class="spec-icon">◎</span><div class="spec-name">Landing Pages</div><p class="spec-desc">Páginas de aterrizaje enfocadas en conversión. Una sola idea, un solo objetivo, ejecutadas con foco quirúrgico.</p><span class="spec-tag">Conversion</span></div>
-    <div class="spec"><div class="spec-num">03</div><span class="spec-icon">⬡</span><div class="spec-name">E-Commerce</div><p class="spec-desc">Tiendas en Shopify y soluciones a medida. Catálogos pensados para la venta, no para llenar el espacio.</p><span class="spec-tag">Shopify · Custom</span></div>
-    <div class="spec"><div class="spec-num">04</div><span class="spec-icon">⌖</span><div class="spec-name">Portafolios</div><p class="spec-desc">Sitios para fotógrafos, artistas, estudios y agencias. Tu trabajo merece un escenario, no un marco genérico.</p><span class="spec-tag">Portfolio</span></div>
-    <div class="spec"><div class="spec-num">05</div><span class="spec-icon">✦</span><div class="spec-name">Diseño UX/UI</div><p class="spec-desc">Sistemas de diseño, prototipos clickeables y arquitectura de información. Antes de codear, pensamos.</p><span class="spec-tag">UX · UI · Systems</span></div>
-    <div class="spec"><div class="spec-num">06</div><span class="spec-icon">⊹</span><div class="spec-name">SEO &amp; Performance</div><p class="spec-desc">Sitios rápidos, semánticos y optimizados. Que carguen en menos de 2s y que Google los entienda al primer crawl.</p><span class="spec-tag">SEO · Core Web Vitals</span></div>
-  </div>
-</section>
-
-<div class="divider"></div>
-
-<section id="proceso" style="background:#0d0d0d">
-  <div class="s-label">Cómo trabajamos</div>
-  <h2 class="s-title">El proceso</h2>
-  <div class="proceso-steps">
-    <div class="step"><span class="step-n">01</span><div class="step-title">Brief &amp; Discovery</div><p class="step-desc">Entendemos tu marca, tu audiencia y los objetivos del sitio. Sin esto, todo lo demás es decoración.</p></div>
-    <div class="step"><span class="step-n">02</span><div class="step-title">Diseño &amp; Prototipo</div><p class="step-desc">Wireframes, sistema visual y prototipo clickeable. Validamos antes de escribir una línea de código.</p></div>
-    <div class="step"><span class="step-n">03</span><div class="step-title">Desarrollo</div><p class="step-desc">Código limpio, semántico y rápido. HTML/CSS/JS a medida o stacks modernos según el proyecto.</p></div>
-    <div class="step"><span class="step-n">04</span><div class="step-title">Lanzamiento &amp; Soporte</div><p class="step-desc">Deploy, configuración de dominio y analytics. Más mantenimiento mensual opcional para mejoras continuas.</p></div>
-  </div>
-</section>
-
-<div class="divider"></div>
-
-<!-- PRICING -->
-<section id="precios" class="pricing-section">
-  <div class="s-label">Inversión</div>
-  <h2 class="s-title">Precios claros.<br>Sin sorpresas.</h2>
-  <div class="pricing-grid">
-    <div class="plan">
-      <div class="plan-name">Starter</div>
-      <p class="plan-tagline">Una página, un objetivo. Para negocios que empiezan o quieren validar su presencia online.</p>
-      <div class="plan-price-mxn"><sup>$</sup>5,000</div>
-      <div class="plan-price-usd">~$250 USD · pago único</div>
-      <div class="plan-divider"></div>
-      <ul class="plan-features">
-        <li>1 página (hero + servicios + contacto)</li>
-        <li>SSL + dominio configurado</li>
-        <li>Adaptado a móvil</li>
-        <li>Formulario de contacto</li>
-        <li>Entrega en 5 días hábiles</li>
-        <li class="dim">SEO avanzado</li>
-        <li class="dim">Blog / galería</li>
-        <li class="dim">E-commerce</li>
-      </ul>
-      <a href="#contacto" class="plan-cta" data-plan="Starter ($5,000 MXN)">Cotizar Starter</a>
-    </div>
-    <div class="plan featured">
-      <span class="plan-badge">Más popular</span>
-      <div class="plan-name">Pro</div>
-      <p class="plan-tagline">Sitio completo para marcas establecidas. Diseño, SEO y analytics incluidos desde el día uno.</p>
-      <div class="plan-price-mxn"><sup>$</sup>11,500</div>
-      <div class="plan-price-usd">~$575 USD · pago único</div>
-      <div class="plan-divider"></div>
-      <ul class="plan-features">
-        <li>5–7 secciones a medida</li>
-        <li>Formulario de captación</li>
-        <li>SEO básico + Google Analytics</li>
-        <li>SSL + dominio configurado</li>
-        <li>1 ronda de ajustes incluida</li>
-        <li>Adaptado a móvil</li>
-        <li>Entrega en 6–8 días hábiles</li>
-        <li class="dim">Blog / galería</li>
-      </ul>
-      <a href="#contacto" class="plan-cta" data-plan="Pro ($11,500 MXN)">Cotizar Pro</a>
-    </div>
-    <div class="plan">
-      <div class="plan-name">Business</div>
-      <p class="plan-tagline">Multi-página con contenido dinámico. Para marcas que necesitan escala y posicionamiento serio.</p>
-      <div class="plan-price-mxn"><sup>$</sup>16,500</div>
-      <div class="plan-price-usd">~$825 USD · pago único</div>
-      <div class="plan-divider"></div>
-      <ul class="plan-features">
-        <li>Todo lo del plan Pro</li>
-        <li>Blog o galería de proyectos</li>
-        <li>Páginas internas adicionales</li>
-        <li>SEO avanzado + sitemap</li>
-        <li>2 rondas de ajustes</li>
-        <li>Entrega en 8–12 días hábiles</li>
-        <li class="dim">Tienda / e-commerce</li>
-        <li class="dim">Panel de administración</li>
-      </ul>
-      <a href="#contacto" class="plan-cta" data-plan="Business ($16,500 MXN)">Cotizar Business</a>
-    </div>
-    <div class="plan">
-      <div class="plan-name">E-Commerce</div>
-      <p class="plan-tagline">Tienda completa lista para vender. Integración de pagos, panel de productos y diseño editorial.</p>
-      <div class="plan-price-mxn"><sup>$</sup>24,500</div>
-      <div class="plan-price-usd">~$1,225 USD · pago único</div>
-      <div class="plan-divider"></div>
-      <ul class="plan-features">
-        <li>Tienda con hasta 50 productos</li>
-        <li>Stripe + MercadoPago</li>
-        <li>Panel de administración</li>
-        <li>SEO avanzado + Analytics</li>
-        <li>2 rondas de ajustes</li>
-        <li>Diseño editorial a medida</li>
-        <li>Entrega en 12–16 días hábiles</li>
-        <li>Capacitación para gestión</li>
-      </ul>
-      <a href="#contacto" class="plan-cta" data-plan="E-Commerce ($24,500 MXN)">Cotizar E-Commerce</a>
-    </div>
-  </div>
-  <div class="maint-grid">
-    <div class="maint">
+<main class="wrap" id="inicio">
+  <div class="hero">
+    <div class="hero-txt">
       <div>
-        <div class="maint-label">Mantenimiento mensual</div>
-        <div class="maint-name">Hosting + Soporte</div>
-        <p class="maint-desc">SSL activo, backups semanales, seguridad y soporte por WhatsApp. Tu sitio siempre operando.</p>
+        <span class="crumb"><a href="index.html">No'j Studio</a><svg class="i"><use href="#chev"/></svg><i style="background:#84b4c9"></i>Sitios web</span>
+        <h1>Sitios web que se ven <span class="serif">distintos</span>.</h1>
       </div>
-      <div class="maint-price">
-        <div class="maint-price-mxn"><sup>$</sup>499<span style="font-size:1rem;color:var(--gray);font-family:'DM Sans',sans-serif;font-weight:300">/mes</span></div>
-        <div class="maint-price-usd">~$25 USD/mes</div>
+      <p class="lead">Diseñamos y desarrollamos sitios a la medida. Sin plantillas ni atajos: cada proyecto es una pieza pensada para vender, contar o convertir.</p>
+      <div style="display:flex;flex-direction:column;gap:18px">
+        <div class="cta">
+          <a href="https://wa.me/525574582059?text=Hola%2C%20me%20interesa%20cotizar%20un%20sitio%20web." class="btn dark" target="_blank" rel="noopener"><svg class="i"><use href="#wa"/></svg>Cotizar sitio</a>
+          <a href="#precios" class="btn line">Ver precios</a>
+        </div>
+        <div class="chips"><span class="chip">Diseño</span><span class="chip">Desarrollo</span><span class="chip">UX</span><span class="chip">Rendimiento</span></div>
       </div>
     </div>
-    <div class="maint">
+    <div class="media media-ui"><div class="code"><div class="tb"><i></i><i></i><i></i></div><pre><span class="c">/* nojstudio.mx · hecho a mano */</span>
+<span class="k">const</span> marca = {
+  nombre: <span class="s">'No\'j Studio'</span>,
+  tono: <span class="s">'editorial'</span>,
+  color: <span class="s">'#6fbdaa'</span>,
+  velocidad: <span class="s">98</span>
+};
+
+<span class="k">export function</span> lanzar() {
+  <span class="k">return</span> marca;
+}</pre></div></div>
+  </div>
+
+  <section id="hecho-aqui"><div class="head rv"><div><div class="eyebrow"><span>01</span>Hecho por nosotros</div><h2>Este sitio lo <span class="serif">hicimos nosotros</span>.</h2></div></div><div class="card dark rv"><p style="font-size:17px">Desde el sistema tipográfico hasta cada microinteracción. Lo que estás viendo es el nivel de cuidado que puedes esperar para tu marca.</p></div></section>
+  <section id="especialidades"><div class="head rv"><div><div class="eyebrow"><span>02</span>Lo que hacemos</div><h2>Especialidades.</h2></div><p>Cada formato con su propio objetivo.</p></div><div class="specs"><div class="spec rv"><div class="top-row"><span class="ic"><svg class="i"><use href="#layout"/></svg></span><span class="n">01</span></div><h3>Sitios editoriales</h3><p>Sitios institucionales con tipografía cuidada, jerarquía clara y un tono que comunica autoridad.</p><div class="pills"><span class="pill">Sitio de marca</span></div></div><div class="spec rv"><div class="top-row"><span class="ic"><svg class="i"><use href="#cursor"/></svg></span><span class="n">02</span></div><h3>Landing pages</h3><p>Páginas enfocadas en conversión. Una sola idea, un solo objetivo, ejecutado con precisión.</p><div class="pills"><span class="pill">Conversión</span></div></div><div class="spec rv"><div class="top-row"><span class="ic"><svg class="i"><use href="#cart"/></svg></span><span class="n">03</span></div><h3>Tiendas en línea</h3><p>Shopify o soluciones a la medida. Catálogos pensados para vender, no para llenar espacio.</p><div class="pills"><span class="pill">Shopify</span><span class="pill">A la medida</span></div></div><div class="spec rv"><div class="top-row"><span class="ic"><svg class="i"><use href="#grid"/></svg></span><span class="n">04</span></div><h3>Portafolios</h3><p>Sitios para fotógrafos, artistas, estudios y agencias. Tu trabajo merece un escenario, no un marco genérico.</p><div class="pills"><span class="pill">Portafolio</span></div></div><div class="spec rv"><div class="top-row"><span class="ic"><svg class="i"><use href="#pen"/></svg></span><span class="n">05</span></div><h3>Diseño UX/UI</h3><p>Sistemas de diseño, prototipos navegables y arquitectura de información. Antes de programar, pensamos.</p><div class="pills"><span class="pill">UX</span><span class="pill">UI</span><span class="pill">Sistemas</span></div></div><div class="spec rv"><div class="top-row"><span class="ic"><svg class="i"><use href="#gauge"/></svg></span><span class="n">06</span></div><h3>SEO y rendimiento</h3><p>Sitios rápidos, semánticos y optimizados: que carguen en menos de 2 segundos y que Google los entienda.</p><div class="pills"><span class="pill">SEO</span><span class="pill">Core Web Vitals</span></div></div></div></section>
+  <section id="proceso"><div class="head rv"><div><div class="eyebrow"><span>03</span>Cómo trabajamos</div><h2>Así <span class="serif">trabajamos</span>.</h2></div></div><div class="steps" style="--n:4"><div class="step rv"><b>01</b><h3>Brief y descubrimiento</h3><p>Entendemos tu marca, tu público y los objetivos del sitio.</p></div><div class="step rv"><b>02</b><h3>Diseño y prototipo</h3><p>Wireframes, sistema visual y prototipo navegable. Validamos antes de programar.</p></div><div class="step rv"><b>03</b><h3>Desarrollo</h3><p>Código limpio, semántico y rápido, a la medida o con stacks modernos según el proyecto.</p></div><div class="step rv"><b>04</b><h3>Lanzamiento y soporte</h3><p>Publicación, dominio y analítica, con mantenimiento mensual opcional.</p></div></div></section>
+  <section id="precios"><div class="head rv"><div><div class="eyebrow"><span>04</span>Inversión</div><h2>Precios claros. <span class="serif">Sin sorpresas</span>.</h2></div></div><div class="plans" style="--n:4"><div class="plan rv"><h3>Starter</h3><p class="d">Una página, un objetivo. Para negocios que empiezan o quieren validar su presencia online.</p><div class="price">$5,000</div><div class="usd">~$250 USD · pago único</div><ul class="checks"><li class=""><svg class="i"><use href="#check"/></svg><span>1 página (hero + servicios + contacto)</span></li><li class=""><svg class="i"><use href="#check"/></svg><span>SSL + dominio configurado</span></li><li class=""><svg class="i"><use href="#check"/></svg><span>Adaptado a móvil</span></li><li class=""><svg class="i"><use href="#check"/></svg><span>Formulario de contacto</span></li><li class=""><svg class="i"><use href="#check"/></svg><span>Entrega en 5 días hábiles</span></li><li class="no"><svg class="i"><use href="#minus"/></svg><span>SEO avanzado</span></li><li class="no"><svg class="i"><use href="#minus"/></svg><span>Blog / galería</span></li><li class="no"><svg class="i"><use href="#minus"/></svg><span>E-commerce</span></li></ul><a class="btn dark" href="https://wa.me/525574582059?text=Hola%2C%20me%20interesa%20el%20plan%20de%20sitio%20web%20Starter%20%28%245%2C000%20MXN%29." target="_blank" rel="noopener">Cotizar Starter</a></div><div class="plan hot rv"><span class="badge">Más popular</span><h3>Pro</h3><p class="d">Sitio completo para marcas establecidas. Diseño, SEO y analytics incluidos desde el día uno.</p><div class="price">$11,500</div><div class="usd">~$575 USD · pago único</div><ul class="checks"><li class=""><svg class="i"><use href="#check"/></svg><span>5–7 secciones a medida</span></li><li class=""><svg class="i"><use href="#check"/></svg><span>Formulario de captación</span></li><li class=""><svg class="i"><use href="#check"/></svg><span>SEO básico + Google Analytics</span></li><li class=""><svg class="i"><use href="#check"/></svg><span>SSL + dominio configurado</span></li><li class=""><svg class="i"><use href="#check"/></svg><span>1 ronda de ajustes incluida</span></li><li class=""><svg class="i"><use href="#check"/></svg><span>Adaptado a móvil</span></li><li class=""><svg class="i"><use href="#check"/></svg><span>Entrega en 6–8 días hábiles</span></li><li class="no"><svg class="i"><use href="#minus"/></svg><span>Blog / galería</span></li></ul><a class="btn " href="https://wa.me/525574582059?text=Hola%2C%20me%20interesa%20el%20plan%20de%20sitio%20web%20Pro%20%28%2411%2C500%20MXN%29." target="_blank" rel="noopener">Cotizar Pro</a></div><div class="plan rv"><h3>Business</h3><p class="d">Multi-página con contenido dinámico. Para marcas que necesitan escala y posicionamiento serio.</p><div class="price">$16,500</div><div class="usd">~$825 USD · pago único</div><ul class="checks"><li class=""><svg class="i"><use href="#check"/></svg><span>Todo lo del plan Pro</span></li><li class=""><svg class="i"><use href="#check"/></svg><span>Blog o galería de proyectos</span></li><li class=""><svg class="i"><use href="#check"/></svg><span>Páginas internas adicionales</span></li><li class=""><svg class="i"><use href="#check"/></svg><span>SEO avanzado + sitemap</span></li><li class=""><svg class="i"><use href="#check"/></svg><span>2 rondas de ajustes</span></li><li class=""><svg class="i"><use href="#check"/></svg><span>Entrega en 8–12 días hábiles</span></li><li class="no"><svg class="i"><use href="#minus"/></svg><span>Tienda / e-commerce</span></li><li class="no"><svg class="i"><use href="#minus"/></svg><span>Panel de administración</span></li></ul><a class="btn dark" href="https://wa.me/525574582059?text=Hola%2C%20me%20interesa%20el%20plan%20de%20sitio%20web%20Business%20%28%2416%2C500%20MXN%29." target="_blank" rel="noopener">Cotizar Business</a></div><div class="plan rv"><h3>E-Commerce</h3><p class="d">Tienda completa lista para vender. Integración de pagos, panel de productos y diseño editorial.</p><div class="price">$24,500</div><div class="usd">~$1,225 USD · pago único</div><ul class="checks"><li class=""><svg class="i"><use href="#check"/></svg><span>Tienda con hasta 50 productos</span></li><li class=""><svg class="i"><use href="#check"/></svg><span>Stripe + MercadoPago</span></li><li class=""><svg class="i"><use href="#check"/></svg><span>Panel de administración</span></li><li class=""><svg class="i"><use href="#check"/></svg><span>SEO avanzado + Analytics</span></li><li class=""><svg class="i"><use href="#check"/></svg><span>2 rondas de ajustes</span></li><li class=""><svg class="i"><use href="#check"/></svg><span>Diseño editorial a medida</span></li><li class=""><svg class="i"><use href="#check"/></svg><span>Entrega en 12–16 días hábiles</span></li><li class=""><svg class="i"><use href="#check"/></svg><span>Capacitación para gestión</span></li></ul><a class="btn dark" href="https://wa.me/525574582059?text=Hola%2C%20me%20interesa%20el%20plan%20de%20sitio%20web%20E-Commerce%20%28%2424%2C500%20MXN%29." target="_blank" rel="noopener">Cotizar E-Commerce</a></div></div><div class="extras" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div class="extra rv"><b>Hosting + Soporte</b><p>SSL activo, backups semanales, seguridad y soporte por WhatsApp. Tu sitio siempre operando.</p><div class="p">$499<span style="font-size:14px;font-weight:500;color:var(--mu)">/mes</span><small>~$25 USD/mes</small></div></div><div class="extra rv"><b>Plan Activo</b><p>Todo lo anterior + 2 cambios de contenido/mes, reporte GA mensual, optimización de velocidad y atención prioritaria en 24h.</p><div class="p">$999<span style="font-size:14px;font-weight:500;color:var(--mu)">/mes</span><small>~$50 USD/mes</small></div></div></div><p class="note">Precios en MXN · Equivalencias USD aproximadas · IVA no incluido · Proyectos fuera de alcance se cotizan por separado</p></section>
+  <section id="mockups"><div class="head rv"><div><div class="eyebrow"><span>05</span>Ejemplos por giro</div><h2>Lo que podemos hacer <span class="serif">por tu marca</span>.</h2></div><p>Cada giro pide un lenguaje visual distinto. Estas son direcciones de diseño de ejemplo, hechas a la medida.</p></div><div class="mocks"><div class="mock rv"><div class="win"><div class="scr" style="--mb:#f3ebe0;--mc:#2b1d14;--ma:#8a3b1d;--mt:#fff;--mf:var(--fs);--mw:400"><div class="url"><i></i><i></i><i></i>casamole.mx</div><div class="bd"><small>Casa Mole</small><strong>De la milpa <em>a la mesa</em>.</strong><span>Cocina mexicana de raíz contemporánea. Maíz nixtamalizado en casa.</span><span class="b">Reservar mesa</span></div></div></div><div class="cap"><b>Casa Mole</b><span>Gastronomía · Editorial</span></div></div><div class="mock rv"><div class="win"><div class="scr" style="--mb:#0f1320;--mc:#e8ecff;--ma:#7c8cff;--mt:#0f1320;--mf:var(--f);--mw:650"><div class="url"><i></i><i></i><i></i>pivot.io</div><div class="bd"><small>Pivot</small><strong>Tus datos, en tiempo real.</strong><span>Tableros conectados a tu stack. Sin SQL, sin ingenieros.</span><span class="b">Empezar gratis</span></div></div></div><div class="cap"><b>Pivot</b><span>Tecnología · Producto</span></div></div><div class="mock rv"><div class="win"><div class="scr" style="--mb:#e9e6df;--mc:#1c1c1a;--ma:#1c1c1a;--mt:#e9e6df;--mf:var(--f);--mw:600"><div class="url"><i></i><i></i><i></i>vertice-propiedades.com</div><div class="bd"><small>Vértice Propiedades</small><strong>Casas con <em>historia</em> en la Roma.</strong><span>14 propiedades · actualizado hoy</span><span class="b">Agendar visita</span></div></div></div><div class="cap"><b>Vértice Propiedades</b><span>Inmobiliaria · Premium</span></div></div><div class="mock rv"><div class="win"><div class="scr" style="--mb:#1d2a22;--mc:#efe6d2;--ma:#d9a441;--mt:#1d2a22;--mf:var(--f);--mw:700"><div class="url"><i></i><i></i><i></i>sur.coffee</div><div class="bd"><small>Sur Coffee Roasters</small><strong>Café de origen, tostado al día.</strong><span>Grano, suscripción y sucursales.</span><span class="b">Comprar grano</span></div></div></div><div class="cap"><b>Sur Coffee Roasters</b><span>Tienda en línea · Café</span></div></div><div class="mock rv"><div class="win"><div class="scr" style="--mb:#fafafa;--mc:#111;--ma:#111;--mt:#fafafa;--mf:var(--fs);--mw:400"><div class="url"><i></i><i></i><i></i>lumen-gallery.art</div><div class="bd"><small>Lumen Gallery</small><strong><em>Solana</em>, 2026.</strong><span>Exposiciones, artistas y visitas en CDMX.</span><span class="b">Ver exposición</span></div></div></div><div class="cap"><b>Lumen Gallery</b><span>Arte · Cultura</span></div></div><div class="mock rv"><div class="win"><div class="scr" style="--mb:#f4e7dc;--mc:#3b2a22;--ma:#e07b39;--mt:#fff;--mf:var(--f);--mw:600"><div class="url"><i></i><i></i><i></i>tlali.shop</div><div class="bd"><small>Tlali</small><strong>Sérum nocturno con cempasúchil.</strong><span>Aceite prensado en frío, en lotes pequeños.</span><span class="b">Agregar · $740</span></div></div></div><div class="cap"><b>Tlali</b><span>Belleza · Venta directa</span></div></div><div class="mock rv"><div class="win"><div class="scr" style="--mb:#0d1a12;--mc:#e7ffe9;--ma:#b6ff4d;--mt:#0d1a12;--mf:var(--f);--mw:750"><div class="url"><i></i><i></i><i></i>vertexpadel.club</div><div class="bd"><small>Vertex Padel Club</small><strong>Reserva. Juega. Gana.</strong><span>6 canchas · reservas 24/7 · +1.2K socios</span><span class="b">Reservar hora</span></div></div></div><div class="cap"><b>Vertex Padel Club</b><span>Deporte · Reservas</span></div></div><div class="mock rv"><div class="win"><div class="scr" style="--mb:#121212;--mc:#f1ede6;--ma:#f1ede6;--mt:#121212;--mf:var(--fs);--mw:400"><div class="url"><i></i><i></i><i></i>aranxa.studio</div><div class="bd"><small>Aranxa Estudio</small><strong>“La luz no se busca, <em>se espera</em>.”</strong><span>Serie Hojas secas · filmado en 6×7.</span><span class="b">Ver serie</span></div></div></div><div class="cap"><b>Aranxa Estudio</b><span>Fotografía · Portafolio</span></div></div><div class="mock rv"><div class="win"><div class="scr" style="--mb:#eef1ea;--mc:#2d3a2e;--ma:#2d3a2e;--mt:#eef1ea;--mf:var(--fs);--mw:400"><div class="url"><i></i><i></i><i></i>mantra.mx</div><div class="bd"><small>Mantra Yoga</small><strong><em>Respira</em>.</strong><span>Clases, maestros y retiros.</span><span class="b">Prueba 7 días</span></div></div></div><div class="cap"><b>Mantra Yoga</b><span>Bienestar · Membresía</span></div></div></div></section>
+
+  <div class="areas-wrap" style="margin-top:clamp(72px,9vw,128px)" aria-label="Otras áreas">
+    <div class="areas-h"><b>Otras áreas del estudio</b><span>Un solo equipo para todo</span></div>
+    <div class="areas"><a class="area" href="photography.html"><span class="th"><img src="images/web/svc-fotografia.jpg" alt="" loading="lazy"></span><span><b>Fotografía</b><small>Editorial, retrato y marca</small></span><svg class="i ar"><use href="#arr"/></svg></a><a class="area" href="films.html"><span class="th"><img src="images/web/svc-video.jpg" alt="" loading="lazy"></span><span><b>Video y dron</b><small>FPV, cine y contenido</small></span><svg class="i ar"><use href="#arr"/></svg></a><a class="area" href="eventos.html"><span class="th"><img src="images/web/svc-eventos.jpg" alt="" loading="lazy"></span><span><b>Eventos</b><small>Corporativos, bodas, lanzamientos</small></span><svg class="i ar"><use href="#arr"/></svg></a><a class="area" href="product.html"><span class="th"><img src="images/web/svc-producto.jpg" alt="" loading="lazy"></span><span><b>Producto</b><small>E-commerce y catálogo</small></span><svg class="i ar"><use href="#arr"/></svg></a><a class="area" href="sports.html"><span class="th"><img src="images/web/svc-deportes.jpg" alt="" loading="lazy"></span><span><b>Deportes</b><small>Acción y alto rendimiento</small></span><svg class="i ar"><use href="#arr"/></svg></a><a class="area" href="outdoor.html"><span class="th"><img src="images/web/svc-naturaleza.jpg" alt="" loading="lazy"></span><span><b>Naturaleza</b><small>Montaña y aventura</small></span><svg class="i ar"><use href="#arr"/></svg></a><a class="area" href="marketing.html"><span class="th"><img src="images/web/svc-marketing.jpg" alt="" loading="lazy"></span><span><b>Marketing y marca</b><small>Identidad, estrategia e IA</small></span><svg class="i ar"><use href="#arr"/></svg></a><a class="area" href="btl.html"><span class="th"><img src="images/web/svc-btl.jpg" alt="" loading="lazy"></span><span><b>Activaciones BTL</b><small>Experiencias de marca</small></span><svg class="i ar"><use href="#arr"/></svg></a></div>
+  </div>
+
+  <section id="contacto">
+    <div class="contact rv">
       <div>
-        <div class="maint-label">Mantenimiento mensual</div>
-        <div class="maint-name">Plan Activo</div>
-        <p class="maint-desc">Todo lo anterior + 2 cambios de contenido/mes, reporte GA mensual, optimización de velocidad y atención prioritaria en 24h.</p>
+        <div class="eyebrow" style="color:rgba(244,242,237,.5)"><span style="color:var(--brand)">06</span>Trabajemos juntos</div>
+        <h2>¿Listo para un sitio que se vea <span class="serif">distinto</span>?</h2>
+        <p class="sub">Cuéntanos de tu marca, tu giro y lo que quieres lograr. Te mandamos una propuesta concreta en menos de 48 horas.</p>
       </div>
-      <div class="maint-price">
-        <div class="maint-price-mxn"><sup>$</sup>999<span style="font-size:1rem;color:var(--gray);font-family:'DM Sans',sans-serif;font-weight:300">/mes</span></div>
-        <div class="maint-price-usd">~$50 USD/mes</div>
-      </div>
+      <form class="brief" data-intro="Hola, quiero cotizar un sitio web con No&#x27;j Studio.">
+        <label>Nombre<input name="n" data-label="Nombre" required autocomplete="name"></label>
+        <label>Empresa o marca<input name="e" data-label="Marca" autocomplete="organization"></label>
+        <label class="full">Paquete de interés<select name="s" data-label="Me interesa"><option value="">Selecciona una opción</option><option>Starter ($5,000) · landing de 1 página</option><option>Pro ($11,500) · sitio completo de 5 a 7 secciones</option><option>Business ($16,500) · varias páginas y blog</option><option>E-Commerce ($24,500) · tienda completa</option><option>Solo mantenimiento mensual</option><option>No lo sé aún, necesito orientación</option></select></label>
+        <label class="full">Giro del negocio<select name="g" data-label="Giro"><option value="">Selecciona tu giro</option><option>Restaurante / Gastronomía</option><option>Moda / Ropa</option><option>Belleza / Cuidado de la piel</option><option>Fotografía / Arte / Estudio creativo</option><option>Inmobiliaria</option><option>Deporte / Bienestar</option><option>Tecnología / Software</option><option>Comercio / Tienda en línea</option><option>Servicios profesionales</option><option>Otro</option></select></label>
+        <label class="full">¿Qué necesitas lograr con tu sitio?<textarea name="o" data-label="Objetivo"></textarea></label>
+        <button class="btn" type="submit"><svg class="i"><use href="#wa"/></svg>Enviar por WhatsApp</button>
+        <small>Se abre WhatsApp con tu solicitud lista. Sin formularios de terceros.</small>
+      </form>
     </div>
-  </div>
-  <p class="pricing-note">Precios en MXN · Equivalencias USD aproximadas · IVA no incluido · Proyectos fuera de alcance se cotizan por separado</p>
-</section>
-
-<div class="divider"></div>
-
-<!-- PORTAFOLIO -->
-<section id="portafolio" class="port-section">
-  <div class="s-label">Mockups por sector</div>
-  <h2 class="s-title">Lo que podemos hacer<br>por tu marca.</h2>
-  <p style="font-size:0.85rem;color:var(--dim);max-width:560px;line-height:1.85;margin-bottom:1rem">Cada sector pide un lenguaje visual distinto. Una galería de arte no se ve igual que un club de pádel. Estos son ejemplos de la dirección que damos a sitios reales — diseñados a medida, sin plantillas.</p>
-  <div class="port-grid">
-    <div class="mock wide"><div class="bc"><span class="bc-dot"></span><span class="bc-dot"></span><span class="bc-dot"></span><span class="bc-url">casamole.mx</span><span class="bc-pad"></span></div><div class="mock-body"><div class="m-mole"><div class="m-mole-top"><span>Casa Mole · Polanco</span><span>Menú · Reservas · Historia · ES / EN</span></div><div><div class="m-mole-h"><em>de la milpa</em><span>a la mesa.</span></div><p class="m-mole-sub">Cocina mexicana de raíz contemporánea. Maíz nixtamalizado en casa, productores locales, fuego vivo.</p></div><div class="m-mole-foot"><span class="m-mole-btn">Reservar mesa</span><div class="m-mole-rule"><span>Mié — Dom</span><span>13:00 — 23:00</span><span>★ ★ ★ ★ ★</span></div></div></div><div class="mock-label"><span class="mock-name">Casa Mole — Restaurante</span><span class="mock-tag">Gastronomía · Editorial</span></div></div></div>
-    <div class="mock tall"><div class="bc"><span class="bc-dot"></span><span class="bc-dot"></span><span class="bc-dot"></span><span class="bc-url">pivot.io</span><span class="bc-pad"></span></div><div class="mock-body"><div class="m-pivot"><div class="m-pivot-top"><b>pivot</b><div class="m-pivot-nav"><span>Product</span><span>Pricing</span></div></div><div class="m-pivot-mid"><span class="m-pivot-pill">Nuevo · v3.0</span><h2 class="m-pivot-h">Tu data,<br><span>en tiempo real.</span></h2><p class="m-pivot-sub">Dashboards conectados a tu stack. Sin SQL, sin ingenieros.</p></div><div class="m-pivot-foot"><span class="m-pivot-btn">Empezar gratis</span><span class="m-pivot-btn2">Ver demo</span></div></div><div class="mock-label"><span class="mock-name">Pivot — Analytics SaaS</span><span class="mock-tag">Tech · Producto</span></div></div></div>
-    <div class="mock med"><div class="bc"><span class="bc-dot"></span><span class="bc-dot"></span><span class="bc-dot"></span><span class="bc-url">vertice-propiedades.com</span><span class="bc-pad"></span></div><div class="mock-body"><div class="m-vertice"><div class="m-vertice-top"><b>VÉRTICE</b><span>Propiedades · MX</span></div><h2 class="m-vertice-h">Casas con <em>historia</em><br>en la Roma.</h2><div class="m-vertice-grid"><div class="m-vertice-img"></div><div class="m-vertice-img2"></div></div><div class="m-vertice-foot"><span><b>14 propiedades</b> · actualizado hoy</span><span>Agendar visita →</span></div></div><div class="mock-label"><span class="mock-name">Vértice Propiedades</span><span class="mock-tag">Real Estate · Premium</span></div></div></div>
-    <div class="mock med"><div class="bc"><span class="bc-dot"></span><span class="bc-dot"></span><span class="bc-dot"></span><span class="bc-url">sur.coffee</span><span class="bc-pad"></span></div><div class="mock-body"><div class="m-sur"><div class="m-sur-top"><b>SUR</b><span>Coffee Roasters · Oax</span></div><h2 class="m-sur-h">Café <em>de origen</em><br>tostado<br>al día.</h2><div class="m-sur-foot"><span class="m-sur-chip fill">Comprar grano</span><span class="m-sur-chip">Suscripción</span><span class="m-sur-chip">Sucursales</span></div></div><div class="mock-label"><span class="mock-name">Sur Coffee Roasters</span><span class="mock-tag">E-Commerce · Specialty</span></div></div></div>
-    <div class="mock med"><div class="bc"><span class="bc-dot"></span><span class="bc-dot"></span><span class="bc-dot"></span><span class="bc-url">lumen-gallery.art</span><span class="bc-pad"></span></div><div class="mock-body"><div class="m-lumen"><div class="m-lumen-top"><b>LUMEN</b><span>Gallery · CDMX</span><span>Exhibitions / Artists / Visit</span></div><div class="m-lumen-grid"><div class="m-lumen-cell"><span class="m-lumen-cap">Solana, 2024</span></div><div class="m-lumen-cell"><span class="m-lumen-cap">Vértice, 2025</span></div><div class="m-lumen-cell"><span class="m-lumen-cap">Hueco</span></div><div class="m-lumen-cell"><span class="m-lumen-cap">Cielo bajo</span></div><div class="m-lumen-cell"><span class="m-lumen-cap">Cobalto</span></div></div></div><div class="mock-label"><span class="mock-name">Lumen Gallery</span><span class="mock-tag">Arte · Cultural</span></div></div></div>
-    <div class="mock med"><div class="bc"><span class="bc-dot"></span><span class="bc-dot"></span><span class="bc-dot"></span><span class="bc-url">tlali.shop</span><span class="bc-pad"></span></div><div class="mock-body"><div class="m-tlali"><div class="m-tlali-top"><b>tlali</b><span>Skincare botánico</span></div><div class="m-tlali-mid"><div class="m-tlali-bottle">serum</div><div class="m-tlali-copy"><h3>Sérum nocturno con cempasúchil.</h3><p>Aceite frío, prensado en lotes pequeños. Reduce manchas, ilumina al despertar.</p></div></div><div class="m-tlali-foot"><span class="m-tlali-price">$ 740 MXN</span><span class="m-tlali-btn">Agregar</span></div></div><div class="mock-label"><span class="mock-name">Tlali Skincare</span><span class="mock-tag">Beauty · DTC</span></div></div></div>
-    <div class="mock med"><div class="bc"><span class="bc-dot"></span><span class="bc-dot"></span><span class="bc-dot"></span><span class="bc-url">vertexpadel.club</span><span class="bc-pad"></span></div><div class="mock-body"><div class="m-vertex"><div class="m-vertex-top"><b>VERTEX</b><span>Padel Club · Lomas</span></div><h2 class="m-vertex-h">Reserva.<br>Juega.<br><span>Gana.</span></h2><div class="m-vertex-foot"><span class="m-vertex-stat"><b>06</b> canchas</span><span class="m-vertex-stat"><b>24/7</b> reservas</span><span class="m-vertex-stat"><b>+1.2K</b> socios</span></div><span class="m-vertex-btn">Reservar hora →</span></div><div class="mock-label"><span class="mock-name">Vertex Padel Club</span><span class="mock-tag">Deporte · Booking</span></div></div></div>
-    <div class="mock wide"><div class="bc"><span class="bc-dot"></span><span class="bc-dot"></span><span class="bc-dot"></span><span class="bc-url">aranxa.studio</span><span class="bc-pad"></span></div><div class="mock-body"><div class="m-aranxa"><div class="m-aranxa-top"><b>Aranxa</b><span>Estudio</span><span>Editorial / Retrato / Contacto</span></div><div class="m-aranxa-grid"><div class="m-aranxa-img"></div><div class="m-aranxa-side"><div><h3>"La luz no se busca, se espera."<span>Serie · Hojas secas, 2025</span></h3><p>Una conversación entre la modelo y el final de la tarde. Filmado en 6×7, sin retoque digital.</p></div><small>← Anterior · 04 / 12 · Siguiente →</small></div></div></div><div class="mock-label"><span class="mock-name">Aranxa Estudio</span><span class="mock-tag">Fotografía · Portafolio</span></div></div></div>
-    <div class="mock sml"><div class="bc"><span class="bc-dot"></span><span class="bc-dot"></span><span class="bc-dot"></span><span class="bc-url">mantra.mx</span><span class="bc-pad"></span></div><div class="mock-body"><div class="m-mantra"><div class="m-mantra-top"><b>mantra</b><span>Yoga · Méx</span></div><h2 class="m-mantra-h">Respira.<em>Clases · Maestros · Retiros</em></h2><div class="m-mantra-foot"><span>Prueba 7 días</span><b>$ 290 mxn</b></div></div><div class="mock-label"><span class="mock-name">Mantra Yoga</span><span class="mock-tag">Wellness · Membresía</span></div></div></div>
-    <div class="mock sml"><div class="bc"><span class="bc-dot"></span><span class="bc-dot"></span><span class="bc-dot"></span><span class="bc-url">~ /noj-studio/site</span><span class="bc-pad"></span></div><div class="mock-body"><div class="m-code"><div class="m-code-top"><span class="act">index.html</span><span>main.css</span><span>app.js</span><b style="margin-left:auto">⏵ build</b></div><div class="m-code-body"><span class="com">/* No'j Studio · &copy; 2025 */</span><br><span class="kw">const</span> <span class="var">brand</span> = {<br>&nbsp;&nbsp;name: <span class="str">'No\'j'</span>,<br>&nbsp;&nbsp;tone: <span class="str">'editorial'</span>,<br>&nbsp;&nbsp;color: <span class="str">'#84b4c9'</span>,<br>&nbsp;&nbsp;speed: <span class="num">98</span><br>};<br><br><span class="kw">export</span> <span class="kw">function</span> <span class="fn">launch</span>() {<br>&nbsp;&nbsp;<span class="kw">return</span> <span class="var">brand</span>;<br>}</div></div><div class="mock-label"><span class="mock-name">Código a medida</span><span class="mock-tag">HTML · CSS · JS</span></div></div></div>
-  </div>
-</section>
-
-<div class="divider"></div>
-
-<!-- CONTACT -->
-<section id="contacto" class="contact-section">
-  <div class="contact-inner">
-    <div class="contact-left">
-      <div class="s-label">Trabajemos juntos</div>
-      <h2 class="s-title">¿Listo para<br>un sitio que<br>se vea distinto?</h2>
-      <p class="contact-sub">Cuéntanos de tu marca, tu sector y lo que quieres lograr. Te mandamos una propuesta concreta en menos de 48 horas.</p>
-      <div class="contact-channels">
-        <a href="https://wa.me/525574582059" target="_blank" class="channel">
-          <div class="channel-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.07 1.18 2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg></div>
-          <div class="channel-info"><div class="channel-label">WhatsApp</div><div class="channel-val">+52 55 7458 2059</div></div>
-          <span class="channel-arrow">→</span>
-        </a>
-        <a href="mailto:nojstudiomx@gmail.com" class="channel">
-          <div class="channel-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
-          <div class="channel-info"><div class="channel-label">Email</div><div class="channel-val">nojstudiomx@gmail.com</div></div>
-          <span class="channel-arrow">→</span>
-        </a>
-        <a href="https://instagram.com/nojstudiomx" target="_blank" class="channel">
-          <div class="channel-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></div>
-          <div class="channel-info"><div class="channel-label">Instagram</div><div class="channel-val">@nojstudiomx</div></div>
-          <span class="channel-arrow">→</span>
-        </a>
-      </div>
-    </div>
-    <div class="contact-form">
-      <div class="form-title">Cuéntanos de tu proyecto</div>
-      <p class="form-sub">Llenamos tu brief en 2 minutos. Te escribimos en menos de 48h.</p>
-      <div class="form-2col">
-        <div class="form-row"><label>Nombre</label><input type="text" id="f-nombre" placeholder="Tu nombre"></div>
-        <div class="form-row"><label>Empresa / Marca</label><input type="text" id="f-empresa" placeholder="Nombre de tu negocio"></div>
-      </div>
-      <div class="form-2col">
-        <div class="form-row"><label>WhatsApp</label><input type="tel" id="f-wa" placeholder="+52 55 0000 0000"></div>
-        <div class="form-row"><label>Email</label><input type="email" id="f-email" placeholder="hola@tumarca.com"></div>
-      </div>
-      <div class="form-row">
-        <label>Paquete de interés</label>
-        <select id="f-paquete">
-          <option value="">Selecciona un paquete</option>
-          <option value="Starter ($5,000 MXN)">Starter — $5,000 MXN · Landing 1 página</option>
-          <option value="Pro ($11,500 MXN)">Pro — $11,500 MXN · Sitio completo 5–7 secciones</option>
-          <option value="Business ($16,500 MXN)">Business — $16,500 MXN · Multi-página + blog</option>
-          <option value="E-Commerce ($24,500 MXN)">E-Commerce — $24,500 MXN · Tienda completa</option>
-          <option value="Mantenimiento mensual">Solo mantenimiento mensual</option>
-          <option value="No lo sé aún">No lo sé aún, necesito orientación</option>
-        </select>
-      </div>
-      <div class="form-row">
-        <label>Sector / Giro</label>
-        <select id="f-sector">
-          <option value="">¿A qué se dedica tu negocio?</option>
-          <option>Restaurante / Gastronomía</option>
-          <option>Moda / Apparel</option>
-          <option>Belleza / Skincare</option>
-          <option>Fotografía / Arte / Estudio creativo</option>
-          <option>Inmobiliaria / Real Estate</option>
-          <option>Deporte / Wellness</option>
-          <option>Tecnología / SaaS</option>
-          <option>Retail / E-commerce</option>
-          <option>Servicios profesionales</option>
-          <option>Otro</option>
-        </select>
-      </div>
-      <div class="form-row"><label>¿Qué necesitas lograr con tu sitio?</label><textarea id="f-desc" placeholder="Cuéntanos brevemente — más ventas, más visibilidad, reemplazar un sitio antiguo…"></textarea></div>
-      <button class="form-submit" id="btn-wa">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.07 1.18 2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
-        Enviar por WhatsApp
-      </button>
-      <p class="form-note">Te abrirá WhatsApp con tu solicitud ya armada. Sin spam, sin CRM de terceros.</p>
-    </div>
-  </div>
-</section>
+  </section>
+</main>
 
 <footer>
-  <div class="footer-top">
-    <a href="index.html" class="footer-brand"><svg width="24" height="24" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><g stroke="#f4f2ed" stroke-width="6" stroke-linecap="square" fill="none"><polyline points="8,28 8,8 28,8"/><polyline points="72,8 92,8 92,28"/><polyline points="92,72 92,92 72,92"/><polyline points="28,92 8,92 8,72"/></g><line x1="20" y1="20" x2="80" y2="80" stroke="#f4f2ed" stroke-width="6" stroke-linecap="square"/><line x1="80" y1="20" x2="20" y2="80" stroke="#f4f2ed" stroke-width="6" stroke-linecap="square"/><circle cx="50" cy="50" r="6.5" fill="#0a0a0a"/><circle cx="50" cy="50" r="3.5" fill="#6fbdaa"/></svg><span class="footer-wordmark">NO'J STUDIO</span></a>
-    <nav class="footer-nav">
-      <a href="photography.html">Photography</a>
-      <a href="films.html">Films</a>
-      <a href="outdoor.html">Outdoor</a>
-      <a href="product.html">Product</a>
-      <a href="eventos.html">Eventos</a>
-      <a href="sports.html">Sports</a>
-      <a href="marketing.html">Marketing</a>
-      <a href="btl.html">BTL</a>
-    </nav>
-    <span class="footer-copy">© 2025 No'j Studio — CDMX</span>
-  </div>
-  <div class="footer-bottom">
-    <nav class="footer-legal">
-      <a href="avisodeprivacidad.html">Aviso de Privacidad</a>
-      <a href="terminosycondiciones.html">Términos y Condiciones</a>
-      <a href="politicadeimagenes.html">Política de Imágenes</a>
-    </nav>
-    <span class="footer-copy">Ciudad de México · <a href="mailto:nojstudiomx@gmail.com" style="color:rgba(255,255,255,0.18);text-decoration:none;">nojstudiomx@gmail.com</a></span>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a href="index.html" class="brand"><span class="mark"><svg><use href="#logo-t"/></svg></span><span><b>No'j Studio</b></span></a>
+        <p class="about">Estudio creativo de foto, video y contenido. Ciudad de México.</p>
+      </div>
+      <div><h4>Áreas</h4><ul><li><a href="photography.html">Fotografía</a></li><li><a href="films.html">Video y dron</a></li><li><a href="eventos.html">Eventos</a></li><li><a href="product.html">Producto</a></li><li><a href="sports.html">Deportes</a></li></ul></div>
+      <div><h4>Más</h4><ul><li><a href="outdoor.html">Naturaleza</a></li><li><a href="marketing.html">Marketing y marca</a></li><li><a href="btl.html">Activaciones BTL</a></li><li><a href="web.html">Sitios web</a></li></ul></div>
+      <div><h4>Contacto</h4><ul><li><a href="https://wa.me/525574582059" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="mailto:hola@nojstudio.mx">hola@nojstudio.mx</a></li><li><a href="https://instagram.com/nojstudiomx" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://youtube.com/@nojstudio" target="_blank" rel="noopener">YouTube</a></li></ul></div>
+    </div>
+    <div class="legal">
+      <span>© <span id="yr">2026</span> No'j Studio</span>
+      <span style="display:flex;gap:16px;flex-wrap:wrap"><a href="avisodeprivacidad.html">Aviso de privacidad</a><a href="terminosycondiciones.html">Términos y condiciones</a><a href="politicadeimagenes.html">Política de imágenes</a></span>
+    </div>
   </div>
 </footer>
 
-<script>
-document.querySelectorAll('.plan-cta').forEach(function(btn){
-  btn.addEventListener('click',function(e){
-    e.preventDefault();
-    var plan=this.getAttribute('data-plan');
-    var sel=document.getElementById('f-paquete');
-    if(sel&&plan){for(var i=0;i<sel.options.length;i++){if(sel.options[i].value===plan){sel.selectedIndex=i;break;}}}
-    document.getElementById('contacto').scrollIntoView({behavior:'smooth'});
-    setTimeout(function(){document.getElementById('f-nombre').focus();},600);
-  });
-});
-
-document.getElementById('btn-wa').addEventListener('click',function(){
-  var nombre=document.getElementById('f-nombre').value.trim();
-  var empresa=document.getElementById('f-empresa').value.trim();
-  var wa=document.getElementById('f-wa').value.trim();
-  var email=document.getElementById('f-email').value.trim();
-  var paquete=document.getElementById('f-paquete').value;
-  var sector=document.getElementById('f-sector').value;
-  var desc=document.getElementById('f-desc').value.trim();
-  var msg='Hola, me interesa cotizar un sitio web con No\'j Studio.\n\n';
-  if(nombre)msg+='👤 Nombre: '+nombre+'\n';
-  if(empresa)msg+='🏢 Empresa: '+empresa+'\n';
-  if(wa)msg+='📱 WhatsApp: '+wa+'\n';
-  if(email)msg+='✉️ Email: '+email+'\n';
-  if(paquete)msg+='📦 Paquete: '+paquete+'\n';
-  if(sector)msg+='🏷 Sector: '+sector+'\n';
-  if(desc)msg+='\n💬 '+desc;
-  window.open('https://wa.me/525574582059?text='+encodeURIComponent(msg),'_blank');
-});
-</script>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Vista ampliada">
+  <button class="x" id="lbX" aria-label="Cerrar"><svg class="i"><use href="#x"/></svg></button>
+  <button class="pv" id="lbP" aria-label="Anterior"><svg class="i"><use href="#l"/></svg></button>
+  <button class="nx" id="lbN" aria-label="Siguiente"><svg class="i"><use href="#r"/></svg></button>
+  <div id="lbStage" style="display:contents"></div>
+  <div class="cap" id="lbCap"></div>
+</div>
+<script src="assets/site.js" defer></script>
 </body>
 </html>
