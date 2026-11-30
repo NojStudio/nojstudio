@@ -187,7 +187,7 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stro
       <b id="bioNombre">Evento</b><br>
       <span class="cat" id="bioFecha"></span><br>
       <span id="bioTxt">Tómate una selfie y encuentra todas las fotos donde sales.</span><br>
-      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" style="vertical-align:-2px;margin-right:4px"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></svg><a id="bioIg" target="_blank" rel="noopener">@nojstudiomx</a>
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" style="vertical-align:-2px;margin-right:4px"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><a id="bioIg" target="_blank" rel="noopener">nojstudio.mx</a>
     </div>
     <div class="botones">
       <button class="b pri" id="btnSelfie"><svg class="i" viewBox="0 0 24 24"><path d="M3 8V6a2 2 0 012-2h2M17 4h2a2 2 0 012 2v2M21 16v2a2 2 0 01-2 2h-2M7 20H5a2 2 0 01-2-2v-2"/><circle cx="12" cy="11" r="3"/><path d="M7.5 17c1-1.8 2.7-2.7 4.5-2.7s3.5.9 4.5 2.7"/></svg>Encontrarme</button>
@@ -302,13 +302,14 @@ $('avIn').innerHTML = avatarHTML;
 $('bioNombre').textContent = [C.cliente, C.evento].filter(Boolean).join(' · ');
 $('bioFecha').textContent = [C.fecha, C.lugar].filter(Boolean).join(' · ');
 if (C.bio) $('bioTxt').textContent = C.bio;
-$('bioIg').textContent = '@' + IG; $('bioIg').href = `https://instagram.com/${IG}`;
+$('bioIg').textContent = 'nojstudio.mx';
 const CAMP = encodeURIComponent(location.pathname.split('/').filter(Boolean).pop() || 'galeria');
 const SITIO = (C.sitio || 'https://nojstudio.mx/').replace(/\/$/, '');
 const web = (ruta, de) => `${SITIO}${ruta}?utm_source=galeria&utm_medium=qr&utm_campaign=${CAMP}&utm_content=${de}`;
 $('lnkNoj').href = web('/', 'logo');
 $('dIg').href = web('/', 'destacada');
 $('pieNoj').href = web('/', 'pie');
+$('bioIg').href = web('/', 'bio');
 $('promoSitio').href = web('/', 'tarjeta');
 $('promoEventos').href = web('/eventos', 'tarjeta');
 $('dWa').href = `https://wa.me/${C.whatsapp || ''}?text=${encodeURIComponent(`Hola No'j, vi la galería de ${C.evento || 'un evento'} y quiero cotizar cobertura para mi evento.`)}`;
@@ -456,7 +457,7 @@ function post(f, k) {
       <span class="esp"></span>
       <button class="guardar" aria-label="Guardar foto">${ICO.down}Guardar</button>
     </div>
-    <div class="cap"><b>${USR}</b> ${C.evento || ''}${C.hashtag ? ' ' + C.hashtag : ''} · <a href="https://instagram.com/${IG}" target="_blank" rel="noopener">@${IG}</a></div>
+    <div class="cap"><b>${USR}</b> ${C.evento || ''}${C.hashtag ? ' ' + C.hashtag : ''} · <a href="${web('/', 'publicacion')}" target="_blank" rel="noopener">nojstudio.mx</a></div>
     <div class="fecha">${C.fecha || ''}</div>`;
   const like = el.querySelector('.corazon');
   const toggle = (forzar) => { const on = forzar ?? !likes.has(f.f); on ? likes.add(f.f) : likes.delete(f.f); like.classList.toggle('on', on); };
@@ -466,7 +467,7 @@ function post(f, k) {
     const t = Date.now(); if (t - ultimo < 320) { toggle(true); const p = el.querySelector('.pop'); p.classList.remove('on'); void p.offsetWidth; p.classList.add('on'); } ultimo = t;
   });
   el.querySelector('.guardar').onclick = () => guardar([f]);
-  el.querySelector('.enviar').onclick = () => guardar([f], `Mi foto en ${C.evento || 'el evento'} · @${IG}`);
+  el.querySelector('.enviar').onclick = () => guardar([f], `Mi foto en ${C.evento || 'el evento'} · Fotografía por No'j Studio · nojstudio.mx`);
   return el;
 }
 function abrirFeed(col, k) {
