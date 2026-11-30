@@ -1,565 +1,505 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-MX">
 <head><script>if(location.hostname==="nojstudio.github.io"){location.replace("https://nojstudio.mx"+location.pathname.replace(/^\/nojstudio/,"")+location.search+location.hash)}</script>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>No'j Studio — Imágenes que trabajan para ti</title>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>No'j Studio · Foto, video y contenido para marcas en CDMX</title>
+<meta name="description" content="Estudio creativo en Ciudad de México. Fotografía, video y dron, cobertura de eventos, producto, deportes, activaciones BTL, marketing y sitios web.">
+<link rel="canonical" href="https://nojstudio.mx/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="No'j Studio">
+<meta property="og:locale" content="es_MX">
+<meta property="og:url" content="https://nojstudio.mx/">
+<meta property="og:title" content="No'j Studio · Imágenes que trabajan para ti">
+<meta property="og:description" content="Foto, video, dron, eventos y contenido para marcas desde Ciudad de México.">
+<meta property="og:image" content="https://nojstudio.mx/images/web/port-aranxa.jpg">
+<meta name="theme-color" content="#EEEEEC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1B1B1B" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23151515'/%3E%3Cg stroke='%23f4f2ed' stroke-width='6' stroke-linecap='square' fill='none'%3E%3Cpolyline points='18,34 18,18 34,18'/%3E%3Cpolyline points='66,18 82,18 82,34'/%3E%3Cpolyline points='82,66 82,82 66,82'/%3E%3Cpolyline points='34,82 18,82 18,66'/%3E%3Cline x1='28' y1='28' x2='72' y2='72'/%3E%3Cline x1='72' y1='28' x2='28' y2='72'/%3E%3C/g%3E%3Ccircle cx='50' cy='50' r='7' fill='%23151515'/%3E%3Ccircle cx='50' cy='50' r='4' fill='%236fbdaa'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="images/web/reel-poster.jpg">
 <style>
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-:root {
-  --black: #0a0a0a;
-  --white: #f4f2ed;
-  --gray: #777;
-  --dim: rgba(255,255,255,0.45);
-  --accent: #6fbdaa;
-  --accent2:#c8b89a;
-  --line: rgba(255,255,255,0.07);
+/* No'j Studio · sitio
+   Mismo lenguaje que No'j OS: papel neutro, tinta, paneles con borde fino, esquinas suaves, verde No'j. */
+:root{
+  --bg:#EEEEEC; --panel:#F8F8F6; --card:#FFFFFF; --sunk:#EAEAE7; --hover:rgba(20,20,20,.05);
+  --ink:#151515; --ink-2:#2E2E2E; --mu:#5F5F5F; --dim:#8E8E8E;
+  --ln:#E4E4E1; --ln2:#D8D8D4; --ln3:#BDBDB8;
+  --accent:#1F5C50; --brand:#6FBDAA; --tint:#E1EFEA;
+  --night:#151515; --night-2:#1E1E1E; --on-night:#F4F2ED;
+  --f:'Inter',ui-sans-serif,system-ui,-apple-system,sans-serif;
+  --fs:'Instrument Serif',Georgia,serif;
+  --r:22px; --r-sm:14px; --pad:clamp(18px,3.2vw,40px);
+  color-scheme:light;
 }
-html { scroll-behavior: smooth; }
-body {
-  background: var(--black);
-  color: var(--white);
-  font-family: 'DM Sans', sans-serif;
-  font-weight: 300;
-  overflow-x: hidden;
-}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#1B1B1B; --panel:#212121; --card:#262626; --sunk:#2F2F2F; --hover:rgba(255,255,255,.06);
+  --ink:#F4F4F4; --ink-2:#D6D6D6; --mu:#A8A8A8; --dim:#7A7A7A;
+  --ln:#323232; --ln2:#3C3C3C; --ln3:#555555;
+  --accent:#7CC4B1; --tint:#1F302B; --night:#111111; --night-2:#191919;
+  color-scheme:dark;
+}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{background:var(--bg);color:var(--ink);font:430 15px/1.55 var(--f);-webkit-font-smoothing:antialiased;font-feature-settings:"ss01","cv11";overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+img,video{display:block;max-width:100%}
+::selection{background:var(--tint)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.wrap{width:min(1320px,100% - 2*clamp(12px,2vw,24px));margin-inline:auto}
+.serif{font-family:var(--fs);font-style:italic;font-weight:400;letter-spacing:-.01em}
 
-/* ═══════════ NAV ═══════════ */
-#site-header {
-  position: fixed;
-  top: 0; left: 0; right: 0;
-  z-index: 200;
-  background: rgba(10,10,10,0.92);
-  backdrop-filter: blur(14px);
-}
-nav {
-  display: flex; align-items: center; justify-content: space-between;
-  padding: 1.1rem 3rem;
-  border-bottom: 1px solid var(--line);
-}
-.nav-brand { display:flex; align-items:center; gap:0.8rem; text-decoration:none; }
-.nav-wordmark { font-family:'Bebas Neue',sans-serif; font-size:1.15rem; letter-spacing:0.18em; color:var(--white); }
-.nav-links { display:flex; align-items:center; gap:2.4rem; list-style:none; }
-.nav-links a { color:var(--gray); text-decoration:none; font-size:0.74rem; letter-spacing:0.12em; text-transform:uppercase; transition:color 0.2s; }
-.nav-links a:hover { color:var(--white); }
-.nav-cta { background:var(--accent) !important; color:var(--black) !important; padding:0.5rem 1.3rem; font-weight:500 !important; letter-spacing:0.1em !important; }
-.nav-cta:hover { background:var(--accent2) !important; }
+/* ---------- barra superior ---------- */
+.top{position:sticky;top:0;z-index:50;padding:12px 0}
+.bar{display:flex;align-items:center;gap:14px;background:color-mix(in srgb,var(--panel) 82%,transparent);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border:1px solid var(--ln);border-radius:18px;padding:8px 8px 8px 10px}
+.brand{display:flex;align-items:center;gap:11px;margin-right:auto}
+.mark{width:36px;height:36px;border-radius:10px;background:var(--night);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);display:grid;place-items:center;flex-shrink:0}
+.mark svg{width:22px;height:22px}
+.brand b{font:600 16px/1 var(--f);letter-spacing:-.02em}
+.brand small{display:block;font-size:11.5px;color:var(--dim);margin-top:3px;letter-spacing:0}
+.nav{display:flex;gap:2px}
+.nav a{padding:9px 13px;border-radius:11px;font-size:14px;color:var(--mu);transition:background .15s,color .15s}
+.nav a:hover{background:var(--hover);color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;height:42px;padding:0 18px;border-radius:12px;font-weight:550;font-size:14.5px;letter-spacing:-.005em;white-space:nowrap;transition:transform .15s,background .15s,border-color .15s}
+.btn:active{transform:scale(.98)}
+.btn.dark{background:var(--ink);color:var(--bg)}
+.btn.dark:hover{background:var(--ink-2)}
+.btn.line{border:1px solid var(--ln2);background:var(--card)}
+.btn.line:hover{border-color:var(--ln3)}
+.btn.sm{height:38px;padding:0 14px;font-size:14px}
+.menu-btn{display:none;width:40px;height:40px;border-radius:11px;border:1px solid var(--ln2);place-items:center}
+.sheet{display:none}
 
-/* ═══════════ HERO ═══════════ */
-.hero {
-  min-height: 100vh;
-  display: grid; grid-template-rows: 1fr auto;
-  padding: 0 3rem 5rem; padding-top: 2rem;
-  position: relative; overflow: hidden;
-}
-.hero-glow {
-  position:absolute; inset:0; pointer-events:none;
-  background:
-    radial-gradient(ellipse 55% 45% at 75% 35%, rgba(111,189,170,0.07) 0%, transparent 65%),
-    radial-gradient(ellipse 40% 50% at 20% 75%, rgba(200,184,154,0.04) 0%, transparent 60%);
-}
-.hero-watermark {
-  position:absolute; right:-6%; top:50%; transform:translateY(-50%);
-  width:52vw; opacity:0.03; pointer-events:none;
-}
-.hero-content { display:flex; flex-direction:column; justify-content:flex-end; padding-bottom:2rem; position:relative; }
-.hero-eyebrow {
-  display:flex; align-items:center; gap:1rem;
-  font-size:0.7rem; letter-spacing:0.22em; text-transform:uppercase;
-  color:var(--accent); margin-bottom:1.4rem;
-  animation:fadeUp 0.8s ease 0.2s both;
-}
-.hero-eyebrow::before { content:''; width:2.5rem; height:1px; background:var(--accent); }
-.hero-h1 {
-  font-family:'Bebas Neue',sans-serif;
-  font-size:clamp(4.5rem, 11vw, 10rem);
-  line-height:0.88; letter-spacing:0.015em; max-width:75vw;
-  animation:fadeUp 0.8s ease 0.35s both;
-}
-.hero-h1 em { font-style:normal; color:var(--accent); }
-.hero-foot {
-  display:flex; align-items:flex-end; justify-content:space-between;
-  position:relative; animation:fadeUp 0.8s ease 0.5s both;
-}
-.hero-tagline { font-size:1rem; color:var(--dim); font-style:italic; line-height:1.6; max-width:280px; }
-.hero-tagline small { display:block; font-size:0.72rem; font-style:normal; color:rgba(255,255,255,0.2); letter-spacing:0.06em; margin-top:0.5rem; }
-.btn {
-  display:inline-flex; align-items:center; gap:0.7rem;
-  padding:1rem 2rem; font-family:'DM Sans',sans-serif;
-  font-size:0.8rem; font-weight:500; letter-spacing:0.12em;
-  text-transform:uppercase; text-decoration:none; cursor:pointer; border:none; transition:all 0.25s;
-}
-.btn-primary { background:var(--white); color:var(--black); }
-.btn-primary:hover { background:var(--accent); color:var(--black); transform:translateY(-2px); }
-.btn-outline { background:transparent; color:var(--white); border:1px solid rgba(255,255,255,0.2); }
-.btn-outline:hover { border-color:var(--accent); color:var(--accent); }
-.hero-scroll {
-  position:absolute; bottom:-2.5rem; left:50%; transform:translateX(-50%);
-  display:flex; flex-direction:column; align-items:center; gap:0.5rem;
-  color:rgba(255,255,255,0.2); font-size:0.6rem; letter-spacing:0.2em; text-transform:uppercase;
-}
-.scroll-bar { width:1px; height:44px; background:linear-gradient(to bottom, rgba(255,255,255,0.3), transparent); animation:pulse 2s ease-in-out infinite; }
+/* ---------- panel principal (hero) ---------- */
+.hero{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);gap:clamp(18px,2.4vw,32px);background:var(--panel);border:1px solid var(--ln);border-radius:28px;padding:var(--pad);margin-top:4px}
+.hero-txt{display:flex;flex-direction:column;justify-content:space-between;gap:34px;padding:clamp(4px,1vw,12px) 0}
+.status{display:inline-flex;align-items:center;gap:9px;align-self:flex-start;padding:6px 12px 6px 10px;border:1px solid var(--ln2);border-radius:999px;font-size:13px;color:var(--mu);background:var(--card)}
+.dot{width:8px;height:8px;border-radius:50%;background:#2F9E6E;box-shadow:0 0 0 3px color-mix(in srgb,#2F9E6E 22%,transparent)}
+h1,h2{text-wrap:balance}
+h1{font:650 clamp(46px,6.6vw,96px)/.94 var(--f);letter-spacing:-.055em;margin-top:22px}
+h1 .serif{font-size:1.08em;color:var(--accent);letter-spacing:-.02em}
+.lead{font-size:clamp(16px,1.35vw,18.5px);color:var(--mu);max-width:44ch;line-height:1.5}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:12.5px;color:var(--mu);border:1px solid var(--ln);border-radius:999px;padding:4px 10px;background:var(--card)}
+.reel{position:relative;border-radius:20px;overflow:hidden;background:#0d0d0d;min-height:420px;isolation:isolate}
+.reel video,.reel>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.reel-ui{position:absolute;inset:auto 12px 12px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px;z-index:2}
+.glass{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 12px;border-radius:11px;background:rgba(15,15,15,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.14);color:#f4f2ed;font-size:13px;font-weight:500}
+.glass:hover{background:rgba(15,15,15,.72)}
+.reel-tag{position:absolute;top:12px;left:12px;z-index:2}
 
-/* ═══════════ SECTION BASE ═══════════ */
-section { padding:7rem 3rem; }
-.s-label { display:flex; align-items:center; gap:1rem; font-size:0.68rem; letter-spacing:0.25em; text-transform:uppercase; color:var(--accent); margin-bottom:0.9rem; }
-.s-label::before { content:''; width:2rem; height:1px; background:var(--accent); }
-.s-title { font-family:'Bebas Neue',sans-serif; font-size:clamp(2.8rem,5.5vw,5rem); letter-spacing:0.03em; line-height:0.95; margin-bottom:3rem; }
-.divider { width:100%; height:1px; background:var(--line); }
+/* ---------- secciones ---------- */
+section{padding-top:clamp(72px,9vw,128px)}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(22px,3vw,36px)}
+.eyebrow{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--dim);margin-bottom:14px}
+.eyebrow span{font-variant-numeric:tabular-nums;color:var(--accent);font-weight:600}
+h2{font:650 clamp(34px,4.6vw,64px)/1 var(--f);letter-spacing:-.045em}
+h2 .serif{color:var(--accent);font-size:1.08em}
+.head p{color:var(--mu);max-width:42ch;font-size:16px}
 
-/* ═══════════ VERTICALES NAV ═══════════ */
-.verticals-bar {
-  display: flex; align-items: center; gap: 0;
-  overflow-x: auto;
-  scrollbar-width: none;
-  border-bottom: 1px solid var(--line);
-  background: #0d0d0d;
-  padding: 0 3rem;
+/* áreas (chips con punto de color) */
+.areas{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px;margin-top:14px}
+.areas::-webkit-scrollbar{display:none}
+.area{display:inline-flex;align-items:center;gap:8px;flex-shrink:0;height:38px;padding:0 14px 0 12px;border-radius:12px;border:1px solid var(--ln);background:var(--panel);font-size:14px;color:var(--ink-2);transition:border-color .15s,background .15s}
+.area:hover{border-color:var(--ln3);background:var(--card)}
+.area i{width:8px;height:8px;border-radius:50%}
+
+/* servicios */
+.svc-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.svc{position:relative;display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--ln);border-radius:var(--r);padding:8px;transition:border-color .2s,transform .25s}
+.svc:hover{border-color:var(--ln3);transform:translateY(-2px)}
+.svc .ph{aspect-ratio:4/3;border-radius:15px;overflow:hidden;background:var(--sunk)}
+.svc .ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.svc:hover .ph img{transform:scale(1.04)}
+.svc .tx{padding:14px 10px 10px;display:flex;flex-direction:column;gap:6px;flex:1}
+.svc .row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.svc h3{font:600 18px/1.2 var(--f);letter-spacing:-.02em}
+.svc p{font-size:14px;color:var(--mu);line-height:1.45}
+.svc .go{width:30px;height:30px;border-radius:9px;border:1px solid var(--ln2);display:grid;place-items:center;color:var(--mu);transition:background .2s,color .2s,border-color .2s}
+.svc:hover .go{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.svc .n{font-size:12px;color:var(--dim);font-variant-numeric:tabular-nums}
+.svc.web .ph{display:flex;flex-direction:column;background:var(--night);padding:14px;gap:8px}
+.mini-ui{flex:1;border-radius:10px;background:var(--night-2);border:1px solid rgba(255,255,255,.07);padding:12px;display:flex;flex-direction:column;gap:8px}
+.mini-ui i{display:block;height:8px;border-radius:4px;background:rgba(255,255,255,.12)}
+.mini-ui i.a{width:38%;background:var(--brand)}
+.mini-ui i.b{width:72%}.mini-ui i.c{width:55%}
+.mini-ui .bx{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
+.mini-ui .bx span{border-radius:7px;background:rgba(255,255,255,.06)}
+
+/* BTL */
+.btl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.list{background:var(--panel);border:1px solid var(--ln);border-radius:var(--r);overflow:hidden}
+.li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;align-items:start;padding:20px 22px;border-top:1px solid var(--ln)}
+.li:first-child{border-top:0}
+.li .ic{width:40px;height:40px;border-radius:12px;background:var(--tint);color:var(--accent);display:grid;place-items:center}
+.li h3{font:600 17px/1.25 var(--f);letter-spacing:-.015em;margin-bottom:4px}
+.li p{font-size:14px;color:var(--mu)}
+.pill{font-size:12px;color:var(--mu);border:1px solid var(--ln2);border-radius:999px;padding:3px 9px;white-space:nowrap}
+.feature{position:relative;border-radius:var(--r);overflow:hidden;background:var(--night);color:var(--on-night);min-height:420px;display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(22px,3vw,36px)}
+.feature img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.62}
+.feature::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,10,0) 30%,rgba(10,10,10,.82))}
+.feature>*:not(img){position:relative;z-index:1}
+.feature h3{font:600 clamp(28px,3vw,42px)/1.04 var(--f);letter-spacing:-.04em;max-width:16ch}
+.feature h3 .serif{color:var(--brand)}
+.feature p{color:rgba(244,242,237,.72);max-width:46ch;margin:14px 0 20px;font-size:15px}
+.feature .btn{align-self:flex-start;background:#f4f2ed;color:#151515}
+
+/* portafolio */
+.port{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:clamp(150px,15vw,220px);gap:12px}
+.tile{position:relative;border-radius:var(--r);overflow:hidden;background:var(--sunk);cursor:zoom-in}
+.tile img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.tile:hover img{transform:scale(1.035)}
+.tile .glass{position:absolute;left:12px;bottom:12px;height:30px;font-size:12.5px;opacity:0;transform:translateY(4px);transition:opacity .25s,transform .25s}
+.tile:hover .glass,.tile:focus-visible .glass{opacity:1;transform:none}
+.t1{grid-column:span 2;grid-row:span 2}.t2{grid-column:span 2;grid-row:span 2}.t3{grid-column:span 2;grid-row:span 1}.t4{grid-column:span 2;grid-row:span 1}
+.t5{grid-column:span 3;grid-row:span 2}.t6{grid-column:span 3;grid-row:span 2}.t7{grid-column:span 6;grid-row:span 2}
+
+/* estudio */
+.studio{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:12px}
+.studio .card{background:var(--panel);border:1px solid var(--ln);border-radius:var(--r);padding:clamp(22px,3vw,40px)}
+.studio .brandcard{background:var(--night);color:var(--on-night);border-color:transparent;display:flex;flex-direction:column;justify-content:space-between;min-height:360px}
+.studio .brandcard{position:relative;overflow:hidden;isolation:isolate}
+.brandcard>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;opacity:.75}
+.brandcard::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(12,12,12,.55),rgba(12,12,12,.1) 40%,rgba(12,12,12,.75))}
+.brandcard svg{width:clamp(64px,7vw,96px);height:auto}
+.brandcard p{color:rgba(244,242,237,.6);font-size:13.5px;display:flex;justify-content:space-between;gap:10px}
+.studio h2{margin-bottom:20px}
+.studio .card p.b{color:var(--mu);font-size:16px;max-width:54ch;margin-bottom:12px}
+.studio .card p.b strong{color:var(--ink);font-weight:600}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:26px}
+.kpi{border:1px solid var(--ln);border-radius:16px;padding:16px;background:var(--card)}
+.kpi b{display:block;font:650 clamp(28px,3vw,38px)/1 var(--f);letter-spacing:-.04em}
+.kpi span{font-size:13px;color:var(--mu)}
+
+/* contacto */
+.contact{background:var(--night);color:var(--on-night);border-radius:28px;padding:clamp(28px,6vw,80px) var(--pad);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,60px);align-items:end}
+.contact h2{font-size:clamp(40px,6vw,84px)}
+.contact h2 .serif{color:var(--brand)}
+.contact .sub{color:rgba(244,242,237,.66);font-size:17px;margin-top:18px;max-width:40ch}
+.links{display:flex;flex-direction:column;gap:8px}
+.cl{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:16px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03);transition:background .2s,border-color .2s}
+.cl:hover{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.2)}
+.cl .ic{width:38px;height:38px;border-radius:11px;background:rgba(255,255,255,.07);display:grid;place-items:center;flex-shrink:0}
+.cl.main .ic{background:var(--brand);color:#0f2a24}
+.cl b{display:block;font-weight:600;font-size:15px}
+.cl small{color:rgba(244,242,237,.55);font-size:13px}
+.cl .arr{margin-left:auto;opacity:.5}
+
+/* pie */
+footer{padding:clamp(48px,6vw,80px) 0 calc(28px + env(safe-area-inset-bottom))}
+.foot{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:28px}
+.foot h4{font:600 13px/1 var(--f);color:var(--dim);margin-bottom:14px}
+.foot ul{list-style:none;display:flex;flex-direction:column;gap:9px}
+.foot li a{font-size:14px;color:var(--mu)}
+.foot li a:hover{color:var(--ink)}
+.foot .about{font-size:14px;color:var(--mu);max-width:34ch;margin-top:14px}
+.legal{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--ln);margin-top:40px;padding-top:20px;font-size:13px;color:var(--dim)}
+
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:100;background:rgba(8,8,8,.94);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:64px 16px}
+.lb.open{display:flex}
+.lb img,.lb video{max-width:min(1400px,100%);max-height:100%;border-radius:14px;object-fit:contain}
+.lb .x,.lb .pv,.lb .nx{position:fixed;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:#f4f2ed}
+.lb .x{top:16px;right:16px}.lb .pv{left:16px;top:50%;translate:0 -50%}.lb .nx{right:16px;top:50%;translate:0 -50%}
+.lb .cap{position:fixed;bottom:18px;left:50%;translate:-50% 0;color:rgba(244,242,237,.6);font-size:13px}
+
+/* aparición */
+.rv{opacity:0;transform:translateY(16px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+/* ---------- responsivo ---------- */
+@media (max-width:1100px){
+  .svc-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .foot{grid-template-columns:1fr 1fr}
 }
-.verticals-bar::-webkit-scrollbar { display:none; }
-.verticals-bar a {
-  display: flex; align-items: center; gap: 0.5rem;
-  padding: 0.85rem 1.4rem;
-  font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase;
-  color: var(--gray); text-decoration: none;
-  border-right: 1px solid var(--line);
-  white-space: nowrap;
-  transition: color 0.2s, background 0.2s;
+@media (max-width:900px){
+  .nav,.top .btn.dark{display:none}
+  .menu-btn{display:grid}
+  .sheet{position:fixed;inset:72px 12px auto 12px;z-index:49;background:var(--panel);border:1px solid var(--ln);border-radius:18px;padding:8px;flex-direction:column;box-shadow:0 24px 64px -20px rgba(0,0,0,.28)}
+  .sheet.open{display:flex}
+  .sheet a{padding:13px 14px;border-radius:11px;font-size:16px}
+  .sheet a:hover{background:var(--hover)}
+  .sheet .btn{margin-top:6px}
+  .hero{grid-template-columns:1fr;border-radius:24px}
+  .reel{min-height:0;aspect-ratio:16/10;order:-1}
+  .hero-txt{gap:26px}
+  h1{margin-top:18px}
+  .btl,.studio,.contact{grid-template-columns:1fr}
+  .feature{min-height:360px}
+  .svc-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:calc(-1*clamp(12px,2vw,24px));padding-inline:clamp(12px,2vw,24px);scroll-padding-inline:clamp(12px,2vw,24px)}
+  .svc-grid::-webkit-scrollbar{display:none}
+  .svc{flex:0 0 min(78vw,320px);scroll-snap-align:start}
+  .port{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:44vw}
+  .t1,.t2,.t5,.t6{grid-column:span 1;grid-row:span 2}.t3,.t4{grid-column:span 1;grid-row:span 1}.t7{grid-column:span 2;grid-row:span 1}
+  .tile .glass{opacity:1;transform:none}
 }
-.verticals-bar a:first-child { border-left: 1px solid var(--line); }
-.verticals-bar a:hover { color: var(--white); background: rgba(255,255,255,0.03); }
-.v-dot { width:6px; height:6px; border-radius:50%; flex-shrink:0; }
-
-/* ═══════════ SERVICES ═══════════ */
-.services-grid {
-  display:grid; grid-template-columns:repeat(5,1fr);
-  border:1px solid var(--line); gap:1px; background:var(--line); margin-top:3rem;
+@media (max-width:560px){
+  body{font-size:15px}
+  .brand small{display:none}
+  .li{grid-template-columns:40px minmax(0,1fr);padding:18px}
+  .li .pill{grid-column:2;justify-self:start}
+  .kpis{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .kpi{padding:12px}
+  .foot{grid-template-columns:1fr 1fr}
+  .foot>div:first-child{grid-column:1/-1}
+  .cta .btn{flex:1}
+  h2 br{display:none}
+  .studio .brandcard{min-height:280px}
 }
-.svc { background:var(--black); padding:2.5rem 1.8rem; position:relative; overflow:hidden; transition:background 0.3s; text-decoration:none; color:inherit; display:block; }
-.svc:hover { background:#111; }
-.svc::after { content:''; position:absolute; bottom:0; left:0; width:0; height:2px; background:var(--accent); transition:width 0.4s; }
-.svc:hover::after { width:100%; }
-.svc-num { font-family:'Bebas Neue',sans-serif; font-size:2.8rem; color:rgba(255,255,255,0.05); line-height:1; margin-bottom:1rem; }
-.svc-icon { font-size:1.4rem; margin-bottom:1rem; display:block; }
-.svc-name { font-family:'Bebas Neue',sans-serif; font-size:1.25rem; letter-spacing:0.06em; margin-bottom:0.7rem; }
-.svc-desc { font-size:0.78rem; color:var(--gray); line-height:1.75; }
-.svc-link {
-  display:inline-flex; align-items:center; gap:0.4rem;
-  margin-top:1.2rem; font-size:0.62rem; letter-spacing:0.16em; text-transform:uppercase;
-  color:var(--accent); opacity:0; transition:opacity 0.3s;
-}
-.svc:hover .svc-link { opacity:1; }
-
-/* ═══════════ BTL ═══════════ */
-.btl-section { background:#0d0d0d; position:relative; overflow:hidden; }
-.btl-glow { position:absolute; inset:0; background:radial-gradient(ellipse 50% 60% at 85% 50%, rgba(111,189,170,0.05) 0%, transparent 65%); pointer-events:none; }
-.btl-intro { font-size:0.95rem; color:var(--dim); line-height:1.85; max-width:560px; margin-bottom:3.5rem; }
-.btl-grid { display:grid; grid-template-columns:1fr 1fr; gap:2px; background:var(--line); }
-.btl-card { background:#0a0a0a; padding:2.8rem 2.4rem; transition:background 0.3s; position:relative; }
-.btl-card:hover { background:#121212; }
-.btl-bar { width:36px; height:2px; background:var(--accent); margin-bottom:1.6rem; transition:width 0.4s; }
-.btl-card:hover .btl-bar { width:72px; }
-.btl-name { font-family:'Bebas Neue',sans-serif; font-size:1.5rem; letter-spacing:0.05em; margin-bottom:0.9rem; }
-.btl-desc { font-size:0.8rem; color:var(--gray); line-height:1.8; }
-.btl-tag { display:inline-block; margin-top:1.4rem; font-size:0.62rem; letter-spacing:0.18em; text-transform:uppercase; color:var(--accent); border:1px solid rgba(111,189,170,0.25); padding:0.28rem 0.7rem; }
-.btl-highlight {
-  grid-column:span 2; background:#0f0f0f; padding:3rem 2.4rem;
-  display:flex; align-items:center; justify-content:space-between; gap:3rem;
-  border-top:1px solid var(--line);
-}
-.btl-hl-title { font-family:'Bebas Neue',sans-serif; font-size:clamp(1.8rem,3vw,3rem); line-height:1.05; letter-spacing:0.02em; }
-.btl-hl-title span { color:var(--accent); }
-.btl-hl-sub { font-size:0.8rem; color:var(--gray); max-width:320px; line-height:1.8; }
-
-/* ═══════════ PORTFOLIO ═══════════ */
-.portfolio-section { background:#070707; }
-.port-grid { display:grid; grid-template-columns:repeat(3,1fr); grid-template-rows:230px 230px; gap:3px; margin-top:3rem; }
-.port-item { background:#181818; position:relative; overflow:hidden; cursor:pointer; }
-.port-item:first-child { grid-row:span 2; }
-.port-ph { width:100%; height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:0.5rem; color:rgba(255,255,255,0.12); font-size:0.68rem; letter-spacing:0.12em; text-transform:uppercase; }
-.port-ph-icon { font-size:1.6rem; opacity:0.35; }
-.port-overlay { position:absolute; inset:0; background:rgba(10,10,10,0.72); display:flex; align-items:flex-end; padding:1.4rem; opacity:0; transition:opacity 0.3s; }
-.port-item:hover .port-overlay { opacity:1; }
-.port-tag { font-size:0.66rem; letter-spacing:0.16em; text-transform:uppercase; color:var(--accent); border:1px solid rgba(111,189,170,0.3); padding:0.28rem 0.7rem; }
-.port-overlay { display:none !important; }
-
-/* ═══════════ ABOUT ═══════════ */
-.about-inner { display:grid; grid-template-columns:1fr 1fr; gap:6rem; align-items:center; }
-.about-visual { aspect-ratio:4/5; background:#141414; display:flex; align-items:center; justify-content:center; position:relative; overflow:hidden; }
-.about-visual-logo { opacity:0.12; width:55%; }
-.about-visual-caption { position:absolute; bottom:1.5rem; left:1.5rem; font-size:0.62rem; letter-spacing:0.16em; text-transform:uppercase; color:rgba(255,255,255,0.3); }
-.about-body p { font-size:0.92rem; color:var(--dim); line-height:1.95; margin-bottom:1.4rem; }
-.about-stats { display:flex; gap:3rem; margin-top:2.5rem; padding-top:2.5rem; border-top:1px solid var(--line); }
-.stat-n { font-family:'Bebas Neue',sans-serif; font-size:3rem; color:var(--accent); line-height:1; display:block; }
-.stat-l { font-size:0.68rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--gray); margin-top:0.3rem; display:block; }
-
-/* ═══════════ CONTACT ═══════════ */
-.contact-section { background:var(--white); color:var(--black); text-align:center; padding:8rem 3rem; }
-.contact-section .s-label { color:rgba(0,0,0,0.45); justify-content:center; }
-.contact-section .s-label::before { background:rgba(0,0,0,0.3); }
-.contact-section .s-title { color:var(--black); }
-.contact-sub { font-size:0.95rem; color:#666; max-width:380px; margin:0 auto 3rem; line-height:1.75; }
-.contact-btns { display:flex; gap:1rem; justify-content:center; flex-wrap:wrap; }
-.btn-dark { background:var(--black); color:var(--white); border:none; }
-.btn-dark:hover { background:#222; }
-.btn-border-dark { background:transparent; color:var(--black); border:1px solid rgba(0,0,0,0.25); }
-.btn-border-dark:hover { background:var(--black); color:var(--white); }
-.social-links { display:flex; gap:2.5rem; justify-content:center; margin-top:3rem; }
-.social-links a { font-size:0.7rem; letter-spacing:0.16em; text-transform:uppercase; color:#999; text-decoration:none; transition:color 0.2s; }
-.social-links a:hover { color:var(--black); }
-
-/* ═══════════ FOOTER ═══════════ */
-footer { background:var(--black); padding:2rem 3rem; border-top:1px solid var(--line); }
-.footer-top { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:1rem; }
-.footer-bottom { display:flex; align-items:center; justify-content:space-between; margin-top:1.2rem; padding-top:1rem; border-top:1px solid rgba(255,255,255,0.05); flex-wrap:wrap; gap:0.75rem; }
-.footer-brand { display:flex; align-items:center; gap:0.7rem; text-decoration:none; }
-.footer-wordmark { font-family:'Bebas Neue',sans-serif; font-size:0.95rem; letter-spacing:0.16em; color:var(--gray); }
-.footer-copy { font-size:0.68rem; color:rgba(255,255,255,0.15); letter-spacing:0.08em; }
-.footer-legal { display:flex; gap:1.5rem; flex-wrap:wrap; justify-content:center; margin-top:0.5rem; }
-.footer-legal a { font-size:0.62rem; letter-spacing:0.1em; text-transform:uppercase; color:rgba(255,255,255,0.18); text-decoration:none; transition:color 0.2s; }
-.footer-legal a:hover { color:var(--accent); }
-.footer-verticals { display:flex; gap:1.5rem; flex-wrap:wrap; justify-content:center; }
-.footer-verticals a { font-size:0.65rem; letter-spacing:0.14em; text-transform:uppercase; color:rgba(255,255,255,0.2); text-decoration:none; transition:color 0.2s; }
-.footer-verticals a:hover { color:var(--accent); }
-
-/* ═══════════ ANIMATIONS ═══════════ */
-@keyframes fadeUp { from{opacity:0;transform:translateY(28px)} to{opacity:1;transform:translateY(0)} }
-@keyframes pulse { 0%,100%{opacity:.3} 50%{opacity:1} }
-
-/* ═══════════ RESPONSIVE ═══════════ */
-@media (max-width: 768px) {
-  nav { padding:1rem 1.5rem; }
-  .nav-links { display:none; }
-  section { padding:5rem 1.5rem; }
-  .hero { padding:0 1.5rem 4rem; padding-top: 2rem; }
-  .hero-h1 { font-size:clamp(3.5rem,14vw,6rem); max-width:100%; }
-  .hero-foot { flex-direction:column; gap:2rem; align-items:flex-start; }
-  .verticals-bar { padding:0 1rem; }
-  .services-grid { grid-template-columns:1fr 1fr; }
-  .btl-grid { grid-template-columns:1fr; }
-  .btl-highlight { flex-direction:column; gap:1.5rem; grid-column:span 1; }
-  .port-grid { grid-template-columns:1fr 1fr; grid-template-rows:auto; }
-  .port-item:first-child { grid-row:span 1; }
-  .about-inner { grid-template-columns:1fr; gap:3rem; }
-  .about-visual { aspect-ratio:3/2; }
-  .footer-verticals { display:none; }
-}
-
-/* ▸ Portafolio — cuadros 1:1 (encuadres) */
-.port-grid{grid-template-rows:unset !important;}
-.port-grid .port-item{aspect-ratio:1/1;}
-.port-grid .port-item:first-child{aspect-ratio:auto;}
 </style>
-
-<script>
-(function() {
-  function setOffsets() {
-    var header = document.getElementById('site-header');
-    var spacer = document.getElementById('header-spacer');
-    if (!header) return;
-    var h = header.getBoundingClientRect().height;
-    if (spacer) spacer.style.height = h + 'px';
-  }
-  setOffsets();
-  window.addEventListener('resize', setOffsets);
-  window.addEventListener('load', setOffsets);
-  setTimeout(setOffsets, 200);
-})();
-</script>
 </head>
 <body>
 
-<!-- ══ HEADER ══ -->
-<div id="site-header">
-<nav>
-  <a href="#inicio" class="nav-brand">
-    <svg width="38" height="38" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><g stroke="#f4f2ed" stroke-width="6" stroke-linecap="square" fill="none"><polyline points="8,28 8,8 28,8"/><polyline points="72,8 92,8 92,28"/><polyline points="92,72 92,92 72,92"/><polyline points="28,92 8,92 8,72"/></g><line x1="20" y1="20" x2="80" y2="80" stroke="#f4f2ed" stroke-width="6" stroke-linecap="square"/><line x1="80" y1="20" x2="20" y2="80" stroke="#f4f2ed" stroke-width="6" stroke-linecap="square"/><circle cx="50" cy="50" r="6.5" fill="#0a0a0a"/><circle cx="50" cy="50" r="3.5" fill="#6fbdaa"/></svg>
-    <span class="nav-wordmark">NO'J STUDIO</span>
-  </a>
-  <ul class="nav-links">
-    <li><a href="#servicios">Servicios</a></li>
-    <li><a href="#btl">Experiencias</a></li>
-    <li><a href="#portafolio">Portafolio</a></li>
-    <li><a href="#nosotros">Nosotros</a></li>
-    <li><a href="#contacto" class="nav-cta">Cotizar</a></li>
-  </ul>
-</nav>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo" viewBox="0 0 100 100"><g stroke="currentColor" stroke-width="6" stroke-linecap="square" fill="none"><polyline points="8,28 8,8 28,8"/><polyline points="72,8 92,8 92,28"/><polyline points="92,72 92,92 72,92"/><polyline points="28,92 8,92 8,72"/><line x1="20" y1="20" x2="80" y2="80"/><line x1="80" y1="20" x2="20" y2="80"/></g><circle cx="50" cy="50" r="7" fill="#151515"/><circle cx="50" cy="50" r="3.8" fill="#6fbdaa"/></symbol>
+  <symbol id="arr" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+  <symbol id="wa" viewBox="0 0 24 24"><path d="M20.5 11.6a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.5-4.3A8.5 8.5 0 1 1 20.5 11.6Z"/><path d="M9 8.6c.2-.5.5-.5.8-.5h.5c.2 0 .4.1.5.4l.7 1.6c.1.2 0 .5-.1.6l-.5.6c-.1.1-.2.3 0 .5.6 1 1.4 1.8 2.4 2.3.2.1.4.1.5 0l.6-.7c.2-.2.4-.2.6-.1l1.6.8c.2.1.3.3.3.5 0 .9-.7 1.8-1.7 1.8-2.9 0-6-3.1-6-5.9 0-.5.2-1 .4-1.4Z"/></symbol>
+  <symbol id="mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></symbol>
+  <symbol id="doc" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></symbol>
+  <symbol id="ig" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></symbol>
+  <symbol id="yt" viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="m10 9.2 5 2.8-5 2.8z"/></symbol>
+  <symbol id="spark" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"/></symbol>
+  <symbol id="cube" viewBox="0 0 24 24"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/></symbol>
+  <symbol id="cam" viewBox="0 0 24 24"><path d="M4 8h3l2-2.5h6L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+  <symbol id="tent" viewBox="0 0 24 24"><path d="M3 20 12 4l9 16zM12 4v16M8.5 20 12 13l3.5 7"/></symbol>
+  <symbol id="vol0" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m16 9 5 6M21 9l-5 6"/></symbol>
+  <symbol id="vol1" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></symbol>
+  <symbol id="max" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+  <symbol id="menu" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></symbol>
+  <symbol id="x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="l" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+  <symbol id="r" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+</svg>
 
-<!-- ══ VERTICALS BAR ══ -->
-<div class="verticals-bar">
-  <a href="photography.html"><span class="v-dot" style="background:#b8a4c8;"></span>Photography</a>
-  <a href="films.html"><span class="v-dot" style="background:#7aaccc;"></span>Films</a>
-  <a href="outdoor.html"><span class="v-dot" style="background:#8fbe8f;"></span>Outdoor</a>
-  <a href="product.html"><span class="v-dot" style="background:#c8b89a;"></span>Product</a>
-  <a href="eventos.html"><span class="v-dot" style="background:#cc9a7a;"></span>Eventos</a>
-  <a href="sports.html"><span class="v-dot" style="background:#cc7a7a;"></span>Sports</a>
-  <a href="marketing.html"><span class="v-dot" style="background:#6fbdaa;"></span>Marketing</a>
-  <a href="btl.html"><span class="v-dot" style="background:#d4a5c9;"></span>BTL</a>
-  <a href="web.html"><span class="v-dot" style="background:#84b4c9;"></span>Web</a>
-</div>
-</div><!-- /site-header -->
-<div id="header-spacer" style="display:block;"></div>
-
-<!-- ══ HERO ══ -->
-<section class="hero" id="inicio">
-  <div class="hero-glow"></div>
-  <svg class="hero-watermark" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><g stroke="#ffffff" stroke-width="5" stroke-linecap="square" fill="none"><polyline points="8,28 8,8 28,8"/><polyline points="72,8 92,8 92,28"/><polyline points="92,72 92,92 72,92"/><polyline points="28,92 8,92 8,72"/></g><line x1="20" y1="20" x2="80" y2="80" stroke="#ffffff" stroke-width="5" stroke-linecap="square"/><line x1="80" y1="20" x2="20" y2="80" stroke="#ffffff" stroke-width="5" stroke-linecap="square"/><circle cx="50" cy="50" r="5" fill="#ffffff"/></svg>
-  <div class="hero-content">
-    <div class="hero-eyebrow">Foto · Video · Dron · BTL · IA</div>
-    <h1 class="hero-h1">
-      Imágenes<br>que<br><em>trabajan</em><br>para ti.
-    </h1>
+<header class="top">
+  <div class="wrap bar">
+    <a href="#inicio" class="brand" aria-label="No'j Studio, inicio">
+      <span class="mark"><svg style="color:#f4f2ed"><use href="#logo"/></svg></span>
+      <span><b>No'j Studio</b><small>Foto · Video · Contenido</small></span>
+    </a>
+    <nav class="nav" aria-label="Principal">
+      <a href="#servicios">Servicios</a>
+      <a href="#experiencias">Experiencias</a>
+      <a href="#portafolio">Portafolio</a>
+      <a href="#estudio">Estudio</a>
+    </nav>
+    <a href="#contacto" class="btn dark sm">Cotizar proyecto</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Abrir menú" aria-expanded="false"><svg class="i"><use href="#menu"/></svg></button>
   </div>
-  <div class="hero-foot">
-    <p class="hero-tagline">
-      Estudio creativo especializado en contenido audiovisual que convierte.
-      <small>— No'j Studio · Ciudad de México</small>
-    </p>
-    <a href="#contacto" class="btn btn-primary">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.07 1.18 2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
-      Hablemos de tu proyecto
-    </a>
-  </div>
-  <div class="hero-scroll"><div class="scroll-bar"></div>scroll</div>
-</section>
+  <nav class="sheet" id="sheet" aria-label="Menú">
+    <a href="#servicios">Servicios</a>
+    <a href="#experiencias">Experiencias</a>
+    <a href="#portafolio">Portafolio</a>
+    <a href="#estudio">Estudio</a>
+    <a href="#contacto" class="btn dark">Cotizar proyecto</a>
+  </nav>
+</header>
 
-<!-- ══ SERVICIOS ══ -->
-<section id="servicios">
-  <div class="s-label">Lo que hacemos</div>
-  <h2 class="s-title">Servicios</h2>
-  <div class="services-grid">
-    <a class="svc" href="films.html">
-      <div class="svc-num">01</div>
-      <span class="svc-icon">🎬</span>
-      <div class="svc-name">Video & Dron</div>
-      <p class="svc-desc">Producción audiovisual aérea y terrestre. FPV, cinematografía, cortos y contenido de marca.</p>
-      <span class="svc-link">No'j Films →</span>
-    </a>
-    <a class="svc" href="photography.html">
-      <div class="svc-num">02</div>
-      <span class="svc-icon">📸</span>
-      <div class="svc-name">Fotografía</div>
-      <p class="svc-desc">Foto editorial, retratos, iluminación creativa de estudio y branding visual para empresas y creadores.</p>
-      <span class="svc-link">No'j Photography →</span>
-    </a>
-    <a class="svc" href="eventos.html">
-      <div class="svc-num">03</div>
-      <span class="svc-icon">📱</span>
-      <div class="svc-name">Contenido & Eventos</div>
-      <p class="svc-desc">Cobertura integral de eventos: corporativo, bodas, deportivos y culturales. Foto, video y dron en un solo paquete.</p>
-      <span class="svc-link">No'j Eventos →</span>
-    </a>
-    <a class="svc" href="marketing.html">
-      <div class="svc-num">04</div>
-      <span class="svc-icon">🤖</span>
-      <div class="svc-name">Marketing con IA</div>
-      <p class="svc-desc">Campañas inteligentes, automatización de contenido y análisis de audiencia potenciados con inteligencia artificial.</p>
-      <span class="svc-link">No'j Marketing →</span>
-    </a>
-    <a class="svc" href="product.html">
-      <div class="svc-num">05</div>
-      <span class="svc-icon">🎪</span>
-      <div class="svc-name">Foto & Video Producto</div>
-      <p class="svc-desc">E-commerce, catálogos, still life y lifestyle de producto. Cada objeto en su mejor versión.</p>
-      <span class="svc-link">No'j Product →</span>
-    </a>
-  </div>
-</section>
+<main class="wrap" id="inicio">
 
-<div class="divider"></div>
-
-<!-- ══ BTL ══ -->
-<section id="btl" class="btl-section">
-  <div class="btl-glow"></div>
-  <div class="s-label">Más allá de la pantalla</div>
-  <h2 class="s-title">Experiencias<br>& Activaciones BTL</h2>
-  <p class="btl-intro">Diseñamos y documentamos activaciones que crean momentos reales entre tu marca y tu audiencia. Del concepto a la ejecución — y del evento al contenido que lo inmortaliza.</p>
-  <div class="btl-grid">
-    <div class="btl-card">
-      <div class="btl-bar"></div>
-      <div class="btl-name">Activaciones de Marca</div>
-      <p class="btl-desc">Experiencias en punto de venta, lanzamientos de producto y eventos diseñados para sorprender y generar conversación orgánica.</p>
-      <span class="btl-tag">Brand Activation</span>
+  <!-- Portada -->
+  <div class="hero">
+    <div class="hero-txt">
+      <div>
+        <span class="status"><span class="dot"></span>Agenda abierta · Ciudad de México</span>
+        <h1>Imágenes que <span class="serif">trabajan</span> para ti.</h1>
+      </div>
+      <p class="lead">Somos un estudio creativo de foto y video. Producimos contenido para marcas, eventos y personas: con cámara, con dron y con estrategia, para que no solo se vea bien, sino que funcione.</p>
+      <div style="display:flex;flex-direction:column;gap:18px">
+        <div class="cta">
+          <a href="https://wa.me/525574582059?text=Hola%2C%20me%20gustar%C3%ADa%20cotizar%20un%20proyecto%20con%20No%27j%20Studio." class="btn dark" target="_blank" rel="noopener"><svg class="i"><use href="#wa"/></svg>Cotizar por WhatsApp</a>
+          <a href="#portafolio" class="btn line">Ver portafolio</a>
+        </div>
+        <div class="chips"><span class="chip">Fotografía</span><span class="chip">Video y dron</span><span class="chip">Eventos</span><span class="chip">Activaciones BTL</span><span class="chip">Contenido con IA</span></div>
+      </div>
     </div>
-    <div class="btl-card">
-      <div class="btl-bar"></div>
-      <div class="btl-name">Instalaciones Inmersivas</div>
-      <p class="btl-desc">Espacios físicos que cuentan historias. Instalaciones visuales e interactivas que convierten cualquier lugar en experiencia memorable.</p>
-      <span class="btl-tag">Inmersivo</span>
-    </div>
-    <div class="btl-card">
-      <div class="btl-bar"></div>
-      <div class="btl-name">Cobertura de Eventos</div>
-      <p class="btl-desc">Documentación audiovisual completa: foto, video, dron y contenido en tiempo real para redes sociales durante el evento.</p>
-      <span class="btl-tag">Cobertura 360°</span>
-    </div>
-    <div class="btl-card">
-      <div class="btl-bar"></div>
-      <div class="btl-name">Pop-ups & Experiencias</div>
-      <p class="btl-desc">Concepto creativo, producción y dirección de eventos efímeros que generan impacto y contenido orgánico de alto alcance.</p>
-      <span class="btl-tag">Producción</span>
-    </div>
-    <div class="btl-highlight">
-      <div class="btl-hl-title">El mejor contenido<br>nace de experiencias <span>reales.</span></div>
-      <p class="btl-hl-sub">Combinamos la producción del evento con su documentación audiovisual en un solo paquete. Tu marca vive en el mundo físico y digital al mismo tiempo.</p>
-    </div>
-  </div>
-</section>
-
-<div class="divider"></div>
-
-<!-- ══ MODAL ══ -->
-<div id="modal" style="display:none;position:fixed;inset:0;z-index:999;background:rgba(0,0,0,0.92);backdrop-filter:blur(12px);align-items:center;justify-content:center;padding:2rem;">
-  <button onclick="closeModal()" style="position:absolute;top:1.5rem;right:1.5rem;background:none;border:1px solid rgba(255,255,255,0.2);color:#f4f2ed;width:42px;height:42px;font-size:1.2rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:border-color 0.2s;">✕</button>
-  <div id="modal-content" style="max-width:90vw;max-height:88vh;display:flex;align-items:center;justify-content:center;"></div>
-</div>
-
-<!-- ══ PORTAFOLIO ══ -->
-<section id="portafolio" class="portfolio-section">
-  <div class="s-label">Nuestro trabajo</div>
-  <h2 class="s-title">Portafolio</h2>
-  <div class="port-grid">
-    <div class="port-item" style="position:relative;cursor:pointer;" onclick="openVideo()">
-      <video id="reel-video" src="images/Reel_web.mp4" autoplay muted loop playsinline style="width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;"></video>
-      <button id="sound-btn" onclick="event.stopPropagation(); toggleSound()" style="position:absolute;bottom:1rem;right:1rem;background:rgba(10,10,10,0.75);border:1px solid rgba(255,255,255,0.2);color:#f4f2ed;padding:0.45rem 0.85rem;font-family:'DM Sans',sans-serif;font-size:0.66rem;letter-spacing:0.12em;text-transform:uppercase;cursor:pointer;display:flex;align-items:center;gap:0.5rem;backdrop-filter:blur(8px);z-index:10;">
-        <span id="sound-icon">🔇</span><span id="sound-label">Activar sonido</span>
-      </button>
-      <div style="position:absolute;top:1rem;right:1rem;background:rgba(10,10,10,0.7);border:1px solid rgba(255,255,255,0.15);color:#f4f2ed;width:34px;height:34px;display:flex;align-items:center;justify-content:center;font-size:0.85rem;backdrop-filter:blur(6px);z-index:10;">⛶</div>
-      <div class="port-overlay"><span class="port-tag">Master Reel</span></div>
-    </div>
-    <div class="port-item" data-slot="10072021-Aranxa-ph-2-5" data-priority="image" data-tag="Aranxa">
-      <div class="port-ph"><span class="port-ph-icon">▦</span><span class="ph-type">Sube tu foto o video</span><code>images/10072021-Aranxa-ph-2-5.{jpg·mp4}</code></div>
-      <div class="port-overlay" style="justify-content:space-between;align-items:flex-end;"><span class="port-tag">Fotografía</span></div>
-    </div>
-    <div class="port-item" data-slot="0427" data-priority="image" data-tag="Aéreo">
-      <div class="port-ph"><span class="port-ph-icon">▦</span><span class="ph-type">Sube tu foto o video</span><code>images/0427.{jpg·mp4}</code></div>
-      <div class="port-overlay" style="justify-content:space-between;align-items:flex-end;"><span class="port-tag">Fotografía</span></div>
-    </div>
-    <div class="port-item" data-slot="may_1_de_1" data-priority="image" data-tag="May">
-      <div class="port-ph"><span class="port-ph-icon">▦</span><span class="ph-type">Sube tu foto o video</span><code>images/may_1_de_1.{jpg·mp4}</code></div>
-      <div class="port-overlay" style="justify-content:space-between;align-items:flex-end;"><span class="port-tag">Fotografía</span></div>
-    </div>
-    <div class="port-item" data-slot="hd_modelos_3-1" data-priority="image" data-tag="HD Modelos">
-      <div class="port-ph"><span class="port-ph-icon">▦</span><span class="ph-type">Sube tu foto o video</span><code>images/hd_modelos_3-1.{jpg·mp4}</code></div>
-      <div class="port-overlay" style="justify-content:space-between;align-items:flex-end;"><span class="port-tag">Fotografía</span></div>
-    </div>
-  </div>
-</section>
-
-<div class="divider"></div>
-
-<!-- ══ NOSOTROS ══ -->
-<section id="nosotros">
-  <div class="about-inner">
-    <div class="about-visual">
-      <svg class="about-visual-logo" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><g stroke="#6fbdaa" stroke-width="6" stroke-linecap="square" fill="none"><polyline points="8,28 8,8 28,8"/><polyline points="72,8 92,8 92,28"/><polyline points="92,72 92,92 72,92"/><polyline points="28,92 8,92 8,72"/></g><line x1="20" y1="20" x2="80" y2="80" stroke="#6fbdaa" stroke-width="6" stroke-linecap="square"/><line x1="80" y1="20" x2="20" y2="80" stroke="#6fbdaa" stroke-width="6" stroke-linecap="square"/><circle cx="50" cy="50" r="6.5" fill="#141414"/><circle cx="50" cy="50" r="3.5" fill="#6fbdaa"/></svg>
-      <span class="about-visual-caption">No'j Studio — CDMX</span>
-    </div>
-    <div class="about-body">
-      <div class="s-label">Quiénes somos</div>
-      <h2 class="s-title">Dos miradas.<br>Un estudio.</h2>
-      <p>Somos un estudio creativo especializado en producción audiovisual. Combinamos fotografía y video para construir la identidad visual que tu marca necesita.</p>
-      <p>Con drones, cámaras de acción y herramientas de inteligencia artificial, creamos contenido que no solo se ve bien — <strong style="font-weight:500;color:var(--white)">funciona</strong>.</p>
-      <div class="about-stats">
-        <div><span class="stat-n">4+</span><span class="stat-l">Años de exp.</span></div>
-        <div><span class="stat-n">50+</span><span class="stat-l">Proyectos</span></div>
-
+    <div class="reel">
+      <video id="reel" src="images/web/reel-portada.mp4" poster="images/web/reel-poster.jpg" autoplay muted loop playsinline preload="metadata"></video>
+      <span class="glass reel-tag">Reel 2026</span>
+      <div class="reel-ui">
+        <button class="glass" id="snd" aria-label="Activar sonido"><svg class="i" id="sndIc"><use href="#vol0"/></svg><span id="sndTx">Activar sonido</span></button>
+        <button class="glass" id="reelMax" aria-label="Ver reel en grande"><svg class="i"><use href="#max"/></svg><span>Ver en grande</span></button>
       </div>
     </div>
   </div>
-</section>
 
-<!-- ══ CONTACTO ══ -->
-<section id="contacto" class="contact-section">
-  <div class="s-label">Trabajemos juntos</div>
-  <h2 class="s-title" style="font-size:clamp(2.8rem,7vw,5.5rem);">¿Tienes un<br>proyecto en mente?</h2>
-  <p class="contact-sub">Cuéntanos qué necesitas y te respondemos en menos de 24 horas.</p>
-  <div class="contact-btns">
-    <a href="https://wa.me/525574582059" class="btn btn-dark">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.07 1.18 2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
-      WhatsApp
-    </a>
-    <a href="mailto:nojstudiomx@gmail.com" class="btn btn-border-dark">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-      Enviar Email
-    </a>
+  <div class="areas" aria-label="Áreas">
+    <a class="area" href="photography.html"><i style="background:#b8a4c8"></i>Fotografía</a>
+    <a class="area" href="films.html"><i style="background:#7aaccc"></i>Video y dron</a>
+    <a class="area" href="eventos.html"><i style="background:#cc9a7a"></i>Eventos</a>
+    <a class="area" href="product.html"><i style="background:#c8b89a"></i>Producto</a>
+    <a class="area" href="sports.html"><i style="background:#cc7a7a"></i>Deportes</a>
+    <a class="area" href="outdoor.html"><i style="background:#8fbe8f"></i>Naturaleza</a>
+    <a class="area" href="marketing.html"><i style="background:#6fbdaa"></i>Marketing y marca</a>
+    <a class="area" href="btl.html"><i style="background:#d4a5c9"></i>Activaciones BTL</a>
+    <a class="area" href="web.html"><i style="background:#84b4c9"></i>Sitios web</a>
   </div>
-  <div class="social-links">
-    <a href="https://instagram.com/nojstudiomx" target="_blank">Instagram</a>
-    <a href="https://youtube.com/@nojstudio" target="_blank">YouTube</a>
-  </div>
-</section>
 
-<!-- ══ FOOTER ══ -->
+  <!-- Servicios -->
+  <section id="servicios">
+    <div class="head rv">
+      <div><div class="eyebrow"><span>01</span>Lo que hacemos</div><h2>Un estudio, <span class="serif">muchas</span> formas<br>de contar tu marca.</h2></div>
+      <p>Cada área tiene su propio equipo de trabajo y su propia forma de producir. Entra a la que te interese para ver más.</p>
+    </div>
+    <div class="svc-grid">
+      <a class="svc rv" href="photography.html"><div class="ph"><img src="images/web/svc-fotografia.jpg" alt="Bailarina en estudio con iluminación de color" loading="lazy"></div><div class="tx"><div class="row"><h3>Fotografía</h3><span class="go"><svg class="i" style="width:15px;height:15px"><use href="#arr"/></svg></span></div><p>Editorial, retrato con iluminación de estudio y branding visual para empresas y creadores.</p></div></a>
+      <a class="svc rv" href="films.html"><div class="ph"><img src="images/web/svc-video.jpg" alt="Toma aérea de una laguna" loading="lazy"></div><div class="tx"><div class="row"><h3>Video y dron</h3><span class="go"><svg class="i" style="width:15px;height:15px"><use href="#arr"/></svg></span></div><p>Producción aérea y en tierra: FPV, cinematografía, cortos y contenido de marca.</p></div></a>
+      <a class="svc rv" href="eventos.html"><div class="ph"><img src="images/web/svc-eventos.jpg" alt="Presentación de un auto deportivo con invitados" loading="lazy"></div><div class="tx"><div class="row"><h3>Eventos</h3><span class="go"><svg class="i" style="width:15px;height:15px"><use href="#arr"/></svg></span></div><p>Corporativos, lanzamientos, bodas y eventos culturales. Foto, video y dron en un solo paquete.</p></div></a>
+      <a class="svc rv" href="product.html"><div class="ph"><img src="images/web/svc-producto.jpg" alt="Reloj fotografiado en detalle" loading="lazy"></div><div class="tx"><div class="row"><h3>Producto</h3><span class="go"><svg class="i" style="width:15px;height:15px"><use href="#arr"/></svg></span></div><p>E-commerce, catálogos, still life y lifestyle. Cada objeto en su mejor versión.</p></div></a>
+      <a class="svc rv" href="sports.html"><div class="ph"><img src="images/web/svc-deportes.jpg" alt="Piloto junto a su auto de carreras" loading="lazy"></div><div class="tx"><div class="row"><h3>Deportes</h3><span class="go"><svg class="i" style="width:15px;height:15px"><use href="#arr"/></svg></span></div><p>Automovilismo, running, ciclismo y alto rendimiento. Acción en cada cuadro.</p></div></a>
+      <a class="svc rv" href="outdoor.html"><div class="ph"><img src="images/web/svc-naturaleza.jpg" alt="Volcán nevado visto desde el aire" loading="lazy"></div><div class="tx"><div class="row"><h3>Naturaleza</h3><span class="go"><svg class="i" style="width:15px;height:15px"><use href="#arr"/></svg></span></div><p>Montaña, aventura y exteriores en México. Producción en campo, donde la ruta lo pida.</p></div></a>
+      <a class="svc rv" href="marketing.html"><div class="ph"><img src="images/web/svc-marketing.jpg" alt="Modelo en campaña para una marca de relojes" loading="lazy"></div><div class="tx"><div class="row"><h3>Marketing y marca</h3><span class="go"><svg class="i" style="width:15px;height:15px"><use href="#arr"/></svg></span></div><p>Identidad, estrategia y campañas con apoyo de inteligencia artificial para crecer con datos.</p></div></a>
+      <a class="svc rv web" href="web.html"><div class="ph"><div class="mini-ui"><i class="a"></i><i class="b"></i><i class="c"></i><div class="bx"><span></span><span></span></div></div></div><div class="tx"><div class="row"><h3>Sitios web</h3><span class="go"><svg class="i" style="width:15px;height:15px"><use href="#arr"/></svg></span></div><p>Landings, sitios institucionales y e-commerce a la medida. Este sitio lo hicimos nosotros.</p></div></a>
+    </div>
+  </section>
+
+  <!-- Experiencias BTL -->
+  <section id="experiencias">
+    <div class="head rv">
+      <div><div class="eyebrow"><span>02</span>Más allá de la pantalla</div><h2>Experiencias y<br>activaciones <span class="serif">BTL</span>.</h2></div>
+      <p>Diseñamos y documentamos activaciones que crean momentos reales entre tu marca y tu público. Del concepto al evento, y del evento al contenido.</p>
+    </div>
+    <div class="btl">
+      <div class="list rv">
+        <div class="li"><span class="ic"><svg class="i"><use href="#spark"/></svg></span><div><h3>Activaciones de marca</h3><p>Punto de venta, lanzamientos y eventos pensados para sorprender y generar conversación.</p></div><span class="pill">Activación</span></div>
+        <div class="li"><span class="ic"><svg class="i"><use href="#cube"/></svg></span><div><h3>Instalaciones inmersivas</h3><p>Espacios visuales e interactivos que convierten cualquier lugar en una experiencia.</p></div><span class="pill">Inmersivo</span></div>
+        <div class="li"><span class="ic"><svg class="i"><use href="#cam"/></svg></span><div><h3>Cobertura de eventos</h3><p>Foto, video, dron y contenido en tiempo real para redes mientras pasa el evento.</p></div><span class="pill">Cobertura 360°</span></div>
+        <div class="li"><span class="ic"><svg class="i"><use href="#tent"/></svg></span><div><h3>Pop-ups y experiencias</h3><p>Concepto, producción y dirección de eventos efímeros con alto alcance orgánico.</p></div><span class="pill">Producción</span></div>
+      </div>
+      <div class="feature rv">
+        <img src="images/web/svc-btl.jpg" alt="Músico en escenario con luz roja" loading="lazy">
+        <h3>El mejor contenido nace de experiencias <span class="serif">reales</span>.</h3>
+        <p>Producimos el evento y su documentación audiovisual en un solo paquete. Tu marca vive en el mundo físico y en el digital al mismo tiempo.</p>
+        <a href="btl.html" class="btn">Conocer BTL<svg class="i" style="width:15px;height:15px"><use href="#arr"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Portafolio -->
+  <section id="portafolio">
+    <div class="head rv">
+      <div><div class="eyebrow"><span>03</span>Nuestro trabajo</div><h2>Portafolio.</h2></div>
+      <p>Una muestra de lo que hemos hecho. Toca cualquier imagen para verla completa.</p>
+    </div>
+    <div class="port">
+      <button class="tile t1 rv" data-cap="Retrato de estudio"><img src="images/web/port-aranxa.jpg" alt="Bailarina en un pasillo de luz" loading="lazy"><span class="glass">Retrato de estudio</span></button>
+      <button class="tile t2 rv" data-cap="Ciclismo"><img src="images/web/port-ciclismo.jpg" alt="Ciclista con casco sobre fondo rojo" loading="lazy"><span class="glass">Ciclismo</span></button>
+      <button class="tile t3 rv" data-cap="Producto"><img src="images/web/port-reloj.jpg" alt="Reloj sobre textil" loading="lazy"><span class="glass">Producto</span></button>
+      <button class="tile t4 rv" data-cap="Editorial"><img src="images/web/port-retrato.jpg" alt="Modelo con lentes en estudio" loading="lazy"><span class="glass">Editorial</span></button>
+      <button class="tile t5 rv" data-cap="Natación"><img src="images/web/port-natacion.jpg" alt="Nadador con luz azul" loading="lazy"><span class="glass">Natación</span></button>
+      <button class="tile t6 rv" data-cap="Bodas"><img src="images/web/port-boda.jpg" alt="Pareja de novios" loading="lazy" style="object-position:50% 30%"><span class="glass">Bodas</span></button>
+      <button class="tile t7 rv" data-cap="Fitness"><img src="images/web/port-fitness.jpg" alt="Atleta en estudio" loading="lazy" style="object-position:50% 25%"><span class="glass">Fitness</span></button>
+    </div>
+  </section>
+
+  <!-- Estudio -->
+  <section id="estudio">
+    <div class="studio">
+      <div class="card brandcard rv">
+        <img src="images/web/estudio.jpg" alt="Equipo de No'j en una sesión de estudio con humo y luces" loading="lazy">
+        <svg style="color:#f4f2ed"><use href="#logo"/></svg>
+        <p><span>No'j Studio</span><span>Ciudad de México</span></p>
+      </div>
+      <div class="card rv">
+        <div class="eyebrow"><span>04</span>Quiénes somos</div>
+        <h2>Dos miradas.<br>Un <span class="serif">estudio</span>.</h2>
+        <p class="b">Somos un estudio creativo de producción audiovisual. Combinamos fotografía y video para construir la identidad visual que tu marca necesita.</p>
+        <p class="b">Con drones, cámaras de acción y herramientas de inteligencia artificial, creamos contenido que no solo se ve bien: <strong>funciona</strong>.</p>
+        <div class="kpis">
+          <div class="kpi"><b>4+</b><span>años produciendo</span></div>
+          <div class="kpi"><b>50+</b><span>proyectos</span></div>
+          <div class="kpi"><b>9</b><span>áreas creativas</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contacto -->
+  <section id="contacto">
+    <div class="contact rv">
+      <div>
+        <div class="eyebrow" style="color:rgba(244,242,237,.5)"><span style="color:var(--brand)">05</span>Trabajemos juntos</div>
+        <h2>¿Tienes un proyecto <span class="serif">en mente</span>?</h2>
+        <p class="sub">Cuéntanos qué necesitas y te respondemos en menos de 24 horas.</p>
+      </div>
+      <div class="links">
+        <a class="cl main" href="https://wa.me/525574582059?text=Hola%2C%20me%20gustar%C3%ADa%20cotizar%20un%20proyecto%20con%20No%27j%20Studio." target="_blank" rel="noopener"><span class="ic"><svg class="i"><use href="#wa"/></svg></span><span><b>WhatsApp</b><small>55 7458 2059</small></span><svg class="i arr"><use href="#arr"/></svg></a>
+        <a class="cl" href="mailto:hola@nojstudio.mx"><span class="ic"><svg class="i"><use href="#mail"/></svg></span><span><b>Correo</b><small>hola@nojstudio.mx</small></span><svg class="i arr"><use href="#arr"/></svg></a>
+        <a class="cl" href="brief.html"><span class="ic"><svg class="i"><use href="#doc"/></svg></span><span><b>Llenar brief</b><small>Seis minutos para cotizar con precisión</small></span><svg class="i arr"><use href="#arr"/></svg></a>
+        <a class="cl" href="https://instagram.com/nojstudiomx" target="_blank" rel="noopener"><span class="ic"><svg class="i"><use href="#ig"/></svg></span><span><b>Instagram</b><small>@nojstudiomx</small></span><svg class="i arr"><use href="#arr"/></svg></a>
+      </div>
+    </div>
+  </section>
+</main>
+
 <footer>
-  <div class="footer-top">
-    <a href="#inicio" class="footer-brand">
-      <svg width="24" height="24" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><g stroke="#f4f2ed" stroke-width="6" stroke-linecap="square" fill="none"><polyline points="8,28 8,8 28,8"/><polyline points="72,8 92,8 92,28"/><polyline points="92,72 92,92 72,92"/><polyline points="28,92 8,92 8,72"/></g><line x1="20" y1="20" x2="80" y2="80" stroke="#f4f2ed" stroke-width="6" stroke-linecap="square"/><line x1="80" y1="20" x2="20" y2="80" stroke="#f4f2ed" stroke-width="6" stroke-linecap="square"/><circle cx="50" cy="50" r="6.5" fill="#0a0a0a"/><circle cx="50" cy="50" r="3.5" fill="#6fbdaa"/></svg>
-      <span class="footer-wordmark">NO'J STUDIO</span>
-    </a>
-    <nav class="footer-verticals">
-      <a href="photography.html">Photography</a>
-      <a href="films.html">Films</a>
-      <a href="outdoor.html">Outdoor</a>
-      <a href="product.html">Product</a>
-      <a href="eventos.html">Eventos</a>
-      <a href="sports.html">Sports</a>
-      <a href="marketing.html">Marketing</a>
-      <a href="btl.html">BTL</a>
-    </nav>
-    <span class="footer-copy">© 2025 No'j Studio — CDMX</span>
-  </div>
-  <div class="footer-bottom">
-    <nav class="footer-legal">
-      <a href="avisodeprivacidad.html">Aviso de Privacidad</a>
-      <a href="terminosycondiciones.html">Términos y Condiciones</a>
-      <a href="politicadeimagenes.html">Política de Imágenes</a>
-    </nav>
-    <span class="footer-copy">Ciudad de México · <a href="mailto:nojstudiomx@gmail.com" style="color:rgba(255,255,255,0.18);text-decoration:none;">nojstudiomx@gmail.com</a></span>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a href="#inicio" class="brand"><span class="mark"><svg style="color:#f4f2ed"><use href="#logo"/></svg></span><span><b>No'j Studio</b></span></a>
+        <p class="about">Estudio creativo de foto, video y contenido. Ciudad de México.</p>
+      </div>
+      <div><h4>Áreas</h4><ul><li><a href="photography.html">Fotografía</a></li><li><a href="films.html">Video y dron</a></li><li><a href="eventos.html">Eventos</a></li><li><a href="product.html">Producto</a></li><li><a href="sports.html">Deportes</a></li></ul></div>
+      <div><h4>Más</h4><ul><li><a href="outdoor.html">Naturaleza</a></li><li><a href="marketing.html">Marketing y marca</a></li><li><a href="btl.html">Activaciones BTL</a></li><li><a href="web.html">Sitios web</a></li></ul></div>
+      <div><h4>Contacto</h4><ul><li><a href="https://wa.me/525574582059" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="mailto:hola@nojstudio.mx">hola@nojstudio.mx</a></li><li><a href="https://instagram.com/nojstudiomx" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://youtube.com/@nojstudio" target="_blank" rel="noopener">YouTube</a></li></ul></div>
+    </div>
+    <div class="legal">
+      <span>© <span id="yr">2026</span> No'j Studio</span>
+      <span style="display:flex;gap:16px;flex-wrap:wrap"><a href="avisodeprivacidad.html">Aviso de privacidad</a><a href="terminosycondiciones.html">Términos y condiciones</a><a href="politicadeimagenes.html">Política de imágenes</a></span>
+    </div>
   </div>
 </footer>
 
-<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
-// ── Modal video ──
-function openVideo() {
-  const modal = document.getElementById('modal');
-  const content = document.getElementById('modal-content');
-  const src = document.getElementById('reel-video').src;
-  content.innerHTML = `<video src="${src}" autoplay controls style="max-width:90vw;max-height:85vh;display:block;"></video>`;
-  modal.style.display = 'flex';
-  document.body.style.overflow = 'hidden';
-}
-function openImage(src, alt) {
-  const modal = document.getElementById('modal');
-  const content = document.getElementById('modal-content');
-  content.innerHTML = `<img src="${src}" alt="${alt}" style="max-width:90vw;max-height:85vh;display:block;object-fit:contain;">`;
-  modal.style.display = 'flex';
-  document.body.style.overflow = 'hidden';
-}
-function closeModal() {
-  const modal = document.getElementById('modal');
-  modal.style.display = 'none';
-  document.getElementById('modal-content').innerHTML = '';
-  document.body.style.overflow = '';
-}
-document.getElementById('modal').addEventListener('click', function(e) {
-  if (e.target === this) closeModal();
-});
-document.addEventListener('keydown', function(e) {
-  if (e.key === 'Escape') closeModal();
-});
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Vista ampliada">
+  <button class="x" id="lbX" aria-label="Cerrar"><svg class="i"><use href="#x"/></svg></button>
+  <button class="pv" id="lbP" aria-label="Anterior"><svg class="i"><use href="#l"/></svg></button>
+  <button class="nx" id="lbN" aria-label="Siguiente"><svg class="i"><use href="#r"/></svg></button>
+  <div id="lbStage" style="display:contents"></div>
+  <div class="cap" id="lbCap"></div>
+</div>
 
-// ── Sound toggle ──
-function toggleSound() {
-  const v = document.getElementById('reel-video');
-  const icon = document.getElementById('sound-icon');
-  const label = document.getElementById('sound-label');
-  v.muted = !v.muted;
-  icon.textContent  = v.muted ? '🔇' : '🔊';
-  label.textContent = v.muted ? 'Activar sonido' : 'Silenciar';
-}
+<script>
+(function(){
+  var $=function(s){return document.querySelector(s)};
+  $('#yr').textContent=new Date().getFullYear();
+
+  // menú móvil
+  var sheet=$('#sheet'),mb=$('#menuBtn');
+  mb.addEventListener('click',function(){var o=sheet.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
+  sheet.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){sheet.classList.remove('open');mb.setAttribute('aria-expanded',false)})});
+
+  // sonido del reel
+  var v=$('#reel');
+  $('#snd').addEventListener('click',function(){
+    v.muted=!v.muted; if(!v.muted) v.play();
+    $('#sndIc').innerHTML='<use href="#'+(v.muted?'vol0':'vol1')+'"/>';
+    $('#sndTx').textContent=v.muted?'Activar sonido':'Silenciar';
+  });
+
+  // visor
+  var lb=$('#lb'),stage=$('#lbStage'),cap=$('#lbCap'),tiles=[].slice.call(document.querySelectorAll('.tile')),idx=-1;
+  function open(html,c,i){stage.innerHTML=html;cap.textContent=c||'';idx=i;$('#lbP').style.display=$('#lbN').style.display=i<0?'none':'grid';lb.classList.add('open');document.body.style.overflow='hidden'}
+  function close(){lb.classList.remove('open');stage.innerHTML='';document.body.style.overflow=''}
+  function show(i){idx=(i+tiles.length)%tiles.length;var t=tiles[idx],im=t.querySelector('img');open('<img src="'+im.getAttribute('src')+'" alt="'+im.alt+'">',t.dataset.cap,idx)}
+  tiles.forEach(function(t,i){t.addEventListener('click',function(){show(i)})});
+  $('#reelMax').addEventListener('click',function(){v.pause();open('<video src="images/web/reel.mp4" controls autoplay playsinline></video>','Reel No\'j Studio',-1)});
+  $('#lbX').addEventListener('click',function(){close();v.play()});
+  $('#lbP').addEventListener('click',function(){show(idx-1)});
+  $('#lbN').addEventListener('click',function(){show(idx+1)});
+  lb.addEventListener('click',function(e){if(e.target===lb){close();v.play()}});
+  document.addEventListener('keydown',function(e){if(!lb.classList.contains('open'))return;if(e.key==='Escape'){close();v.play()}if(idx>=0&&e.key==='ArrowRight')show(idx+1);if(idx>=0&&e.key==='ArrowLeft')show(idx-1)});
+
+  // aparición al hacer scroll
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
+    document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+  } else document.querySelectorAll('.rv').forEach(function(el){el.classList.add('in')});
+})();
 </script>
-<script src="media-slots.js"></script>
 </body>
 </html>
