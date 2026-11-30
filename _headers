@@ -1,0 +1,58 @@
+# Paginas internas y propuestas: accesibles por enlace, pero fuera de Google
+/BitacoraKickoffGarda*
+  X-Robots-Tag: noindex, nofollow
+
+/Garda_parrilla_Q1_interactivo*
+  X-Robots-Tag: noindex, nofollow
+
+/MuestraGarda*
+  X-Robots-Tag: noindex, nofollow
+
+/SitioGarda*
+  X-Robots-Tag: noindex, nofollow
+
+/alcancegarda*
+  X-Robots-Tag: noindex, nofollow
+
+/PropuestaCobertura_Vaiven*
+  X-Robots-Tag: noindex, nofollow
+
+/PropuestaFotografiaCorporativa_Moises*
+  X-Robots-Tag: noindex, nofollow
+
+/propuesta*
+  X-Robots-Tag: noindex, nofollow
+
+/contrato-servicios*
+  X-Robots-Tag: noindex, nofollow
+
+/generador-propuestas*
+  X-Robots-Tag: noindex, nofollow
+
+/guia-meta-ads*
+  X-Robots-Tag: noindex, nofollow
+
+/kit-mensajes-whatsapp*
+  X-Robots-Tag: noindex, nofollow
+
+/mockup-luis*
+  X-Robots-Tag: noindex, nofollow
+
+/storyboard*
+  X-Robots-Tag: noindex, nofollow
+
+/tracker-leads*
+  X-Robots-Tag: noindex, nofollow
+
+/brief*
+  X-Robots-Tag: noindex, nofollow
+
+/images/propuesta*
+  X-Robots-Tag: noindex, nofollow
+
+# La copia tecnica en pages.dev tampoco se indexa (el sitio oficial es nojstudio.mx)
+https://nojstudio.pages.dev/*
+  X-Robots-Tag: noindex
+
+https://:version.nojstudio.pages.dev/*
+  X-Robots-Tag: noindex
