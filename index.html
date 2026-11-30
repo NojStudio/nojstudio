@@ -15,7 +15,9 @@
 <meta property="og:image" content="https://nojstudio.mx/images/web/port-aranxa.jpg">
 <meta name="theme-color" content="#EEEEEC" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1B1B1B" media="(prefers-color-scheme: dark)">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23151515'/%3E%3Cg stroke='%23f4f2ed' stroke-width='6' stroke-linecap='square' fill='none'%3E%3Cpolyline points='18,34 18,18 34,18'/%3E%3Cpolyline points='66,18 82,18 82,34'/%3E%3Cpolyline points='82,66 82,82 66,82'/%3E%3Cpolyline points='34,82 18,82 18,66'/%3E%3Cline x1='28' y1='28' x2='72' y2='72'/%3E%3Cline x1='72' y1='28' x2='28' y2='72'/%3E%3C/g%3E%3Ccircle cx='50' cy='50' r='7' fill='%23151515'/%3E%3Ccircle cx='50' cy='50' r='4' fill='%236fbdaa'/%3E%3C/svg%3E">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="images/web/reel-poster.jpg">
@@ -41,7 +43,7 @@
   color-scheme:dark;
 }}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:96px}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
 body{background:var(--bg);color:var(--ink);font:430 15px/1.55 var(--f);-webkit-font-smoothing:antialiased;font-feature-settings:"ss01","cv11";overflow-x:hidden}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
@@ -56,8 +58,8 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stro
 .top{position:sticky;top:0;z-index:50;padding:12px 0}
 .bar{display:flex;align-items:center;gap:14px;background:color-mix(in srgb,var(--panel) 82%,transparent);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border:1px solid var(--ln);border-radius:18px;padding:8px 8px 8px 10px}
 .brand{display:flex;align-items:center;gap:11px;margin-right:auto}
-.mark{width:36px;height:36px;border-radius:10px;background:var(--night);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);display:grid;place-items:center;flex-shrink:0}
-.mark svg{width:22px;height:22px}
+.mark{width:36px;height:36px;border-radius:10px;background:#6fbdaa;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06);display:grid;place-items:center;flex-shrink:0}
+.mark svg{width:23px;height:23px}
 .brand b{font:600 16px/1 var(--f);letter-spacing:-.02em}
 .brand small{display:block;font-size:11.5px;color:var(--dim);margin-top:3px;letter-spacing:0}
 .nav{display:flex;gap:2px}
@@ -72,6 +74,26 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stro
 .btn.sm{height:38px;padding:0 14px;font-size:14px}
 .menu-btn{display:none;width:40px;height:40px;border-radius:11px;border:1px solid var(--ln2);place-items:center}
 .sheet{display:none}
+.top{transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.top.hide{transform:translateY(calc(-100% - 4px))}
+.nav .dd{display:inline-flex;align-items:center;gap:6px;padding:9px 13px;border-radius:11px;font-size:14px;color:var(--ink);font-weight:550;background:var(--tint)}
+.nav .dd svg{width:14px;height:14px;transition:transform .2s}
+.nav .dd[aria-expanded="true"] svg{transform:rotate(180deg)}
+.mega{position:absolute;left:50%;top:calc(100% - 2px);translate:-50% 0;width:min(920px,calc(100vw - 32px));background:var(--panel);border:1px solid var(--ln);border-radius:20px;padding:10px;box-shadow:0 24px 64px -20px rgba(0,0,0,.28);display:none;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.mega.open{display:grid}
+.mega-foot{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid var(--ln);margin-top:6px;padding:12px 10px 4px;font-size:13.5px;color:var(--mu)}
+.mega-foot a{color:var(--ink);font-weight:550}
+.mi{display:flex;align-items:center;gap:12px;padding:10px;border-radius:14px;transition:background .15s}
+.mi:hover{background:var(--hover)}
+.mi b{display:flex;align-items:center;gap:7px;font-size:14.5px;font-weight:600;letter-spacing:-.01em}
+.mi b i{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.mi small{display:block;font-size:12.5px;color:var(--mu);margin-top:2px}
+.th{width:48px;height:48px;border-radius:12px;overflow:hidden;flex-shrink:0;background:var(--sunk)}
+.th img{width:100%;height:100%;object-fit:cover}
+.th-web{background:var(--night);display:flex;flex-direction:column;justify-content:center;gap:5px;padding:0 10px}
+.th-web i{display:block;height:4px;border-radius:2px;background:rgba(255,255,255,.18)}
+.th-web i:first-child{width:55%;background:var(--brand)}.th-web i:nth-child(3){width:70%}
+.bar{position:relative}
 
 /* ---------- panel principal (hero) ---------- */
 .hero{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);gap:clamp(18px,2.4vw,32px);background:var(--panel);border:1px solid var(--ln);border-radius:28px;padding:var(--pad);margin-top:4px}
@@ -102,11 +124,17 @@ h2 .serif{color:var(--accent);font-size:1.08em}
 .head p{color:var(--mu);max-width:42ch;font-size:16px}
 
 /* áreas (chips con punto de color) */
-.areas{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px;margin-top:14px}
-.areas::-webkit-scrollbar{display:none}
-.area{display:inline-flex;align-items:center;gap:8px;flex-shrink:0;height:38px;padding:0 14px 0 12px;border-radius:12px;border:1px solid var(--ln);background:var(--panel);font-size:14px;color:var(--ink-2);transition:border-color .15s,background .15s}
-.area:hover{border-color:var(--ln3);background:var(--card)}
-.area i{width:8px;height:8px;border-radius:50%}
+.areas-wrap{margin-top:12px;background:var(--panel);border:1px solid var(--ln);border-radius:24px;padding:16px}
+.areas-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:2px 6px 12px}
+.areas-h b{font:600 17px/1.2 var(--f);letter-spacing:-.02em}
+.areas-h span{font-size:13px;color:var(--dim)}
+.areas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.area{display:flex;align-items:center;gap:12px;padding:10px 12px 10px 10px;border-radius:16px;border:1px solid var(--ln);background:var(--card);transition:border-color .15s,transform .2s}
+.area:hover{border-color:var(--ln3);transform:translateY(-1px)}
+.area b{display:block;font-size:15px;font-weight:600;letter-spacing:-.01em}
+.area small{display:block;font-size:12.5px;color:var(--mu);margin-top:1px}
+.area .ar{margin-left:auto;width:16px;height:16px;color:var(--dim);transition:color .15s}
+.area:hover .ar{color:var(--ink)}
 
 /* servicios */
 .svc-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
@@ -165,7 +193,8 @@ h2 .serif{color:var(--accent);font-size:1.08em}
 .studio .brandcard{position:relative;overflow:hidden;isolation:isolate}
 .brandcard>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;opacity:.75}
 .brandcard::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(12,12,12,.55),rgba(12,12,12,.1) 40%,rgba(12,12,12,.75))}
-.brandcard svg{width:clamp(64px,7vw,96px);height:auto}
+.bmark{width:clamp(64px,7vw,88px);aspect-ratio:1;border-radius:20px;background:#6fbdaa;display:grid;place-items:center}
+.bmark svg{width:62%;height:62%}
 .brandcard p{color:rgba(244,242,237,.6);font-size:13.5px;display:flex;justify-content:space-between;gap:10px}
 .studio h2{margin-bottom:20px}
 .studio .card p.b{color:var(--mu);font-size:16px;max-width:54ch;margin-bottom:12px}
@@ -214,6 +243,7 @@ footer{padding:clamp(48px,6vw,80px) 0 calc(28px + env(safe-area-inset-bottom))}
 
 /* ---------- responsivo ---------- */
 @media (max-width:1100px){
+  .areas{grid-template-columns:repeat(2,minmax(0,1fr))}
   .svc-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
   .foot{grid-template-columns:1fr 1fr}
 }
@@ -222,8 +252,16 @@ footer{padding:clamp(48px,6vw,80px) 0 calc(28px + env(safe-area-inset-bottom))}
   .menu-btn{display:grid}
   .sheet{position:fixed;inset:72px 12px auto 12px;z-index:49;background:var(--panel);border:1px solid var(--ln);border-radius:18px;padding:8px;flex-direction:column;box-shadow:0 24px 64px -20px rgba(0,0,0,.28)}
   .sheet.open{display:flex}
-  .sheet a{padding:13px 14px;border-radius:11px;font-size:16px}
-  .sheet a:hover{background:var(--hover)}
+  .sheet{max-height:calc(100svh - 90px);overflow-y:auto}
+  .sheet>a{padding:13px 14px;border-radius:11px;font-size:16px}
+  .sheet .sh-t{font-size:12.5px;color:var(--dim);padding:12px 14px 6px}
+  .sheet .sh-g{display:grid;grid-template-columns:1fr 1fr;gap:2px}
+  .sheet .mi{padding:8px}
+  .sheet .mi small{display:none}
+  .sheet .th{width:36px;height:36px;border-radius:10px}
+  .mega{display:none!important}
+  .areas{grid-template-columns:1fr}
+  .sheet>a:hover{background:var(--hover)}
   .sheet .btn{margin-top:6px}
   .hero{grid-template-columns:1fr;border-radius:24px}
   .reel{min-height:0;aspect-ratio:16/10;order:-1}
@@ -257,6 +295,7 @@ footer{padding:clamp(48px,6vw,80px) 0 calc(28px + env(safe-area-inset-bottom))}
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="logo" viewBox="0 0 100 100"><g stroke="currentColor" stroke-width="6" stroke-linecap="square" fill="none"><polyline points="8,28 8,8 28,8"/><polyline points="72,8 92,8 92,28"/><polyline points="92,72 92,92 72,92"/><polyline points="28,92 8,92 8,72"/><line x1="20" y1="20" x2="80" y2="80"/><line x1="80" y1="20" x2="20" y2="80"/></g><circle cx="50" cy="50" r="7" fill="#151515"/><circle cx="50" cy="50" r="3.8" fill="#6fbdaa"/></symbol>
+  <symbol id="logo-t" viewBox="0 0 100 100"><g stroke="#0a0a0a" stroke-width="6.5" stroke-linecap="square" fill="none"><polyline points="8,28 8,8 28,8"/><polyline points="72,8 92,8 92,28"/><polyline points="92,72 92,92 72,92"/><polyline points="28,92 8,92 8,72"/><line x1="20" y1="20" x2="80" y2="80"/><line x1="80" y1="20" x2="20" y2="80"/></g><circle cx="50" cy="50" r="6.5" fill="#6fbdaa"/><circle cx="50" cy="50" r="3.8" fill="#0a0a0a"/></symbol>
   <symbol id="arr" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
   <symbol id="wa" viewBox="0 0 24 24"><path d="M20.5 11.6a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.5-4.3A8.5 8.5 0 1 1 20.5 11.6Z"/><path d="M9 8.6c.2-.5.5-.5.8-.5h.5c.2 0 .4.1.5.4l.7 1.6c.1.2 0 .5-.1.6l-.5.6c-.1.1-.2.3 0 .5.6 1 1.4 1.8 2.4 2.3.2.1.4.1.5 0l.6-.7c.2-.2.4-.2.6-.1l1.6.8c.2.1.3.3.3.5 0 .9-.7 1.8-1.7 1.8-2.9 0-6-3.1-6-5.9 0-.5.2-1 .4-1.4Z"/></symbol>
   <symbol id="mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></symbol>
@@ -270,6 +309,7 @@ footer{padding:clamp(48px,6vw,80px) 0 calc(28px + env(safe-area-inset-bottom))}
   <symbol id="vol0" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m16 9 5 6M21 9l-5 6"/></symbol>
   <symbol id="vol1" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></symbol>
   <symbol id="max" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
   <symbol id="menu" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></symbol>
   <symbol id="x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
   <symbol id="l" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
@@ -279,10 +319,11 @@ footer{padding:clamp(48px,6vw,80px) 0 calc(28px + env(safe-area-inset-bottom))}
 <header class="top">
   <div class="wrap bar">
     <a href="#inicio" class="brand" aria-label="No'j Studio, inicio">
-      <span class="mark"><svg style="color:#f4f2ed"><use href="#logo"/></svg></span>
+      <span class="mark"><svg><use href="#logo-t"/></svg></span>
       <span><b>No'j Studio</b><small>Foto · Video · Contenido</small></span>
     </a>
     <nav class="nav" aria-label="Principal">
+      <button class="dd" id="ddBtn" aria-expanded="false" aria-controls="mega">Áreas<svg class="i"><use href="#down"/></svg></button>
       <a href="#servicios">Servicios</a>
       <a href="#experiencias">Experiencias</a>
       <a href="#portafolio">Portafolio</a>
@@ -290,8 +331,12 @@ footer{padding:clamp(48px,6vw,80px) 0 calc(28px + env(safe-area-inset-bottom))}
     </nav>
     <a href="#contacto" class="btn dark sm">Cotizar proyecto</a>
     <button class="menu-btn" id="menuBtn" aria-label="Abrir menú" aria-expanded="false"><svg class="i"><use href="#menu"/></svg></button>
+    <div class="mega" id="mega"><a class="mi" href="photography.html"><span class="th"><img src="images/web/svc-fotografia.jpg" alt="" loading="lazy"></span><span><b><i style="background:#b8a4c8"></i>Fotografía</b><small>Editorial, retrato y marca</small></span></a><a class="mi" href="films.html"><span class="th"><img src="images/web/svc-video.jpg" alt="" loading="lazy"></span><span><b><i style="background:#7aaccc"></i>Video y dron</b><small>FPV, cine y contenido</small></span></a><a class="mi" href="eventos.html"><span class="th"><img src="images/web/svc-eventos.jpg" alt="" loading="lazy"></span><span><b><i style="background:#cc9a7a"></i>Eventos</b><small>Corporativos, bodas, lanzamientos</small></span></a><a class="mi" href="product.html"><span class="th"><img src="images/web/svc-producto.jpg" alt="" loading="lazy"></span><span><b><i style="background:#c8b89a"></i>Producto</b><small>E-commerce y catálogo</small></span></a><a class="mi" href="sports.html"><span class="th"><img src="images/web/svc-deportes.jpg" alt="" loading="lazy"></span><span><b><i style="background:#cc7a7a"></i>Deportes</b><small>Acción y alto rendimiento</small></span></a><a class="mi" href="outdoor.html"><span class="th"><img src="images/web/svc-naturaleza.jpg" alt="" loading="lazy"></span><span><b><i style="background:#8fbe8f"></i>Naturaleza</b><small>Montaña y aventura</small></span></a><a class="mi" href="marketing.html"><span class="th"><img src="images/web/svc-marketing.jpg" alt="" loading="lazy"></span><span><b><i style="background:#6fbdaa"></i>Marketing y marca</b><small>Identidad, estrategia e IA</small></span></a><a class="mi" href="btl.html"><span class="th"><img src="images/web/svc-btl.jpg" alt="" loading="lazy"></span><span><b><i style="background:#d4a5c9"></i>Activaciones BTL</b><small>Experiencias de marca</small></span></a><a class="mi" href="web.html"><span class="th th-web"><i></i><i></i><i></i></span><span><b><i style="background:#84b4c9"></i>Sitios web</b><small>Landings y e-commerce</small></span></a><div class="mega-foot"><span>Cada área tiene su propio equipo y forma de producir.</span><a href="#contacto">¿No sabes cuál? Escríbenos →</a></div></div>
   </div>
   <nav class="sheet" id="sheet" aria-label="Menú">
+    <div class="sh-t">Áreas</div>
+    <div class="sh-g"><a class="mi" href="photography.html"><span class="th"><img src="images/web/svc-fotografia.jpg" alt="" loading="lazy"></span><span><b><i style="background:#b8a4c8"></i>Fotografía</b><small>Editorial, retrato y marca</small></span></a><a class="mi" href="films.html"><span class="th"><img src="images/web/svc-video.jpg" alt="" loading="lazy"></span><span><b><i style="background:#7aaccc"></i>Video y dron</b><small>FPV, cine y contenido</small></span></a><a class="mi" href="eventos.html"><span class="th"><img src="images/web/svc-eventos.jpg" alt="" loading="lazy"></span><span><b><i style="background:#cc9a7a"></i>Eventos</b><small>Corporativos, bodas, lanzamientos</small></span></a><a class="mi" href="product.html"><span class="th"><img src="images/web/svc-producto.jpg" alt="" loading="lazy"></span><span><b><i style="background:#c8b89a"></i>Producto</b><small>E-commerce y catálogo</small></span></a><a class="mi" href="sports.html"><span class="th"><img src="images/web/svc-deportes.jpg" alt="" loading="lazy"></span><span><b><i style="background:#cc7a7a"></i>Deportes</b><small>Acción y alto rendimiento</small></span></a><a class="mi" href="outdoor.html"><span class="th"><img src="images/web/svc-naturaleza.jpg" alt="" loading="lazy"></span><span><b><i style="background:#8fbe8f"></i>Naturaleza</b><small>Montaña y aventura</small></span></a><a class="mi" href="marketing.html"><span class="th"><img src="images/web/svc-marketing.jpg" alt="" loading="lazy"></span><span><b><i style="background:#6fbdaa"></i>Marketing y marca</b><small>Identidad, estrategia e IA</small></span></a><a class="mi" href="btl.html"><span class="th"><img src="images/web/svc-btl.jpg" alt="" loading="lazy"></span><span><b><i style="background:#d4a5c9"></i>Activaciones BTL</b><small>Experiencias de marca</small></span></a><a class="mi" href="web.html"><span class="th th-web"><i></i><i></i><i></i></span><span><b><i style="background:#84b4c9"></i>Sitios web</b><small>Landings y e-commerce</small></span></a></div>
+    <div class="sh-t">Secciones</div>
     <a href="#servicios">Servicios</a>
     <a href="#experiencias">Experiencias</a>
     <a href="#portafolio">Portafolio</a>
@@ -315,7 +360,6 @@ footer{padding:clamp(48px,6vw,80px) 0 calc(28px + env(safe-area-inset-bottom))}
           <a href="https://wa.me/525574582059?text=Hola%2C%20me%20gustar%C3%ADa%20cotizar%20un%20proyecto%20con%20No%27j%20Studio." class="btn dark" target="_blank" rel="noopener"><svg class="i"><use href="#wa"/></svg>Cotizar por WhatsApp</a>
           <a href="#portafolio" class="btn line">Ver portafolio</a>
         </div>
-        <div class="chips"><span class="chip">Fotografía</span><span class="chip">Video y dron</span><span class="chip">Eventos</span><span class="chip">Activaciones BTL</span><span class="chip">Contenido con IA</span></div>
       </div>
     </div>
     <div class="reel">
@@ -328,22 +372,15 @@ footer{padding:clamp(48px,6vw,80px) 0 calc(28px + env(safe-area-inset-bottom))}
     </div>
   </div>
 
-  <div class="areas" aria-label="Áreas">
-    <a class="area" href="photography.html"><i style="background:#b8a4c8"></i>Fotografía</a>
-    <a class="area" href="films.html"><i style="background:#7aaccc"></i>Video y dron</a>
-    <a class="area" href="eventos.html"><i style="background:#cc9a7a"></i>Eventos</a>
-    <a class="area" href="product.html"><i style="background:#c8b89a"></i>Producto</a>
-    <a class="area" href="sports.html"><i style="background:#cc7a7a"></i>Deportes</a>
-    <a class="area" href="outdoor.html"><i style="background:#8fbe8f"></i>Naturaleza</a>
-    <a class="area" href="marketing.html"><i style="background:#6fbdaa"></i>Marketing y marca</a>
-    <a class="area" href="btl.html"><i style="background:#d4a5c9"></i>Activaciones BTL</a>
-    <a class="area" href="web.html"><i style="background:#84b4c9"></i>Sitios web</a>
+  <div class="areas-wrap" aria-label="Áreas">
+    <div class="areas-h"><b>Explora por área</b><span>9 áreas · un solo estudio</span></div>
+    <div class="areas"><a class="area" href="photography.html"><span class="th"><img src="images/web/svc-fotografia.jpg" alt="" loading="lazy"></span><span><b>Fotografía</b><small>Editorial, retrato y marca</small></span><svg class="i ar"><use href="#arr"/></svg></a><a class="area" href="films.html"><span class="th"><img src="images/web/svc-video.jpg" alt="" loading="lazy"></span><span><b>Video y dron</b><small>FPV, cine y contenido</small></span><svg class="i ar"><use href="#arr"/></svg></a><a class="area" href="eventos.html"><span class="th"><img src="images/web/svc-eventos.jpg" alt="" loading="lazy"></span><span><b>Eventos</b><small>Corporativos, bodas, lanzamientos</small></span><svg class="i ar"><use href="#arr"/></svg></a><a class="area" href="product.html"><span class="th"><img src="images/web/svc-producto.jpg" alt="" loading="lazy"></span><span><b>Producto</b><small>E-commerce y catálogo</small></span><svg class="i ar"><use href="#arr"/></svg></a><a class="area" href="sports.html"><span class="th"><img src="images/web/svc-deportes.jpg" alt="" loading="lazy"></span><span><b>Deportes</b><small>Acción y alto rendimiento</small></span><svg class="i ar"><use href="#arr"/></svg></a><a class="area" href="outdoor.html"><span class="th"><img src="images/web/svc-naturaleza.jpg" alt="" loading="lazy"></span><span><b>Naturaleza</b><small>Montaña y aventura</small></span><svg class="i ar"><use href="#arr"/></svg></a><a class="area" href="marketing.html"><span class="th"><img src="images/web/svc-marketing.jpg" alt="" loading="lazy"></span><span><b>Marketing y marca</b><small>Identidad, estrategia e IA</small></span><svg class="i ar"><use href="#arr"/></svg></a><a class="area" href="btl.html"><span class="th"><img src="images/web/svc-btl.jpg" alt="" loading="lazy"></span><span><b>Activaciones BTL</b><small>Experiencias de marca</small></span><svg class="i ar"><use href="#arr"/></svg></a><a class="area" href="web.html"><span class="th th-web"><i></i><i></i><i></i></span><span><b>Sitios web</b><small>Landings y e-commerce</small></span><svg class="i ar"><use href="#arr"/></svg></a></div>
   </div>
 
   <!-- Servicios -->
   <section id="servicios">
     <div class="head rv">
-      <div><div class="eyebrow"><span>01</span>Lo que hacemos</div><h2>Un estudio, <span class="serif">muchas</span> formas<br>de contar tu marca.</h2></div>
+      <div><div class="eyebrow"><span>01</span>Lo que hacemos</div><h2>Un estudio, <span class="serif">muchas</span> formas <br>de contar tu marca.</h2></div>
       <p>Cada área tiene su propio equipo de trabajo y su propia forma de producir. Entra a la que te interese para ver más.</p>
     </div>
     <div class="svc-grid">
@@ -361,7 +398,7 @@ footer{padding:clamp(48px,6vw,80px) 0 calc(28px + env(safe-area-inset-bottom))}
   <!-- Experiencias BTL -->
   <section id="experiencias">
     <div class="head rv">
-      <div><div class="eyebrow"><span>02</span>Más allá de la pantalla</div><h2>Experiencias y<br>activaciones <span class="serif">BTL</span>.</h2></div>
+      <div><div class="eyebrow"><span>02</span>Más allá de la pantalla</div><h2>Experiencias y <br>activaciones <span class="serif">BTL</span>.</h2></div>
       <p>Diseñamos y documentamos activaciones que crean momentos reales entre tu marca y tu público. Del concepto al evento, y del evento al contenido.</p>
     </div>
     <div class="btl">
@@ -402,12 +439,12 @@ footer{padding:clamp(48px,6vw,80px) 0 calc(28px + env(safe-area-inset-bottom))}
     <div class="studio">
       <div class="card brandcard rv">
         <img src="images/web/estudio.jpg" alt="Equipo de No'j en una sesión de estudio con humo y luces" loading="lazy">
-        <svg style="color:#f4f2ed"><use href="#logo"/></svg>
+        <span class="bmark"><svg><use href="#logo-t"/></svg></span>
         <p><span>No'j Studio</span><span>Ciudad de México</span></p>
       </div>
       <div class="card rv">
         <div class="eyebrow"><span>04</span>Quiénes somos</div>
-        <h2>Dos miradas.<br>Un <span class="serif">estudio</span>.</h2>
+        <h2>Dos miradas. <br>Un <span class="serif">estudio</span>.</h2>
         <p class="b">Somos un estudio creativo de producción audiovisual. Combinamos fotografía y video para construir la identidad visual que tu marca necesita.</p>
         <p class="b">Con drones, cámaras de acción y herramientas de inteligencia artificial, creamos contenido que no solo se ve bien: <strong>funciona</strong>.</p>
         <div class="kpis">
@@ -441,7 +478,7 @@ footer{padding:clamp(48px,6vw,80px) 0 calc(28px + env(safe-area-inset-bottom))}
   <div class="wrap">
     <div class="foot">
       <div>
-        <a href="#inicio" class="brand"><span class="mark"><svg style="color:#f4f2ed"><use href="#logo"/></svg></span><span><b>No'j Studio</b></span></a>
+        <a href="#inicio" class="brand"><span class="mark"><svg><use href="#logo-t"/></svg></span><span><b>No'j Studio</b></span></a>
         <p class="about">Estudio creativo de foto, video y contenido. Ciudad de México.</p>
       </div>
       <div><h4>Áreas</h4><ul><li><a href="photography.html">Fotografía</a></li><li><a href="films.html">Video y dron</a></li><li><a href="eventos.html">Eventos</a></li><li><a href="product.html">Producto</a></li><li><a href="sports.html">Deportes</a></li></ul></div>
@@ -472,6 +509,25 @@ footer{padding:clamp(48px,6vw,80px) 0 calc(28px + env(safe-area-inset-bottom))}
   var sheet=$('#sheet'),mb=$('#menuBtn');
   mb.addEventListener('click',function(){var o=sheet.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
   sheet.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){sheet.classList.remove('open');mb.setAttribute('aria-expanded',false)})});
+
+  // menú de áreas (escritorio)
+  var dd=$('#ddBtn'),mega=$('#mega'),top=$('.top');
+  function megaSet(o){mega.classList.toggle('open',o);dd.setAttribute('aria-expanded',o)}
+  dd.addEventListener('click',function(e){e.stopPropagation();megaSet(!mega.classList.contains('open'))});
+  document.addEventListener('click',function(e){if(!mega.contains(e.target))megaSet(false)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){megaSet(false);sheet.classList.remove('open')}});
+  mega.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){megaSet(false)})});
+
+  // la barra se esconde al bajar y regresa al subir; al saltar a una sección se quita del camino
+  var lastY=scrollY,jump=0;
+  addEventListener('scroll',function(){
+    var y=scrollY,open=sheet.classList.contains('open')||mega.classList.contains('open');
+    if(open||y<140){top.classList.remove('hide')}
+    else if(Date.now()<jump||y>lastY+4){top.classList.add('hide')}
+    else if(y<lastY-4){top.classList.remove('hide')}
+    lastY=y;
+  },{passive:true});
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(){if(a.getAttribute('href')!=='#inicio')jump=Date.now()+1200})});
 
   // sonido del reel
   var v=$('#reel');
