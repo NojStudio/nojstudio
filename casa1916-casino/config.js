@@ -1,7 +1,7 @@
 /* Configuración de la galería — edita solo este archivo para cada evento */
 window.GALERIA = {
-  evento: "Noche de Casino",                 // nombre grande en la portada
-  cliente: "Casa 1916",                      // aparece como "Casa 1916 × No'j Studio"
+  evento: "Casa 1916",                 // nombre grande en la portada
+  cliente: "Casino Royale",                      // aparece como "Casa 1916 × No'j Studio"
   usuario: "casa1916",                        // nombre de usuario arriba (estilo Instagram)
   avatarTexto: "1916",                       // texto del círculo si no hay logo
   logoCliente: "assets/logo-cliente.png",                           // opcional: "assets/logo-cliente.png" (PNG/SVG claro, fondo transparente)
