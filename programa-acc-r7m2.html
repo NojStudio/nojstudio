@@ -1,0 +1,937 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Programa integral Ana Cristina Correa</title>
+<script>try{if(localStorage.getItem("noj-tema")==="dark")document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
+<style>
+:root{
+  --bg:#ffffff; --pa:#f6f6f4; --tx:#141414; --mu:#666664; --ln:#e3e3df; --ac:#1d8b7b;
+  --hd:#555555; --em:#141414;
+}
+html[data-theme="dark"]{
+  --bg:#0f0f0f; --pa:#17171a; --tx:#f2f2f0; --mu:#9a9a96; --ln:#2a2a2e; --ac:#3fb8a6;
+  --hd:#3fb8a6; --em:#3fb8a6;
+}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--tx);
+  font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+  -webkit-font-smoothing:antialiased}
+.wrap{max-width:1020px;margin:0 auto;padding:0 16px 80px}
+header{padding:44px 0 22px;border-bottom:1px solid var(--ln)}
+.kicker{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mu);margin:0 0 12px}
+h1{font-size:clamp(27px,4.6vw,42px);line-height:1.08;margin:0 0 12px;font-weight:600;letter-spacing:-.02em}
+.sub{color:var(--mu);margin:0;max-width:62ch}
+.meta{margin:24px 0 0;display:flex;flex-wrap:wrap;gap:26px;font-size:13px}
+.meta div span{display:block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--mu);margin-bottom:3px}
+nav{position:sticky;top:0;z-index:9;background:var(--bg);border-bottom:1px solid var(--ln);
+  margin-bottom:36px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+nav .inner{display:flex;gap:2px;max-width:1020px;margin:0 auto;padding:0 10px}
+nav button{flex:0 0 auto;background:none;border:0;border-bottom:2px solid transparent;color:var(--mu);
+  font:inherit;font-size:13px;padding:14px 13px;cursor:pointer;white-space:nowrap}
+nav button:hover{color:var(--tx)}
+nav button[aria-selected="true"]{color:var(--tx);border-bottom-color:var(--em);font-weight:600}
+.theme{margin-left:auto;display:flex;align-items:center;gap:7px}
+.theme svg{width:15px;height:15px;flex:0 0 auto}
+section[hidden]{display:none}
+h2{font-size:26px;margin:0 0 8px;font-weight:600;letter-spacing:-.015em}
+h2+.lede{color:var(--mu);margin:0 0 28px;max-width:66ch;font-size:17px}
+h3{font-size:17px;margin:36px 0 10px;font-weight:600}
+h3:first-of-type{margin-top:24px}
+h4{font-size:12px;margin:26px 0 8px;font-weight:600;color:var(--hd);letter-spacing:.1em;text-transform:uppercase}
+p{margin:0 0 14px;max-width:72ch}
+ul,ol{margin:0 0 16px;padding-left:20px;max-width:72ch}
+li{margin:0 0 7px}
+hr{border:0;border-top:1px solid var(--ln);margin:46px 0 10px}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:0 0 20px}
+th,td{text-align:left;padding:10px 11px;border-bottom:1px solid var(--ln);vertical-align:top}
+th{font-size:10px;letter-spacing:.11em;text-transform:uppercase;color:var(--mu);font-weight:600}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td.c,th.c{text-align:center}
+tr.tot td{border-top:2px solid var(--tx);border-bottom:0;font-weight:600;padding-top:14px}
+tr.sub td{color:var(--mu)}
+tr.dto td{color:var(--mu);font-style:italic}
+.cst{color:var(--mu)}
+.card{background:var(--pa);border:1px solid var(--ln);border-radius:8px;padding:20px 22px;margin:0 0 18px}
+.card.hi{border-left:3px solid var(--em)}
+.card h5{margin:0 0 10px;font-size:15px;font-weight:600}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin:0 0 24px}
+.stat{background:var(--pa);border:1px solid var(--ln);border-radius:8px;padding:16px 18px}
+.stat .l{font-size:10px;letter-spacing:.11em;text-transform:uppercase;color:var(--mu);margin:0 0 7px}
+.stat .v{font-size:24px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.stat .d{font-size:12px;color:var(--mu);margin:5px 0 0}
+.pill{display:inline-block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;
+  border:1px solid var(--ln);border-radius:100px;padding:3px 11px;color:var(--mu);margin:0 6px 7px 0}
+.quote{border:1px solid var(--ln);border-left:3px solid var(--em);background:var(--pa);
+  border-radius:0 8px 8px 0;padding:17px 21px;margin:0 0 20px;font-size:15px}
+.quote p:last-child{margin-bottom:0}
+.note{font-size:13.5px;color:var(--mu);max-width:72ch}
+.pilar{border-left:2px solid var(--ln);padding:2px 0 2px 16px;margin:0 0 14px}
+.pilar b{display:block;margin-bottom:2px}
+.pilar span{font-size:14px;color:var(--mu)}
+footer{margin-top:54px;padding-top:22px;border-top:1px solid var(--ln);font-size:12px;color:var(--mu)}
+@media(max-width:700px){
+  table{font-size:13px}th,td{padding:8px 7px}
+  .hide-s{display:none}
+}
+@media print{
+  html[data-theme="dark"]{--bg:#fff;--pa:#f6f6f4;--tx:#141414;--mu:#666664;--ln:#e3e3df;--hd:#555;--em:#141414}
+  nav{display:none}
+  section[hidden]{display:block!important}
+  section{break-before:page}
+  section:first-of-type{break-before:auto}
+  .card,.stat,.quote,.pilar,tr{break-inside:avoid}
+  .hide-s{display:table-cell!important}
+  body{font-size:11pt}
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+<header>
+  <p class="kicker">Documento de trabajo · Diciembre 2026</p>
+  <h1>Programa integral<br>Ana Cristina Correa</h1>
+  <p class="sub">Marca personal, Aura Naranja y Grupo Foret. Diagnóstico, estrategia por canal, alcance y plan de inversión a 12 meses.</p>
+  <div class="meta">
+    <div><span>Preparado para</span>Guillermo Ordóñez</div>
+    <div><span>Producción y ejecución</span>No'j Studio</div>
+    <div><span>Dirección creativa y fotografía</span>Montserrat Torres</div>
+    <div><span>Dirección de video y tecnología</span>Luis Rodríguez</div>
+    <div><span>Marketing y redes</span>Carlos Rodríguez</div>
+  </div>
+</header>
+</div>
+
+<nav>
+  <div class="inner" role="tablist">
+    <button role="tab" aria-selected="true" data-t="diag">Diagnóstico</button>
+    <button role="tab" aria-selected="false" data-t="estr">Estrategia</button>
+    <button role="tab" aria-selected="false" data-t="neg">Argumentos</button>
+    <button role="tab" aria-selected="false" data-t="prop">Propuesta</button>
+    <button role="tab" aria-selected="false" data-t="inv">Inversión</button>
+    <button role="tab" aria-selected="false" data-t="ent">Entregables</button>
+    <button role="tab" aria-selected="false" data-t="esp">Especiales</button>
+    <button role="tab" aria-selected="false" data-t="priv">Privacidad</button>
+    <button role="tab" aria-selected="false" data-t="alc">Alcances</button>
+    <button type="button" class="theme" id="themeBtn" aria-pressed="false">
+      <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" style="display:none"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/></svg>
+      <span class="lbl">Modo oscuro</span>
+    </button>
+  </div>
+</nav>
+
+<div class="wrap">
+
+<!-- DIAGNOSTICO -->
+<section id="diag">
+  <h2>Diagnóstico</h2>
+  <p class="lede">Antes de proponer, lo que encontramos. Tres frentes con credenciales reales y sin la infraestructura que las sostenga.</p>
+
+  <div class="quote">
+    <p><b>En breve.</b> Ana Cristina tiene credenciales que hoy no se ven: están dispersas en notas de terceros, Aura Naranja no tiene presencia propia y Foret vende con renders. Proponemos un programa de 12 meses que construye esos activos —tres sitios, material de autoridad, prueba de obra y de entrega— y los mantiene vivos con producción mensual en Mérida.</p>
+    <p>El lanzamiento de su libro en el primer trimestre de 2027 marca el calendario: para llegar con el material listo, el arranque tendría que iniciar en enero.</p>
+  </div>
+
+  <h3>Los objetivos de Ana Cristina</h3>
+  <p>Todo lo que sigue está construido alrededor de estos cinco puntos, en el orden de prioridad que ella misma planteó.</p>
+
+  <div class="card hi">
+    <h5>1 · Construir su marca personal desde cero, sin perder su privacidad</h5>
+    <p style="margin-bottom:0">Hoy casi no publica y su cuenta personal es privada. La decisión es crear un perfil profesional nuevo, que ella posee y nosotros operamos, de modo que su vida privada permanezca privada.</p>
+  </div>
+  <div class="card hi">
+    <h5>2 · Que esta inversión se monetice</h5>
+    <p style="margin-bottom:0">Es el objetivo que ella puso al frente: que lo que invierta aquí regrese en <b>conferencias, assessments en empresas y podcasts</b>. Eso define qué contenido se produce y en qué canal, y es la razón por la que LinkedIn y su sitio propio son el centro de la estrategia y no Instagram.</p>
+  </div>
+  <div class="card hi">
+    <h5>3 · Impulsar Aura Naranja</h5>
+    <p style="margin-bottom:0">El protocolo que presentó en Harvard no tiene cuentas propias, ni sitio, ni manera de recibir donativos. Es el frente con más espacio libre de los tres.</p>
+  </div>
+  <div class="card hi">
+    <h5>4 · Darle a Grupo Foret el respaldo visual que hoy no tiene</h5>
+    <p style="margin-bottom:0">Una desarrolladora que vende preventa necesita probar que entrega. Hoy no hay una sola fotografía propia de obra terminada ni de una entrega.</p>
+  </div>
+  <div class="card hi">
+    <h5>5 · El libro, primer trimestre de 2027</h5>
+    <p style="margin-bottom:0">Según lo conversado, está por terminarlo y el lanzamiento se perfila para el primer trimestre de 2027. Es el evento más importante que va a tener su marca personal y marca el calendario de todo lo demás.</p>
+  </div>
+
+  <h3>Marca personal</h3>
+  <ul>
+    <li><b>Las credenciales existen y están desaprovechadas.</b> El Protocolo Aura Naranja presentado en Harvard, participación en foros internacionales —entre ellos Houston y espacios vinculados a la ONU—, reconocimientos y el perfil de primera desarrolladora inmobiliaria de Yucatán.</li>
+    <li><b>Nada junta lo que ya ganó.</b> Esos logros viven en notas de terceros y en un Linktree. No existe un solo lugar que ella controle donde estén juntos. El comité de un congreso que la está considerando encuentra notas sueltas de años distintos; una empresa que evalúa un assessment no tiene dónde ver sus temas; un periodista no tiene de dónde bajar una biografía ni una fotografía.</li>
+    <li><b>No hay material de autoridad.</b> Lo que quiere monetizar —conferencias, assessments, podcasts— no se vende sin retrato profesional, video de ponencia y un one-sheet de conferencista. Hoy no existe ninguno de los tres.</li>
+    <li><b>No hay pieza propia que cuente su historia.</b> Todo lo publicado sobre ella lo escribió alguien más.</li>
+  </ul>
+
+  <h3>Aura Naranja</h3>
+  <ul>
+    <li>No tiene cuentas de redes propias.</li>
+    <li>No tiene sitio con el protocolo explicado, ni resultados medidos, ni quiénes lo han adoptado.</li>
+    <li><b>No hay forma de donar ni datos fiscales publicados.</b> Sin eso, una causa no puede recibir apoyo institucional ni de particulares.</li>
+    <li>No hay cifras de impacto publicadas: cuántas personas alcanzadas, cuántas instituciones lo han adoptado, en cuántas comunidades.</li>
+    <li>Las historias reales del trabajo en campo existen y no están documentadas.</li>
+  </ul>
+
+  <h3>Grupo Foret</h3>
+  <ul>
+    <li><b>foret.mx funciona como directorio, no como el sitio del grupo.</b> Cada desarrollo vive en su propio dominio —kalante.mx, armoran.mx, borona.mx, viveikal.mx— y la página de proyectos son logos que sacan al visitante del sitio. La marca Foret no acumula autoridad en ningún lado.</li>
+    <li><b>El contenido real vive fuera.</b> Los avances de obra son videos de YouTube embebidos y la prueba social es un feed de Instagram incrustado. Si cambia una cuenta, el sitio queda hueco.</li>
+    <li><b>No hay prueba visual.</b> Ninguna fotografía propia de obra terminada, de una entrega de lotes, de un cliente real. El equipo aparece en una foto grupal sin nombres ni cargos. No hay un solo testimonio.</li>
+    <li><b>El canal de YouTube tiene el material y no el formato.</b> Decenas de horas de proceso de obra grabadas, publicadas en videos de tres horas sin editar, con un promedio cercano a 18 vistas. El activo está pagado y no rinde.</li>
+    <li><b>El titular promete lo que el sitio no comprueba.</b> "Invierte en Foret, no en promesas", con cifras grandes al frente —11,456 inversionistas, 3,760 inmuebles escriturados— y nada que las respalde visualmente.</li>
+    <li><b>Detalles que restan y se arreglan sin costo.</b> El sitio dice fundada en 2019 y la prensa reporta 2018. Los enlaces de TikTok apuntan a dos cuentas distintas según la página. El aviso de privacidad es de mayo de 2023, declara recabar datos que una desarrolladora no necesita y dirige los derechos ARCO a un correo de otro dominio.</li>
+  </ul>
+
+  <h3>La lectura de fondo</h3>
+  <div class="quote">
+    <p>Lo que les falta a los tres frentes no es contenido bonito, es <b>prueba</b>: obra terminada fotografiada, entregas documentadas, resultados medidos, equipo con rostro y nombre, credenciales reunidas en un lugar propio.</p>
+    <p style="margin-bottom:0">Producir esa prueba es exactamente el oficio de No'j. No es trabajo de community management, y por eso la propuesta se estructura como producción y no como manejo de redes.</p>
+  </div>
+</section>
+
+<!-- ESTRATEGIA -->
+<section id="estr" hidden>
+  <h2>Estrategia</h2>
+  <p class="lede">Tres bloques con ejes y pilares propios. No es un mismo paquete repetido tres veces: cada frente tiene un canal distinto como centro de gravedad.</p>
+
+  <h3>Qué hace cada canal</h3>
+  <p>El eje no es el mismo en los tres bloques, y ahí está la diferencia entre una estrategia y un paquete.</p>
+  <table>
+    <thead><tr><th>Canal</th><th class="c">Marca personal</th><th class="c">Aura Naranja</th><th class="c">Grupo Foret</th></tr></thead>
+    <tbody>
+      <tr><td><b>Sitio web</b></td><td class="c"><b>Eje</b></td><td class="c"><b>Eje</b></td><td class="c"><b>Eje</b></td></tr>
+      <tr><td><b>LinkedIn</b></td><td class="c"><b>Eje</b></td><td class="c">Recomendado</td><td class="c cst">Ampliación</td></tr>
+      <tr><td><b>Instagram</b></td><td class="c">Acompaña</td><td class="c"><b>Eje</b></td><td class="c">Acompaña</td></tr>
+      <tr><td><b>YouTube</b></td><td class="c">Recomendado</td><td class="c cst">Opcional</td><td class="c"><b>Eje</b></td></tr>
+      <tr><td><b>TikTok</b></td><td class="c cst">No</td><td class="c cst">No</td><td class="c cst">Por definir</td></tr>
+    </tbody>
+  </table>
+
+  <h4>Marca personal · el eje es LinkedIn y su sitio</h4>
+  <ul>
+    <li><b>LinkedIn</b> es donde está la gente que contrata conferencias y assessments. Ahí viven los premios, Harvard, la ONU, el criterio de inversión y las lecturas de mercado. Tono sobrio, en primera persona, con datos.</li>
+    <li><b>Su sitio propio</b> es el lugar que junta todo: biografía oficial, prensa recopilada, reconocimientos, temas de conferencia, one-sheet descargable y contacto para ponencias. Es el destino de todas las biografías de redes y lo que revisa un comité antes de invitarla.</li>
+    <li><b>Instagram</b> da el lado humano que hace creíble lo demás: el oficio, la obra, el equipo, Mérida. No es donde se vende, es donde cae bien.</li>
+    <li><b>YouTube</b> es la autoridad buscable: una serie de episodios de criterio, un tema por episodio. Con el libro en el primer trimestre, esa serie se vuelve, literalmente, el libro en video.</li>
+  </ul>
+
+  <h4>Aura Naranja · el eje es Instagram y su sitio</h4>
+  <ul>
+    <li><b>Instagram</b> es donde vive una causa: el protocolo explicado, implementaciones, alianzas, rostros con nombre.</li>
+    <li><b>Su sitio</b> es lo que la convierte en institución: protocolo descargable, cómo se implementa, resultados, quiénes lo adoptaron, forma de donar y datos fiscales.</li>
+    <li><b>LinkedIn</b> es donde se adopta: un protocolo de seguridad se implementa por empresas, universidades y gobiernos. Recomendamos abrirlo a partir del mes 4, cuando ya haya resultados que mostrar. Un canal institucional sin cifras resta credibilidad.</li>
+  </ul>
+
+  <h4>Grupo Foret · el eje es YouTube y el sitio</h4>
+  <ul>
+    <li><b>YouTube</b> deja de ser un archivo de videos largos y se vuelve una serie: un episodio al mes de 5 a 8 minutos, con capítulos y fecha; cuando hay entrega de lotes, la entrega documentada toma su lugar. Los videos de tres horas no se borran: pasan a una playlist de archivo enlazada desde el portal de inversionistas, donde sí sirven y refuerzan la transparencia.</li>
+    <li><b>El sitio</b> consolidado: una página por desarrollo dentro de foret.mx, con galería real, ubicación, avance embebido y entregas documentadas. Los dominios sueltos redirigen y toda la autoridad se acumula en uno.</li>
+    <li><b>Instagram</b> es superficie de descubrimiento y adelanto que manda tráfico a YouTube y a las páginas de proyecto.</li>
+  </ul>
+
+  <h3>Cómo se conectan</h3>
+  <div class="quote">
+    <p><b>Marca personal:</b> una publicación en Instagram engancha → LinkedIn desarrolla el argumento → su sitio recopila y convierte → YouTube sostiene y aparece en búsquedas meses después.</p>
+    <p style="margin-bottom:0"><b>Foret:</b> una publicación engancha → el episodio de YouTube explica y comprueba → la página del desarrollo convence → WhatsApp cierra.</p>
+  </div>
+  <p class="note">Hoy los canales de Foret existen y están desconectados entre sí. Conectarlos, más que abrir canales nuevos, es la mayor parte del trabajo.</p>
+
+  <h3>La distribución</h3>
+  <p>Una cuenta nueva arranca en cero y el alcance orgánico de los primeros meses es limitado. Recomendamos contemplar un presupuesto de pauta para amplificar las piezas clave —el lanzamiento del libro, los episodios, las entregas documentadas—, gestionado por separado y coordinado con la parrilla del mes. La pauta no está incluida en esta propuesta.</p>
+
+  <h3>Los pilares de cada bloque</h3>
+
+  <h4>Marca personal</h4>
+  <div class="pilar"><b>Criterio de inversión</b><span>Su formación de abogada aplicada a lo que la gente de verdad pregunta: escrituración, uso de suelo, urbanización real, qué revisar antes de comprar. Es el pilar que la vuelve autoridad en lugar de vendedora.</span></div>
+  <div class="pilar"><b>Oficio y obra</b><span>La desarrolladora que pisa la obra. Casco, planos en sitio, recorridos. Es la imagen que nadie más en su medio tiene.</span></div>
+  <div class="pilar"><b>Liderazgo femenino en construcción</b><span>Ser la primera desarrolladora inmobiliaria de Yucatán en un sector dominado por hombres. Es el pilar que conecta con prensa, foros y con la causa de Aura.</span></div>
+  <div class="pilar"><b>Comunidad e impacto</b><span>Su papel en Aura Naranja y en el trabajo de campo. Es lo que sostiene las conferencias: nadie contrata a un ponente por fotos de departamentos.</span></div>
+  <div class="pilar"><b>Autora</b><span>El libro. A partir del primer trimestre se vuelve el pilar que ordena a los otros cuatro.</span></div>
+
+  <h4>Aura Naranja</h4>
+  <div class="pilar"><b>El protocolo</b><span>Qué es, cómo se usa, por qué existe. Contenido de utilidad directa, explicado con claridad.</span></div>
+  <div class="pilar"><b>Adopción institucional</b><span>Qué empresas, universidades o instituciones lo han implementado y cómo. Es el pilar que convierte una causa en una institución.</span></div>
+  <div class="pilar"><b>Resultados medidos</b><span>Cifras de alcance e implementación. Las fotos sin números vuelven simpática a una organización; los números la vuelven creíble.</span></div>
+  <div class="pilar"><b>Quiénes lo hacen</b><span>El equipo y las personas en campo, con nombre y con dignidad.</span></div>
+
+  <h4>Grupo Foret</h4>
+  <div class="pilar"><b>Prueba de avance y de entrega</b><span>El pilar principal. Obra documentada con fecha, entregas de lotes con el cliente real. Es la respuesta directa a la objeción que define el negocio.</span></div>
+  <div class="pilar"><b>Producto terminado</b><span>Fotografía de arquitectura de obra ya construida, no renders. Es lo que convence antes del WhatsApp.</span></div>
+  <div class="pilar"><b>Criterio para invertir</b><span>Contenido educativo sobre cómo evaluar un desarrollo. Posiciona a Foret como quien cumple los criterios que enseña.</span></div>
+  <div class="pilar"><b>Equipo y oficio</b><span>Rostro y nombre de quien construye. Una empresa sin caras se lee como un intermediario.</span></div>
+
+  <h3>Una regla de producción que proponemos por escrito</h3>
+  <div class="card">
+    <p><b>Solo documentamos obra terminada, obra con avance verificable y producto ya entregado.</b></p>
+    <p style="margin-bottom:0">En un negocio donde la objeción es la confianza, el contenido solo funciona si lo que muestra es comprobable. Esta regla protege la narrativa de "no en promesas" y hace que el material producido sea defendible frente a cualquier escrutinio. En retoque de arquitectura: corrección de perspectiva y limpieza sí; agregar amenidades que no existen, no.</p>
+  </div>
+</section>
+
+<!-- NEGOCIO -->
+<section id="neg" hidden>
+  <h2>Argumentos de venta</h2>
+  <p class="lede">Por qué este programa y por qué ahora. Organizado por bloque, para que cada conversación tenga su propio argumento.</p>
+
+  <h3>Argumentos por bloque</h3>
+
+  <h4>Marca personal</h4>
+  <ul>
+    <li><b>Las credenciales ya existen; no hay que inventar nada.</b> Harvard, la ONU, foros internacionales, reconocimientos, ser la primera desarrolladora inmobiliaria de Yucatán. El trabajo no es construir una reputación, es hacerla visible.</li>
+    <li><b>Hoy nada junta lo que ya ganó.</b> Todo vive en notas de terceros y en un Linktree. Su sitio propio es el único lugar que ella controla donde eso queda reunido, y es lo que revisa un comité antes de invitarla a un escenario.</li>
+    <li><b>Quien la busca hoy no la encuentra a ella.</b> Un comité, un periodista o un inversionista que escribe su nombre encuentra notas sueltas y perfiles cerrados. El primer resultado debería ser su sitio, con su voz y su material.</li>
+    <li><b>Lo que quiere monetizar exige material que no existe.</b> Conferencias y assessments se contratan con retrato profesional, video de ponencia y temas definidos. Hoy no hay ninguno de los tres, y los tres están en el arranque.</li>
+    <li><b>El libro es una fecha límite, no una oportunidad abierta.</b> El material de autora tiene que existir antes del lanzamiento, con los plazos de la editorial. Un libro se estrena una sola vez.</li>
+    <li><b>LinkedIn es donde se decide su agenda.</b> Organizadores de foros, áreas de recursos humanos y consejos directivos están ahí, no en Instagram. Es el canal que convierte reputación en invitaciones y contratos.</li>
+    <li><b>Una mujer dirige su imagen.</b> La dirección creativa y la fotografía están a cargo de Montserrat Torres. Para alguien que decidió cerrar sus redes, que la persona que la retrata en obra, en oficina y en campo sea una mujer que comparte su discurso hace la conversación más cómoda y el resultado más fiel.</li>
+    <li><b>Su privacidad queda intacta.</b> Cuenta nueva, perfil profesional, sus cuentas personales fuera del alcance del contrato.</li>
+  </ul>
+
+  <h4>Aura Naranja</h4>
+  <ul>
+    <li><b>Hoy no hay manera de donarle.</b> Es el argumento más simple y más difícil de rebatir de toda la propuesta: una causa sin forma de recibir apoyo ni datos fiscales publicados no puede crecer.</li>
+    <li><b>Espacio libre total.</b> No tiene cuentas, ni sitio, ni cifras publicadas. Es el bloque donde casi cualquier avance se percibe como un salto grande.</li>
+    <li><b>La adopción institucional es el negocio.</b> Un protocolo de seguridad se implementa por empresas, universidades y gobiernos. Documentar esa adopción hace crecer la causa y, al mismo tiempo, construye la credencial que sostiene sus assessments corporativos.</li>
+    <li><b>Es el bloque que sostiene las conferencias.</b> A nadie se le contrata como ponente por fotografías de departamentos. El contenido de impacto es el que llena escenarios.</li>
+    <li><b>Los donantes y aliados piden evidencia.</b> Una empresa que patrocina o una institución que adopta el protocolo necesita resultados publicados, historias con nombre y una página que pueda compartir internamente. Hoy no hay nada que mandarles.</li>
+    <li><b>Historias reales, contadas con cuidado.</b> El trabajo de campo con mujeres de la comunidad se hace con consentimiento firmado y con una mirada femenina detrás de la cámara. Eso protege a las beneficiarias y a la reputación de la fundación.</li>
+  </ul>
+
+  <h4>Grupo Foret</h4>
+  <ul>
+    <li><b>La objeción del negocio es la confianza, no el precio.</b> El propio sitio lo admite con "Invierte en Foret, no en promesas". Ese es el problema que resuelve el contenido de prueba.</li>
+    <li><b>El material ya está pagado y no rinde.</b> Decenas de horas de proceso de obra grabadas, publicadas en videos de tres horas con un promedio cercano a 18 vistas. El arranque convierte ese archivo en episodios editados sin grabar nada nuevo.</li>
+    <li><b>Prueba contra renders.</b> El sitio vende con renders, incluso de proyectos terminados. Una fotografía de obra construida y una entrega documentada con el cliente real valen más que cualquier visualización.</li>
+    <li><b>Solo documentamos lo comprobable.</b> Obra terminada, avance verificable y producto entregado. Es una regla de producción por escrito, y es lo que hace que el material resista el escrutinio de un comprador o de un inversionista.</li>
+    <li><b>La marca no acumula autoridad.</b> Cuatro desarrollos en cuatro dominios distintos y una página de proyectos que son logos. Consolidar foret.mx concentra en un solo lugar todo lo que hoy se dispersa.</li>
+    <li><b>El equipo no tiene cara.</b> Nadie sabe quién construye. Retratos con nombre y cargo convierten a la empresa en personas, y eso es lo que genera confianza en una compra de este tamaño.</li>
+    <li><b>Reclutamiento de brokers.</b> Un broker escoge a qué desarrolladora lleva a sus clientes. Una fundadora con reputación pública es un argumento más fuerte, y más barato, que un punto más de comisión.</li>
+    <li><b>Sube el cierre sin subir la pauta.</b> El mecanismo completo está abajo.</li>
+  </ul>
+
+  <h4>Programa completo</h4>
+  <ul>
+    <li><b>Un viaje cubre los tres frentes.</b> Un solo viaje de producción al mes para marca personal, Aura y Foret, en lugar de tres. Eso hace que los tres juntos cuesten más de <b>un millón de pesos menos en el primer año</b> que contratarlos uno por uno.</li>
+    <li><b>Cada bloque alimenta a los otros.</b> El contenido de impacto de Aura sostiene las conferencias de ella, y la reputación de ella acelera la venta de Foret. Por separado compiten por atención; juntos se refuerzan.</li>
+    <li><b>Una sola dirección creativa.</b> Una misma mirada para las tres marcas, con un estilo coherente entre ellas y sin tres proveedores que coordinar.</li>
+  </ul>
+
+  <h3>Qué están comprando realmente los clientes de Foret</h3>
+  <p>Comprar un inmueble en preventa es entregar dinero por algo que todavía no existe. El comprador no está evaluando el terreno —un lote en Yucatán se parece al de enfrente— está evaluando <b>si quien se lo vende va a cumplir</b>.</p>
+  <p>El propio home de Foret ya lo dice: "Invierte en Foret, no en promesas". La objeción principal del negocio no es el precio, es la confianza. Y hoy se intenta contestar con cifras grandes y sin una sola cara.</p>
+
+  <h3>El recorrido del comprador</h3>
+  <div class="card">
+    <h5>Hoy</h5>
+    <p style="margin-bottom:0">Ve un anuncio → entra al sitio del desarrollo → ve renders y un precio → manda WhatsApp → un asesor le contesta → decide. En todo el recorrido, lo único que respalda la decisión es la palabra del asesor, que tiene que vender dos cosas a la vez: la confianza en la empresa y el producto.</p>
+  </div>
+  <div class="card hi">
+    <h5>Con la marca personal construida</h5>
+    <p style="margin-bottom:0">Ve contenido de ella (criterio, obra, una entrega documentada) → la busca por su nombre y encuentra su sitio: Harvard, la ONU, el libro, el protocolo, la fundación → entra a foret.mx y ve obra terminada, entregas reales, equipo con nombre → manda WhatsApp <b>ya convencido de la empresa, preguntando por el producto</b>. El asesor deja de vender confianza y solo cierra producto.</p>
+  </div>
+
+  <h3>Las cinco formas concretas en que esto vende</h3>
+  <ul>
+    <li><b>Contesta la objeción antes de que se diga.</b> Nadie pregunta "¿y si no me entregan?" en una llamada de ventas, pero todos lo piensan. Las entregas documentadas y una fundadora visible lo contestan antes de que el prospecto llegue al chat.</li>
+    <li><b>Sube la tasa de cierre, no el número de prospectos.</b> Mismo volumen de prospectos, más cierres, porque llegan precalentados. Subir dos puntos de conversión cuesta mucho menos que duplicar la pauta.</li>
+    <li><b>Recluta brokers.</b> Un broker decide a qué desarrolladora lleva a sus clientes, y escoge la que lo hace ver bien y la que no le va a quemar la relación. Una fundadora con reputación pública es un argumento de reclutamiento más fuerte, y más barato, que un punto más de comisión.</li>
+    <li><b>Abre inversión grande y alianzas.</b> Un fondo, un banco o un socio para el hotel fraccionado no evalúan un render: evalúan a quien dirige. Esas conversaciones empiezan en conferencias, foros y convenios, no en redes.</li>
+    <li><b>Trae prensa que no se paga.</b> Con material propio, un libro y agenda de ponencias, la prensa llega sola. Y cada nota sobre ella menciona Foret.</li>
+  </ul>
+
+  <h3>Cómo se mide</h3>
+  <p>Proponemos que el programa se evalúe con estos indicadores desde el primer mes, no por número de seguidores.</p>
+  <ul>
+    <li><b>Una pregunta obligatoria en el WhatsApp del asesor: cómo nos conociste.</b> No cuesta nada y es el dato más valioso de todos.</li>
+    <li>Tasa de cierre del asesor, antes y después.</li>
+    <li>Tiempo del primer contacto al cierre.</li>
+    <li>Tráfico del sitio y las redes de ella hacia foret.mx y hacia cada página de proyecto, con etiquetas de origen.</li>
+    <li>Brokers nuevos registrados.</li>
+    <li>Notas de prensa obtenidas sin pago.</li>
+  </ul>
+
+  <h3>Lo que ella puede monetizar</h3>
+  <p class="note">Rangos de mercado en México a diciembre de 2026, para dimensionar. No son compromisos de ingreso.</p>
+
+  <h4>Conferencias</h4>
+  <table>
+    <thead><tr><th>Nivel</th><th class="n">Honorario por conferencia</th></tr></thead>
+    <tbody>
+      <tr><td>Conferencista en desarrollo</td><td class="n">$10,000 – $35,000</td></tr>
+      <tr class="tot"><td><b>Experto con metodología propia</b> · donde la ubicamos</td><td class="n">$40,000 – $90,000</td></tr>
+      <tr><td>Figura reconocida del sector</td><td class="n">$90,000 – $250,000</td></tr>
+      <tr><td>Autor bestseller o celebridad</td><td class="n">$250,000 +</td></tr>
+    </tbody>
+  </table>
+  <p>Por años de tarima está empezando, pero por credenciales no: Harvard, la ONU, un protocolo propio, ser la primera desarrolladora de Yucatán y un libro por salir la colocan en la banda de experto con metodología propia. <b>El libro es lo que la mueve hacia arriba</b>: en este mercado "autora" es una categoría propia.</p>
+  <p class="note">Lo que esas tarifas exigen tener listo antes: retrato profesional, video de ponencia, one-sheet y temas definidos. Nada de eso existe hoy, y todo está en el arranque de este programa.</p>
+
+  <h4>Assessments y consultoría corporativa</h4>
+  <p>No se venden por hora, se venden por programa: diagnóstico, taller y seguimiento. En México este tipo de intervención se mueve entre <b>$80,000 y $250,000</b>, y una empresa grande puede tomar varias al año. Lo que las habilita es la misma cosa: autoridad documentada y un lugar donde consultarla.</p>
+
+  <h4>Podcast</h4>
+  <p>Con transparencia: <b>un podcast nuevo no genera ingreso por patrocinio</b>, porque el patrocinio se paga por descargas y un podcast de nicho en español mide en cientos o pocos miles por episodio.</p>
+  <p>Lo que un podcast sí genera es <b>acceso</b>. Invitar al director de una empresa a su podcast es la forma más elegante de conseguir una reunión con él. El negocio no son los patrocinadores, son los invitados. Por eso lo recomendamos después del lanzamiento del libro, cuando haya autoridad suficiente para que esa invitación se acepte.</p>
+
+  <h4>El libro</h4>
+  <p>Las regalías de un libro son marginales: entre 8 y 12 por ciento del precio de portada. Un libro no es un negocio editorial, es un <b>multiplicador de tarifa</b>: mueve el honorario de conferencia y la credibilidad para cobrar un assessment. No gana dinero; hace que todo lo demás cueste más.</p>
+
+  <h3>Dos cosas que preferimos decir de frente</h3>
+  <ul>
+    <li><b>El bloque de marca personal no se paga solo en el año uno.</b> Construir tarifa y agenda toma meses. El retorno de ese bloque es posicionamiento y tarifa futura; el retorno medible en el corto plazo está en Foret, donde el contenido incide directamente en el cierre de ventas. Preferimos decirlo ahora que presentar una cuenta que no cuadre en el mes ocho.</li>
+    <li><b>Esto no se ve en el mes dos.</b> El mecanismo completo es de meses. Lo que sí se ve rápido es el material: los sitios, el retrato de autora, las entregas documentadas y los primeros episodios editados del archivo que ya existe.</li>
+  </ul>
+
+  <h3>Las cuentas son suyas y nos puede sacar cuando quiera</h3>
+  <div class="card hi">
+    <p>La mayoría de las agencias crea las cuentas a su nombre y el cliente queda atado a ellas. Aquí es al revés, y así funciona:</p>
+    <ul style="margin-bottom:0">
+      <li><b>Todo se crea a su nombre.</b> Las cuentas nuevas, los dominios y el hospedaje de los sitios quedan registrados con su correo y en su propia cuenta.</li>
+      <li><b>Operamos con acceso delegado.</b> Entramos como administradores invitados, nunca con su contraseña. Ella o su enlace ven en todo momento quién tiene acceso.</li>
+      <li><b>Lo puede retirar en cualquier momento,</b> sin justificación y sin pedirnos nada. Se quita el acceso desde la configuración de cada cuenta y en ese momento dejamos de operar.</li>
+      <li><b>Nada se queda con nosotros.</b> Al terminar, se entrega el material producido, el banco de fotografía y el acceso administrativo de los sitios.</li>
+      <li>Está por escrito en la cláusula de privacidad que se integra al contrato.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- PROPUESTA -->
+<section id="prop" hidden>
+  <h2>La propuesta</h2>
+  <p class="lede">Un arranque que construye los activos, y un programa mensual que los mantiene vivos. Tres bloques que se pueden contratar juntos o por separado.</p>
+
+  <h3>Cómo está armado</h3>
+  <div class="grid">
+    <div class="stat"><p class="l">Fase de arranque</p><p class="v">Una sola vez</p><p class="d">Construye los sitios, la identidad, el banco de contenido y el material de autoridad</p></div>
+    <div class="stat"><p class="l">Programa mensual</p><p class="v">12 meses</p><p class="d">Un viaje de producción al mes y operación de todos los canales</p></div>
+    <div class="stat"><p class="l">Especiales</p><p class="v">Por proyecto</p><p class="d">Libro, documental, eventos. Se cotizan aparte</p></div>
+  </div>
+
+  <h3>Bloque A · Marca personal</h3>
+  <div class="card">
+    <h5>Qué incluye</h5>
+    <ul style="margin-bottom:0">
+      <li><b>Arranque:</b> entrevista de descubrimiento y documento de estrategia; identidad visual y plantillas; sitio propio de autoridad con biografía, prensa, reconocimientos, temas de conferencia y one-sheet; cuenta nueva de Instagram montada, LinkedIn reestructurado y canal propio de YouTube; sesión de retrato de autora; banco inicial de publicaciones y el video manifiesto.</li>
+      <li><b>Cada mes:</b> dos días de producción en Mérida, 50 fotografías, publicaciones para Instagram y LinkedIn, un video de 2 a 4 minutos, un episodio de la serie de criterio en YouTube, y el manejo completo de los dos canales con parrilla aprobada y reporte.</li>
+    </ul>
+  </div>
+
+  <h3>Bloque B · Aura Naranja</h3>
+  <div class="card">
+    <h5>Qué incluye</h5>
+    <ul style="margin-bottom:0">
+      <li><b>Arranque:</b> plan de comunicación; identidad visual; sitio de Aura con el protocolo, su implementación, resultados, <b>forma de donar y datos fiscales</b>; cuenta de Instagram montada; banco inicial de publicaciones y el primer video de impacto.</li>
+      <li><b>Cada mes:</b> un día de producción en campo, 40 fotografías, publicaciones, un video de historia de impacto y el manejo del canal.</li>
+    </ul>
+  </div>
+
+  <h3>Bloque C · Grupo Foret</h3>
+  <div class="card">
+    <h5>Qué incluye</h5>
+    <ul style="margin-bottom:0">
+      <li><b>Arranque:</b> consolidación de foret.mx con una página por desarrollo, galerías, avances embebidos y redirección de los dominios sueltos; levantamiento fotográfico de obra terminada, entregas y equipo con nombre y cargo; revisión de los textos legales del sitio; montaje y orden del canal de YouTube; y <b>el rescate del archivo existente convertido en episodios editados</b>.</li>
+      <li><b>Cada mes:</b> dos días de producción de obra, entregas y testimoniales, 80 fotografías, publicaciones, un episodio de la serie de obra y el manejo del canal corporativo y de YouTube.</li>
+    </ul>
+  </div>
+
+  <h3>El rescate del archivo</h3>
+  <div class="quote">
+    <p>Foret ya pagó decenas de horas de grabación de proceso de obra que hoy viven en videos de tres horas con un promedio cercano a 18 vistas.</p>
+    <p style="margin-bottom:0">El arranque incluye convertir ese material en episodios editados, con miniatura, capítulos y título trabajado. <b>Se entrega en las primeras semanas, antes del primer viaje de producción</b>, sin grabar nada nuevo. Es la forma más rápida de que el programa muestre resultado.</p>
+  </div>
+
+  <h3>Qué recomendamos</h3>
+  <p>El programa completo, con los tres bloques a 12 meses. No por volumen, sino porque <b>los tres comparten la misma producción</b>: un viaje al mes de cuatro días cubre los tres frentes, en lugar de tres viajes separados. Eso hace que tomarlos juntos cueste considerablemente menos que contratarlos uno por uno, y que el contenido de un bloque alimente a los otros.</p>
+  <p class="note">Si se prefiere empezar con menos, recomendamos marca personal junto con Foret: son los dos que se alimentan mutuamente y donde el contenido de ella incide directamente en la venta.</p>
+
+  <h3>Calendario e hitos</h3>
+  <p>Por bloque, con los entregables exactos de cada etapa. El arranque se entrega en los primeros meses y el programa mensual empieza en el mes 2.</p>
+
+  <h4>Bloque A · Marca personal</h4>
+  <table>
+    <thead><tr><th>Momento</th><th>Entregables</th></tr></thead>
+    <tbody>
+      <tr><td><b>Mes 1</b></td><td>Entrevista de descubrimiento de 90 minutos, grabada. Documento de estrategia: posicionamiento, pilares, mapa de canales y plan a 12 meses. Levantamiento de 2 días en Mérida. <b>Sesión de retrato de autora: 40 fotografías con retoque de publicación.</b> 80 fotografías de banco, reveladas y catalogadas.</td></tr>
+      <tr><td><b>Mes 2</b></td><td>Identidad visual y plantillas. <b>Sitio propio en línea</b>: biografía, prensa, reconocimientos, temas de conferencia, one-sheet descargable y contacto. Cuenta nueva de Instagram montada, LinkedIn reestructurado y canal propio de YouTube creado. Banco inicial de 16 publicaciones. Video manifiesto de 2 a 4 minutos.</td></tr>
+      <tr><td><b>Desde el mes 2, cada mes</b></td><td>2 días de producción, 50 fotografías, 14 publicaciones, 1 video de 2 a 4 minutos, 1 episodio de YouTube, manejo de Instagram y LinkedIn, parrilla aprobada y reporte.</td></tr>
+    </tbody>
+  </table>
+
+  <h4>Bloque B · Aura Naranja</h4>
+  <table>
+    <thead><tr><th>Momento</th><th>Entregables</th></tr></thead>
+    <tbody>
+      <tr><td><b>Mes 1</b></td><td>Plan de comunicación de Aura. Levantamiento de 1 día en campo. 12 retratos con nombre y retoque de publicación. 48 fotografías de banco.</td></tr>
+      <tr><td><b>Mes 2</b></td><td>Identidad visual y plantillas. <b>Sitio de Aura en línea</b>: el protocolo, su implementación, resultados, <b>forma de donar y datos fiscales</b>. Cuenta de Instagram montada. Banco inicial de 8 publicaciones. Primer video de impacto de 2 a 4 minutos.</td></tr>
+      <tr><td><b>Desde el mes 2, cada mes</b></td><td>1 día de producción en campo, 40 fotografías, 9 publicaciones, 1 video de historia de impacto y manejo del canal.</td></tr>
+    </tbody>
+  </table>
+
+  <h4>Bloque C · Grupo Foret</h4>
+  <table>
+    <thead><tr><th>Momento</th><th>Entregables</th></tr></thead>
+    <tbody>
+      <tr><td><b>Primeras semanas</b></td><td><b>6 episodios de rescate del archivo existente</b>, editados con miniatura, capítulos y título trabajado. Canal de YouTube ordenado: arte, playlists, miniaturas, SEO y archivo reorganizado.</td></tr>
+      <tr><td><b>Mes 1</b></td><td>Levantamiento de 3 días: obra terminada, entregas y equipo. 30 fotografías de arquitectura con retoque de publicación. Retratos del equipo con nombre y cargo, de 15 a 20 personas. 270 fotografías de banco.</td></tr>
+      <tr><td><b>Mes 3</b></td><td><b>foret.mx consolidado</b>: una página por desarrollo, galerías, avances embebidos y redirección de los dominios sueltos. Revisión de los textos legales del sitio. Primer reporte con la línea base de indicadores.</td></tr>
+      <tr><td><b>Desde el mes 2, cada mes</b></td><td>2 días de producción de obra, entregas y testimoniales, 80 fotografías, 15 publicaciones, 1 episodio de la serie de obra y manejo del canal corporativo y de YouTube.</td></tr>
+    </tbody>
+  </table>
+
+  <h4>Hitos del programa</h4>
+  <table>
+    <thead><tr><th>Momento</th><th>Qué sucede</th></tr></thead>
+    <tbody>
+      <tr><td><b>Mes 1</b> · enero</td><td>Firma y anticipo del arranque. Con el programa completo, los tres levantamientos se hacen en un solo viaje de 5 días.</td></tr>
+      <tr><td><b>Primer trimestre</b></td><td>Lanzamiento del libro, en la fecha que confirme la editorial. El retrato de autora y el sitio ya están listos para entonces.</td></tr>
+      <tr><td><b>Mes 6</b></td><td>Revisión de resultados contra la línea base y ajuste de alcance.</td></tr>
+      <tr><td><b>Mes 12</b></td><td>Evaluación anual y propuesta de renovación.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- INVERSION -->
+<section id="inv" hidden>
+  <h2>Inversión</h2>
+  <p class="lede">Cada bloque con su inversión completa —arranque, mensualidad, viáticos y primer año— y al final el programa completo con la comparación.</p>
+
+  <div class="card">
+    <p style="margin-bottom:0"><b>Sobre estas cifras.</b> Son los precios de producción y ejecución de No'j Studio, en pesos mexicanos más IVA. No incluyen el honorario de estrategia, coordinación y relaciones públicas de Guillermo Ordóñez, que se integra en la versión final para la clienta. Los viáticos van siempre en línea aparte, al costo más 15 por ciento de manejo y contra comprobantes.</p>
+  </div>
+
+  <div class="card hi">
+    <h5>Cómo se cobra la estrategia</h5>
+    <p>La estrategia es el punto de partida de cualquier bloque: entrevista de descubrimiento de 90 minutos y documento con posicionamiento, pilares de contenido, mapa de canales y plan de los 12 meses. Se cobra <b>una sola vez por programa, no por bloque</b>, y escala según cuántos bloques cubre:</p>
+    <ul style="margin-bottom:0">
+      <li>Un bloque: <b>$16,000</b></li>
+      <li>Dos bloques: <b>$20,000</b></li>
+      <li>Los tres bloques: <b>$24,000</b></li>
+    </ul>
+  </div>
+
+  <!-- A -->
+  <h3>Bloque A · Marca personal</h3>
+  <div class="grid">
+    <div class="stat"><p class="l">Arranque</p><p class="v">$158,000</p><p class="d">Una sola vez, más estrategia de $16,000</p></div>
+    <div class="stat"><p class="l">Mensualidad</p><p class="v">$127,000</p><p class="d">Más viáticos de $22,000</p></div>
+    <div class="stat"><p class="l">Primer año</p><p class="v">$1,984,000</p><p class="d">Arranque, estrategia, 12 meses y viáticos</p></div>
+  </div>
+  <table>
+    <thead><tr><th>Arranque · una sola vez</th><th class="n">Monto</th></tr></thead>
+    <tbody>
+      <tr><td>Producción y fotografía · levantamiento y retrato de autora</td><td class="n">$52,500</td></tr>
+      <tr><td>Sitio web propio de autoridad</td><td class="n">$36,000</td></tr>
+      <tr><td>Identidad visual y montaje de canales</td><td class="n">$38,000</td></tr>
+      <tr><td>Banco inicial de contenido</td><td class="n">$31,500</td></tr>
+      <tr class="sub"><td>Arranque del bloque</td><td class="n">$158,000</td></tr>
+      <tr><td>Estrategia y plan a 12 meses · una sola vez</td><td class="n">$16,000</td></tr>
+      <tr class="tot"><td>Arranque con estrategia, contratando solo este bloque</td><td class="n">$174,000</td></tr>
+      <tr class="sub"><td>Viáticos del arranque, línea aparte</td><td class="n">$22,000</td></tr>
+    </tbody>
+  </table>
+  <table>
+    <thead><tr><th>Mensual</th><th class="n">Monto</th></tr></thead>
+    <tbody>
+      <tr><td>Producción y fotografía · 2 días en Mérida, 50 fotografías</td><td class="n">$40,000</td></tr>
+      <tr><td>Contenido y edición · 14 publicaciones, 1 video y 1 episodio de YouTube</td><td class="n">$42,000</td></tr>
+      <tr><td>Manejo de redes · Instagram y LinkedIn</td><td class="n">$35,000</td></tr>
+      <tr><td>Estrategia y dirección creativa</td><td class="n">$10,000</td></tr>
+      <tr class="tot"><td>Mensualidad</td><td class="n">$127,000</td></tr>
+      <tr class="sub"><td>Viáticos · un viaje al mes, línea aparte</td><td class="n">$22,000</td></tr>
+    </tbody>
+  </table>
+
+  <hr>
+  <!-- B -->
+  <h3>Bloque B · Aura Naranja</h3>
+  <div class="grid">
+    <div class="stat"><p class="l">Arranque</p><p class="v">$106,000</p><p class="d">Una sola vez, más estrategia de $16,000</p></div>
+    <div class="stat"><p class="l">Mensualidad</p><p class="v">$70,000</p><p class="d">Más viáticos de $14,000</p></div>
+    <div class="stat"><p class="l">Primer año</p><p class="v">$1,144,000</p><p class="d">Arranque, estrategia, 12 meses y viáticos</p></div>
+  </div>
+  <table>
+    <thead><tr><th>Arranque · una sola vez</th><th class="n">Monto</th></tr></thead>
+    <tbody>
+      <tr><td>Producción y fotografía · levantamiento en campo</td><td class="n">$25,000</td></tr>
+      <tr><td>Sitio web de Aura con donativos y datos fiscales</td><td class="n">$48,000</td></tr>
+      <tr><td>Identidad visual y montaje de canal</td><td class="n">$13,000</td></tr>
+      <tr><td>Banco inicial de contenido</td><td class="n">$20,000</td></tr>
+      <tr class="sub"><td>Arranque del bloque</td><td class="n">$106,000</td></tr>
+      <tr><td>Estrategia y plan a 12 meses · una sola vez</td><td class="n">$16,000</td></tr>
+      <tr class="tot"><td>Arranque con estrategia, contratando solo este bloque</td><td class="n">$122,000</td></tr>
+      <tr class="sub"><td>Viáticos del arranque, línea aparte</td><td class="n">$14,000</td></tr>
+    </tbody>
+  </table>
+  <table>
+    <thead><tr><th>Mensual</th><th class="n">Monto</th></tr></thead>
+    <tbody>
+      <tr><td>Producción y fotografía · 1 día en campo, 40 fotografías</td><td class="n">$21,000</td></tr>
+      <tr><td>Contenido y edición · 9 publicaciones y 1 video de impacto</td><td class="n">$22,000</td></tr>
+      <tr><td>Manejo de redes · Instagram</td><td class="n">$17,000</td></tr>
+      <tr><td>Estrategia y dirección creativa</td><td class="n">$10,000</td></tr>
+      <tr class="tot"><td>Mensualidad</td><td class="n">$70,000</td></tr>
+      <tr class="sub"><td>Viáticos · un viaje de 2 días al mes, línea aparte</td><td class="n">$14,000</td></tr>
+    </tbody>
+  </table>
+
+  <hr>
+  <!-- C -->
+  <h3>Bloque C · Grupo Foret</h3>
+  <div class="grid">
+    <div class="stat"><p class="l">Arranque</p><p class="v">$335,000</p><p class="d">Una sola vez, más estrategia de $16,000</p></div>
+    <div class="stat"><p class="l">Mensualidad</p><p class="v">$110,000</p><p class="d">Más viáticos de $22,000</p></div>
+    <div class="stat"><p class="l">Primer año</p><p class="v">$1,957,000</p><p class="d">Arranque, estrategia, 12 meses y viáticos</p></div>
+  </div>
+  <table>
+    <thead><tr><th>Arranque · una sola vez</th><th class="n">Monto</th></tr></thead>
+    <tbody>
+      <tr><td>Producción y fotografía · obra terminada, entregas y equipo</td><td class="n">$81,000</td></tr>
+      <tr><td>Consolidación de foret.mx</td><td class="n">$156,000</td></tr>
+      <tr><td>Montaje y orden del canal de YouTube</td><td class="n">$26,000</td></tr>
+      <tr><td>Rescate del archivo existente</td><td class="n">$72,000</td></tr>
+      <tr class="sub"><td>Arranque del bloque</td><td class="n">$335,000</td></tr>
+      <tr><td>Estrategia y plan a 12 meses · una sola vez</td><td class="n">$16,000</td></tr>
+      <tr class="tot"><td>Arranque con estrategia, contratando solo este bloque</td><td class="n">$351,000</td></tr>
+      <tr class="sub"><td>Viáticos del arranque, línea aparte</td><td class="n">$22,000</td></tr>
+    </tbody>
+  </table>
+  <table>
+    <thead><tr><th>Mensual</th><th class="n">Monto</th></tr></thead>
+    <tbody>
+      <tr><td>Producción y fotografía · 2 días de obra y entregas, 80 fotografías</td><td class="n">$42,000</td></tr>
+      <tr><td>Contenido y edición · 15 publicaciones y 1 episodio de YouTube</td><td class="n">$35,000</td></tr>
+      <tr><td>Manejo de redes y canal · Instagram y YouTube</td><td class="n">$23,000</td></tr>
+      <tr><td>Estrategia y dirección creativa</td><td class="n">$10,000</td></tr>
+      <tr class="tot"><td>Mensualidad</td><td class="n">$110,000</td></tr>
+      <tr class="sub"><td>Viáticos · un viaje al mes, línea aparte</td><td class="n">$22,000</td></tr>
+    </tbody>
+  </table>
+
+  <hr>
+  <!-- COMPLETO -->
+  <h3>Programa completo · los tres bloques</h3>
+  <div class="grid">
+    <div class="stat"><p class="l">Arranque</p><p class="v">$560,000</p><p class="d">Una sola vez, los tres bloques</p></div>
+    <div class="stat"><p class="l">Mensualidad</p><p class="v">$265,000</p><p class="d">Más viáticos de $22,000</p></div>
+    <div class="stat"><p class="l">Primer año</p><p class="v">$4,030,000</p><p class="d">Arranque, 12 meses y viáticos</p></div>
+  </div>
+  <table>
+    <thead><tr><th>Arranque · una sola vez</th><th class="n">Monto</th></tr></thead>
+    <tbody>
+      <tr><td>Producción y fotografía · un levantamiento de 5 días</td><td class="n">$158,500</td></tr>
+      <tr><td>Desarrollo web · tres sitios</td><td class="n">$240,000</td></tr>
+      <tr><td>Identidad visual y montaje de canales</td><td class="n">$77,000</td></tr>
+      <tr><td>Banco inicial de contenido y rescate de archivo</td><td class="n">$123,500</td></tr>
+      <tr><td>Estrategia y plan a 12 meses · tres bloques</td><td class="n">$24,000</td></tr>
+      <tr class="sub"><td>Subtotal</td><td class="n">$623,000</td></tr>
+      <tr class="dto"><td>Bonificación por programa completo</td><td class="n">−$63,000</td></tr>
+      <tr class="tot"><td>Arranque</td><td class="n">$560,000</td></tr>
+      <tr class="sub"><td>Viáticos del arranque · un viaje de 5 días, línea aparte</td><td class="n">$26,000</td></tr>
+    </tbody>
+  </table>
+  <table>
+    <thead><tr><th>Mensual</th><th class="n">Monto</th></tr></thead>
+    <tbody>
+      <tr><td>Producción y fotografía</td><td class="n">$103,000</td></tr>
+      <tr><td>Contenido y edición</td><td class="n">$99,000</td></tr>
+      <tr><td>Manejo de redes y canales</td><td class="n">$75,000</td></tr>
+      <tr><td>Estrategia y dirección creativa</td><td class="n">$30,000</td></tr>
+      <tr class="sub"><td>Subtotal de los tres bloques</td><td class="n">$307,000</td></tr>
+      <tr class="dto"><td>Eficiencia por programa completo</td><td class="n">−$42,000</td></tr>
+      <tr class="tot"><td>Mensualidad</td><td class="n">$265,000</td></tr>
+      <tr class="sub"><td>Viáticos · un viaje de 4 días al mes, línea aparte</td><td class="n">$22,000</td></tr>
+    </tbody>
+  </table>
+  <p class="note">La eficiencia no es un descuento por volumen, y conviene decir qué contiene. Un viaje de cuatro días cubre los tres frentes, en lugar de cinco días repartidos en viajes separados. La dirección creativa es una sola, no tres. Y el video de 2 a 4 minutos alterna entre marca personal y Aura en lugar de producirse uno por bloque.</p>
+
+  <h4>Por separado contra programa completo</h4>
+  <table>
+    <thead><tr><th>Concepto</th><th class="n">Por separado</th><th class="n">Completo</th><th class="n">Ahorro</th></tr></thead>
+    <tbody>
+      <tr><td>Arranque con estrategia</td><td class="n">$647,000</td><td class="n">$560,000</td><td class="n">$87,000</td></tr>
+      <tr><td>Mensualidad</td><td class="n">$307,000</td><td class="n">$265,000</td><td class="n">$42,000</td></tr>
+      <tr><td>Viáticos al mes</td><td class="n">$58,000</td><td class="n">$22,000</td><td class="n">$36,000</td></tr>
+      <tr class="tot"><td>Primer año</td><td class="n">$5,085,000</td><td class="n">$4,030,000</td><td class="n">$1,055,000</td></tr>
+    </tbody>
+  </table>
+
+  <hr>
+  <h3>El impacto de YouTube</h3>
+  <p>Separado, porque es la decisión de alcance más discutible y conviene verla con números.</p>
+  <table>
+    <thead><tr><th>Concepto</th><th class="n">Arranque</th><th class="n">Mensual</th><th class="c">Bloque</th></tr></thead>
+    <tbody>
+      <tr><td>Canal corporativo: montaje, orden del archivo y serie de obra</td><td class="n">$26,000</td><td class="n">$18,000</td><td class="c">Foret</td></tr>
+      <tr><td>Rescate del archivo existente, 6 episodios</td><td class="n">$72,000</td><td class="n">—</td><td class="c">Foret</td></tr>
+      <tr><td>Canal propio de Ana Cristina y serie de criterio</td><td class="n">$12,000</td><td class="n">$12,000</td><td class="c">Marca personal</td></tr>
+      <tr class="tot"><td>Total YouTube</td><td class="n">$110,000</td><td class="n">$30,000</td><td class="c"></td></tr>
+      <tr class="sub"><td>Proporción del programa completo</td><td class="n">20%</td><td class="n">11%</td><td class="c"></td></tr>
+    </tbody>
+  </table>
+  <p><b>Dos lecturas.</b> Casi todo el peso de YouTube es de Foret, donde es el eje del negocio y donde ya existe el material pagado. Y el canal de Ana Cristina representa $12,000 en el arranque y $12,000 al mes: es la parte más fácil de diferir si hace falta ajustar.</p>
+  <p class="note">Sin el canal de ella, la mensualidad queda en <b>$253,000</b> y el arranque en <b>$548,000</b>. Con el libro saliendo en el primer trimestre recomendamos no diferirlo: una serie derivada del libro es la forma más económica de sostener la conversación en los meses posteriores al lanzamiento.</p>
+
+  <hr>
+  <h3>Esquema de pago</h3>
+  <ul>
+    <li><b>Arranque:</b> 60 por ciento contra firma, antes de iniciar producción. 40 por ciento contra entrega.</li>
+    <li><b>Mensual:</b> factura el último día del mes, pago a 15 días.</li>
+    <li><b>Viáticos:</b> se facturan con el mes en que se realizó el viaje, contra comprobantes.</li>
+    <li>Plazo de 12 meses. Precios revisables al término.</li>
+  </ul>
+
+  <h3>Por qué el arranque cuesta lo que cuesta</h3>
+  <p>El arranque no es una cuota de entrada. Es la construcción de todo lo que hoy no existe: <b>los sitios web, la identidad de cada marca, las cuentas montadas y el primer banco de fotografía y video</b>. Sin eso, el programa mensual no tendría dónde publicar ni con qué. Lo que se queda la clienta, por bloque:</p>
+  <table>
+    <thead><tr><th>Bloque</th><th>Activos que se quedan</th></tr></thead>
+    <tbody>
+      <tr><td><b>Marca personal</b></td><td>Estrategia y plan a 12 meses. Identidad visual y plantillas. Sitio propio de autoridad con one-sheet. Instagram profesional, LinkedIn reestructurado y canal de YouTube. Retrato de autora de 40 fotografías, 80 fotografías de banco, video manifiesto y 16 publicaciones listas.</td></tr>
+      <tr><td><b>Aura Naranja</b></td><td>Plan de comunicación. Identidad visual y plantillas. Sitio con el protocolo, resultados, forma de donar y datos fiscales. Cuenta de Instagram. 12 retratos con nombre, 48 fotografías de banco, video de impacto y 8 publicaciones listas.</td></tr>
+      <tr><td><b>Grupo Foret</b></td><td>foret.mx consolidado con una página por desarrollo y textos legales revisados. Canal de YouTube ordenado y 6 episodios del archivo rescatado. 30 fotografías de arquitectura, retratos del equipo con nombre y cargo, y 270 fotografías de banco.</td></tr>
+    </tbody>
+  </table>
+  <ul>
+    <li><b>Son activos, no gasto.</b> Si el programa se detuviera en el mes tres, todo lo anterior sigue siendo suyo y sigue funcionando. El retrato de autora y los sitios se usan durante años.</li>
+    <li><b>Equivale a poco más de dos meses del programa.</b> $560,000 frente a una mensualidad de $265,000 con los tres bloques. Repartido en los 12 meses, son unos $47,000 al mes.</li>
+    <li><b>Los sitios vienen con su contenido.</b> Un sitio corporativo con páginas por desarrollo, uno institucional con donativos y uno personal de autoridad, cotizados por separado y sin fotografía ni textos, suelen costar lo mismo o más. Aquí vienen llenos.</li>
+    <li><b>Alimenta los primeros meses.</b> El banco inicial y los episodios de rescate hacen que las cuentas salgan al aire con material adelantado, en lugar de publicar y esperar.</li>
+  </ul>
+</section>
+
+<!-- ENTREGABLES -->
+<section id="ent" hidden>
+  <h2>Entregables</h2>
+  <p class="lede">Lo que se entrega, en qué cantidad y para qué sirve.</p>
+
+  <h3>Cada mes · programa completo</h3>
+  <table>
+    <thead><tr><th>Entregable</th><th class="n">Cantidad</th><th class="hide-s">Dónde vive</th></tr></thead>
+    <tbody>
+      <tr><td>Publicaciones para redes</td><td class="n">38</td><td class="hide-s">Instagram y LinkedIn</td></tr>
+      <tr><td>Episodios de YouTube de 5 a 8 minutos</td><td class="n">2</td><td class="hide-s">YouTube y embebidos en los sitios</td></tr>
+      <tr><td>Video de 2 a 4 minutos</td><td class="n">1</td><td class="hide-s">LinkedIn, destacados y sitios</td></tr>
+      <tr><td>Fotografías con retoque de publicación</td><td class="n">43</td><td class="hide-s">Prensa, sitios y material de venta</td></tr>
+      <tr><td>Fotografías de banco, reveladas y catalogadas</td><td class="n">127</td><td class="hide-s">Archivo del cliente</td></tr>
+      <tr><td>Días de producción en Mérida</td><td class="n">4</td><td class="hide-s">Un solo viaje para los tres bloques</td></tr>
+      <tr><td>Parrilla aprobada y reporte de resultados</td><td class="n">1</td><td class="hide-s">Plataforma de aprobación</td></tr>
+    </tbody>
+  </table>
+  <p class="note">El formato de cada publicación lo define la parrilla del mes según lo que convenga al contenido. Lo que se compromete es el número de publicaciones.</p>
+
+  <h3>Por bloque, cada mes</h3>
+  <table>
+    <thead><tr><th>Entregable</th><th class="n">Marca personal</th><th class="n">Aura</th><th class="n">Foret</th></tr></thead>
+    <tbody>
+      <tr><td>Publicaciones para redes</td><td class="n">14</td><td class="n">9</td><td class="n">15</td></tr>
+      <tr><td>Episodio de YouTube</td><td class="n">1</td><td class="n">—</td><td class="n">1</td></tr>
+      <tr><td>Video de 2 a 4 minutos</td><td class="n">1</td><td class="n">1</td><td class="n">—</td></tr>
+      <tr><td>Fotografías con retoque de publicación</td><td class="n">15</td><td class="n">8</td><td class="n">20</td></tr>
+      <tr><td>Fotografías de banco</td><td class="n">35</td><td class="n">32</td><td class="n">60</td></tr>
+      <tr><td>Cuentas operadas</td><td class="n">2</td><td class="n">1</td><td class="n">1 + canal</td></tr>
+    </tbody>
+  </table>
+  <p class="note">En el programa completo, el video de 2 a 4 minutos alterna entre marca personal y Aura, y los días de producción se comparten en un solo viaje.</p>
+
+  <h3>Entregables del arranque</h3>
+  <table>
+    <thead><tr><th>Entregable</th><th class="n">Cant.</th><th>Para qué sirve</th></tr></thead>
+    <tbody>
+      <tr><td>Documento de estrategia: posicionamiento, pilares, mapa de canales y plan a 12 meses</td><td class="n">1</td><td>Guía el año completo</td></tr>
+      <tr><td><b>Sitios web</b>: el de Ana Cristina, el de Aura con donativos, y foret.mx consolidado</td><td class="n">3</td><td>Destino de todo el contenido. Activos permanentes</td></tr>
+      <tr><td>Identidad visual y plantillas</td><td class="n">1</td><td>Consistencia desde la primera publicación</td></tr>
+      <tr><td>Cuentas montadas: Instagram de ella, LinkedIn reestructurado, Instagram de Aura</td><td class="n">3</td><td>Perfil profesional, sin tocar sus cuentas personales</td></tr>
+      <tr><td>Canal propio de YouTube de Ana Cristina</td><td class="n">1</td><td>Casa de la serie de criterio y, después, del libro en video</td></tr>
+      <tr><td>Canal de YouTube de Foret ordenado: arte, playlists, miniaturas, SEO y archivo reorganizado</td><td class="n">1</td><td>Convierte en activo el material ya grabado</td></tr>
+      <tr><td><b>Episodios de rescate del archivo existente</b></td><td class="n">6</td><td>Resultado visible en las primeras semanas</td></tr>
+      <tr><td>Entrevista de descubrimiento grabada</td><td class="n">90 min</td><td>Alimenta la serie de criterio del trimestre</td></tr>
+      <tr><td>Levantamiento en Mérida</td><td class="n">5 días</td><td>El banco del que vive el primer trimestre</td></tr>
+      <tr><td><b>Sesión de retrato de autora</b> con retoque de publicación</td><td class="n">40 fotos</td><td>Prensa, portadas, ponencias y el material que pedirá la editorial del libro</td></tr>
+      <tr><td>Fotografías con retoque de publicación, Aura y arquitectura</td><td class="n">42</td><td>Los tres sitios y material de venta y de donante</td></tr>
+      <tr><td>Fotografías de banco, reveladas y catalogadas</td><td class="n">400</td><td>Portal de inversionistas, archivo comercial y prensa</td></tr>
+      <tr><td>Retratos del equipo Foret con nombre y cargo</td><td class="n">15–20</td><td>Cierra uno de los huecos más visibles del sitio</td></tr>
+      <tr><td>Videos de 2 a 4 minutos: manifiesto de ella e historia de impacto de Aura</td><td class="n">2</td><td>Video destacado de LinkedIn y pieza para donantes</td></tr>
+      <tr><td>Banco inicial de publicaciones</td><td class="n">24</td><td>Las cuentas salen al aire con material adelantado</td></tr>
+      <tr><td>Revisión de los textos legales de foret.mx</td><td class="n">1</td><td>Corrige el aviso de privacidad y los textos de responsabilidad social</td></tr>
+    </tbody>
+  </table>
+  <p class="note">Cantidades del arranque con los tres bloques. El desglose por bloque está en la pestaña Propuesta, en el calendario.</p>
+</section>
+
+<!-- ESPECIALES -->
+<section id="esp" hidden>
+  <h2>Especiales</h2>
+  <p class="lede">Proyectos fuera del programa, que se cotizan y se producen aparte. Algunos tienen fecha: el libro no espera.</p>
+
+  <h3>El libro · primer trimestre de 2027</h3>
+  <div class="quote">
+    <p><b>El material de autora tiene que existir antes del lanzamiento.</b> Las editoriales piden retrato y kit de prensa con semanas o meses de anticipación, para contraportada, medios y materiales del sello.</p>
+    <p style="margin-bottom:0">Un libro se estrena una sola vez. Es el único punto de esta propuesta con una fecha que no se puede recuperar después.</p>
+  </div>
+  <table>
+    <thead><tr><th>Proyecto</th><th class="n">Inversión</th><th class="hide-s">Cuándo</th></tr></thead>
+    <tbody>
+      <tr><td><b>Kit de prensa del libro</b>: versiones del retrato de autora en los formatos de la editorial, fotografía del libro, biografía de autora, sinopsis, fichas y nota de prensa. Parte del retrato y la biografía que ya produce el arranque.</td><td class="n">$30,000</td><td class="hide-s">Según el plazo de la editorial</td></tr>
+      <tr><td><b>Trailer del libro</b>, 60 a 90 segundos con producción dedicada. La pieza que circula en redes y medios la semana del estreno.</td><td class="n">$25,000</td><td class="hide-s">3 semanas antes</td></tr>
+      <tr><td><b>Cobertura del lanzamiento</b>: un día de producción, video del evento, publicaciones y banco fotográfico.</td><td class="n">$60,000</td><td class="hide-s">El día del evento</td></tr>
+      <tr><td><b>Serie de capítulos en video</b>: seis episodios derivados del libro, uno por idea central. Sostiene la conversación durante el trimestre posterior.</td><td class="n">$72,000</td><td class="hide-s">Desde el lanzamiento</td></tr>
+      <tr class="tot"><td>Paquete completo del libro</td><td class="n">$170,000</td><td class="hide-s">Q1 2027</td></tr>
+    </tbody>
+  </table>
+  <p class="note">Por separado suman $187,000. Si se toma solo uno, recomendamos el kit de prensa: es el más accesible y el que la editorial va a requerir de todas formas.</p>
+
+  <h3>Otros especiales</h3>
+  <table>
+    <thead><tr><th>Proyecto</th><th class="n">Inversión</th><th class="hide-s">Cuándo</th></tr></thead>
+    <tbody>
+      <tr><td><b>Documental del Protocolo Aura Naranja</b>, 8 a 12 minutos con rodaje dedicado de dos días. Su credencial más fuerte, la que llegó a Harvard, sin una sola pieza propia que la cuente.</td><td class="n">$185,000</td><td class="hide-s">Mes 4 en adelante</td></tr>
+      <tr><td><b>Reel y dossier de conferencista</b>: reel de 90 segundos con material de ponencia y dossier de temas. Complementa el one-sheet y la sección de conferencias que ya incluye su sitio.</td><td class="n">$45,000</td><td class="hide-s">Mes 3</td></tr>
+      <tr><td><b>Cobertura de evento</b>: primera piedra, inauguración o entrega de lotes.</td><td class="n">$38,000 / día</td><td class="hide-s">Por evento</td></tr>
+      <tr><td><b>Podcast</b>: formato, set, producción y montaje de cuatro episodios.</td><td class="n">$240,000</td><td class="hide-s">Después del libro</td></tr>
+    </tbody>
+  </table>
+  <p class="note">Sobre el podcast: lo recomendamos después del lanzamiento del libro, no antes. Un podcast sin autoridad previa es una producción costosa con poca audiencia, y su valor real está en los invitados que aceptan participar. Mientras tanto, colocarla como invitada en podcasts que ya existen cuesta cero y rinde más.</p>
+</section>
+
+<!-- PRIVACIDAD -->
+<section id="priv" hidden>
+  <h2>Privacidad y control de la imagen</h2>
+  <p class="lede">Ana Cristina mantiene su cuenta personal privada, y esa decisión se respeta por escrito. Esto se integra al contrato.</p>
+
+  <h3>Por qué una cuenta nueva</h3>
+  <p>La cuenta que se crea es un <b>perfil profesional</b>, no una versión abierta de su vida. No sustituye ni abre sus cuentas personales.</p>
+  <ul>
+    <li><b>Conserva su privacidad intacta.</b> No se abre nada de lo que ya tiene. No se solicita acceso a su cuenta personal, no se publica ahí y no se le pide volverla pública.</li>
+    <li><b>Arranca con la estrategia correcta.</b> Una cuenta nueva no carga publicaciones previas que contradigan el posicionamiento. Cada pieza, desde la primera, está alineada.</li>
+    <li><b>Separación operativa.</b> El equipo trabaja en la cuenta profesional sin acceso a sus mensajes privados ni a su vida personal.</li>
+    <li><b>El ecosistema queda alrededor de la cuenta nueva.</b> Instagram profesional, LinkedIn, YouTube y su sitio apuntan entre sí. Su cuenta personal queda fuera del sistema por completo.</li>
+  </ul>
+  <p class="note">Una cuenta nueva arranca en cero. El crecimiento toma meses, y por eso el arranque incluye un banco de contenido: la cuenta sale al aire con material adelantado en lugar de publicar y esperar.</p>
+
+  <h3>Cláusula que se integra al contrato</h3>
+  <div class="quote">
+    <p><b>1. Titularidad de las cuentas.</b> Las cuentas digitales creadas en el marco de este contrato —Instagram, LinkedIn, YouTube y sitio web— son propiedad exclusiva de la Clienta. El Prestador opera con acceso delegado; las credenciales permanecen bajo control de la Clienta, quien puede revocar dicho acceso en cualquier momento y sin necesidad de justificación.</p>
+    <p><b>2. Cuentas personales.</b> Las cuentas personales preexistentes de la Clienta quedan expresamente fuera del alcance de este contrato. El Prestador no tendrá acceso a ellas, no publicará en ellas y no solicitará su apertura al público.</p>
+    <p><b>3. Espacios y personas excluidos.</b> El Prestador no fotografiará, grabará ni publicará: (a) el domicilio de la Clienta ni ningún inmueble de uso privado de su propiedad o de su familia; (b) a familiares de la Clienta, incluidos menores de edad; (c) su agenda, itinerarios o ubicación en tiempo real; (d) cualquier espacio o persona que la Clienta señale como excluido. Esta exclusión solo puede levantarse mediante solicitud expresa y por escrito de la Clienta, caso por caso.</p>
+    <p><b>4. Aprobación previa.</b> Toda pieza de contenido se somete a aprobación de la Clienta antes de su publicación. Ninguna pieza se publica sin aprobación.</p>
+    <p><b>5. Retiro de contenido.</b> La Clienta puede solicitar el retiro de cualquier material ya publicado, en cualquier momento, sin expresar causa y sin costo. El Prestador lo retirará dentro de las 24 horas siguientes.</p>
+    <p><b>6. Material no aprobado.</b> El material producido y no aprobado permanece en custodia del Prestador, no se utiliza para ningún fin —incluido portafolio— y se elimina a solicitud de la Clienta.</p>
+    <p style="margin-bottom:0"><b>7. Portafolio.</b> El Prestador podrá mostrar en su portafolio únicamente material ya publicado, salvo que la Clienta lo marque como confidencial por escrito.</p>
+  </div>
+
+  <h3>Consentimiento en campo</h3>
+  <ul>
+    <li>Liberación de imagen firmada por cada persona retratada: beneficiarias de Aura, colaboradores y clientes en entregas.</li>
+    <li>Con menores, consentimiento por escrito del padre o tutor y preferencia por encuadres no identificables.</li>
+    <li>En el trabajo de Aura, el contenido se construye sobre el protocolo, su implementación y quienes lo aplican, no sobre historias de víctimas. Cualquier testimonio va con consentimiento informado y revisión previa.</li>
+  </ul>
+</section>
+
+<!-- ALCANCES -->
+<section id="alc" hidden>
+  <h2>Alcances y condiciones</h2>
+  <p class="lede">Lo que incluye, lo que no, y lo que necesitamos del lado del cliente para que el programa funcione.</p>
+
+  <h3>Alcance mensual</h3>
+  <ul>
+    <li>Las publicaciones por mes son las indicadas en cada bloque. El formato de cada una lo define la parrilla según lo que convenga al contenido.</li>
+    <li><b>Dos rondas de revisión por pieza.</b> Revisiones adicionales se cotizan por separado.</li>
+    <li>La parrilla se entrega para aprobación con siete días de anticipación. Si la aprobación se demora más de tres días hábiles, la publicación se reprograma.</li>
+    <li>Un viaje de producción al mes. Un segundo viaje en el mismo mes se cotiza aparte.</li>
+    <li>El material se entrega por plataforma propia y el banco queda disponible durante la vigencia del contrato.</li>
+    <li>Piezas adicionales fuera del alcance mensual se cotizan por unidad.</li>
+    <li><b>Tiempos de entrega:</b> banco fotográfico a 10 días hábiles de cada viaje; publicaciones, videos y episodios dentro del calendario de la parrilla.</li>
+    <li><b>Reporte mensual</b> de indicadores y <b>revisión trimestral</b> de resultados y alcance con el enlace de la clienta.</li>
+  </ul>
+
+  <h3>No incluye</h3>
+  <ul>
+    <li><b>Pauta publicitaria:</b> ni el presupuesto de medios ni la gestión de campañas.</li>
+    <li>Relaciones públicas, gestión de prensa y plataformas comerciales de terceros, que corresponden al alcance de Guillermo Ordóñez.</li>
+    <li><b>Atención de prospectos por mensaje directo.</b> Ver abajo: es el punto que hay que definir antes de firmar.</li>
+    <li>Asesoría legal. La revisión de los textos del sitio es redacción y coordinación; el visto bueno corresponde a su abogada.</li>
+    <li>Gestión de crisis, respuesta a señalamientos públicos y moderación de comentarios críticos.</li>
+    <li><b>Producción adicional:</b> maquillaje, peinado, stylist, asistentes adicionales que se requieran, talento y modelos.</li>
+    <li><b>Espacios y equipo:</b> renta de foro, locación o espacio, y renta de material o equipo especial.</li>
+    <li><b>Permisos:</b> gestión y pago de permisos de filmación o de acceso a cualquier lugar.</li>
+    <li>Música con licencia premium e impresión.</li>
+    <li>Hospedaje y dominios de los sitios, que van a nombre del cliente y en su propia cuenta.</li>
+  </ul>
+
+  <h3>Lo que necesitamos del lado del cliente</h3>
+  <p>Tres cosas, y las decimos ahora porque son las que determinan si el programa rinde.</p>
+  <ul>
+    <li><b>Una persona con poder de decisión para aprobar contenido.</b> Es el punto más importante de esta lista. Un programa de este volumen necesita aprobaciones ágiles; si cada pieza espera la agenda de Ana Cristina, el calendario se detiene. Proponemos un enlace designado con facultad para aprobar, y que ella revise solo lo que la involucra directamente.</li>
+    <li><b>Definir quién atiende los prospectos que genere el contenido.</b> El embudo de Foret corre por WhatsApp. Si las cuentas generan prospectos por mensaje directo, hay que acordar quién responde y en cuánto tiempo. Un prospecto que espera horas se pierde, y conviene que esa responsabilidad esté asignada por escrito desde el principio.</li>
+    <li><b>Acceso y coordinación en campo.</b> Para documentar entregas y obra necesitamos aviso con antelación, permisos y equipo de seguridad gestionados por Foret, y coordinación con clientes dispuestos a dar testimonio.</li>
+  </ul>
+
+  <h3>Condiciones comerciales</h3>
+  <ul>
+    <li>Plazo de 12 meses. Pesos mexicanos más IVA.</li>
+    <li>Arranque: 60 por ciento contra firma, 40 por ciento contra entrega.</li>
+    <li>Mensual: factura el último día del mes, pago a 15 días.</li>
+    <li>Viáticos contra comprobantes, al costo más 15 por ciento de manejo.</li>
+    <li>Precios revisables al término del plazo.</li>
+    <li>Cancelación con 60 días de aviso. El material producido y aprobado que no se haya publicado se entrega a la clienta.</li>
+    <li>Propiedad del material: la clienta recibe licencia de uso total e ilimitada para sus fines.</li>
+    <li>Las cuentas y credenciales son propiedad de la clienta. La cláusula de privacidad se integra al contrato.</li>
+    <li>Vigencia de esta propuesta: 30 días naturales.</li>
+  </ul>
+
+  <h3>Siguientes pasos</h3>
+  <ol>
+    <li>Definir el alcance: programa completo o empezar por dos bloques.</li>
+    <li>Acordar entre No'j Studio y Guillermo Ordóñez el esquema de facturación y la integración de su honorario en la versión final.</li>
+    <li>Confirmar la fecha del libro, si hay editorial y su calendario de prensa, para ajustar el arranque a ese plazo.</li>
+    <li>Validar con su equipo la lista de credenciales, reconocimientos y participaciones antes de la versión para la clienta.</li>
+    <li>Designar al enlace con poder de aprobación y acordar la atención de prospectos.</li>
+    <li>Firma y arranque. <b>Para llegar al lanzamiento del libro con el material listo, el arranque tendría que iniciar en enero.</b></li>
+  </ol>
+</section>
+
+<footer>
+  Documento de trabajo preparado por No'j Studio para Guillermo Ordóñez · Diciembre 2026 · Cifras en pesos mexicanos más IVA · Sujeto a ajuste de alcance
+</footer>
+</div>
+
+<script>
+(function(){
+  var btns=[].slice.call(document.querySelectorAll('nav button[role="tab"]'));
+  var secs=btns.map(function(b){return document.getElementById(b.dataset.t)});
+  function go(i){
+    btns.forEach(function(b,j){
+      b.setAttribute('aria-selected', j===i);
+      if(secs[j]) secs[j].hidden = j!==i;
+    });
+    try{ location.hash = btns[i].dataset.t }catch(e){}
+    window.scrollTo(0,0);
+  }
+  btns.forEach(function(b,i){ b.addEventListener('click',function(){ go(i) }) });
+  var h=(location.hash||'').replace('#','');
+  var k=-1;
+  btns.forEach(function(b,i){ if(b.dataset.t===h) k=i });
+  if(k>0) go(k);
+})();
+</script>
+<script>
+(function(){
+  var root=document.documentElement, btn=document.getElementById('themeBtn');
+  function set(t){
+    if(t==='dark') root.setAttribute('data-theme','dark'); else root.removeAttribute('data-theme');
+    btn.querySelector('.lbl').textContent = t==='dark' ? 'Modo claro' : 'Modo oscuro';
+    btn.querySelector('.i-moon').style.display = t==='dark' ? 'none' : '';
+    btn.querySelector('.i-sun').style.display = t==='dark' ? '' : 'none';
+    btn.setAttribute('aria-pressed', t==='dark');
+    try{ localStorage.setItem('noj-tema', t) }catch(e){}
+  }
+  set(root.getAttribute('data-theme')==='dark' ? 'dark' : 'light');
+  btn.addEventListener('click', function(){ set(root.getAttribute('data-theme')==='dark' ? 'light' : 'dark') });
+})();
+</script>
+</body>
+</html>
