@@ -34,7 +34,10 @@ nav button{flex:0 0 auto;background:none;border:0;border-bottom:2px solid transp
   font:inherit;font-size:13px;padding:14px 13px;cursor:pointer;white-space:nowrap}
 nav button:hover{color:var(--tx)}
 nav button[aria-selected="true"]{color:var(--tx);border-bottom-color:var(--em);font-weight:600}
-.theme{margin-left:auto;display:flex;align-items:center;gap:7px}
+header{position:relative;padding-top:64px!important}
+.theme{position:absolute;top:16px;right:0;display:flex;align-items:center;gap:7px;background:var(--pa);border:1px solid var(--ln);border-radius:100px;color:var(--tx);font:inherit;font-size:12px;padding:7px 13px;cursor:pointer}
+.theme:hover{border-color:var(--mu)}
+@media print{.theme{display:none}}
 .theme svg{width:15px;height:15px;flex:0 0 auto}
 section[hidden]{display:none}
 h2{font-size:26px;margin:0 0 8px;font-weight:600;letter-spacing:-.015em}
@@ -93,6 +96,11 @@ footer{margin-top:54px;padding-top:22px;border-top:1px solid var(--ln);font-size
 
 <div class="wrap">
 <header>
+  <button type="button" class="theme" id="themeBtn" aria-pressed="false">
+      <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" style="display:none"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/></svg>
+      <span class="lbl">Modo oscuro</span>
+    </button>
   <p class="kicker">Documento de trabajo · Diciembre 2026</p>
   <h1>Programa integral<br>Ana Cristina Correa</h1>
   <p class="sub">Marca personal, Aura Naranja y Grupo Foret. Diagnóstico, estrategia por canal, alcance y plan de inversión a 12 meses.</p>
@@ -112,16 +120,12 @@ footer{margin-top:54px;padding-top:22px;border-top:1px solid var(--ln);font-size
     <button role="tab" aria-selected="false" data-t="estr">Estrategia</button>
     <button role="tab" aria-selected="false" data-t="neg">Argumentos</button>
     <button role="tab" aria-selected="false" data-t="prop">Propuesta</button>
+    <button role="tab" aria-selected="false" data-t="cal">Calendario</button>
     <button role="tab" aria-selected="false" data-t="inv">Inversión</button>
     <button role="tab" aria-selected="false" data-t="ent">Entregables</button>
     <button role="tab" aria-selected="false" data-t="esp">Especiales</button>
     <button role="tab" aria-selected="false" data-t="priv">Privacidad</button>
     <button role="tab" aria-selected="false" data-t="alc">Alcances</button>
-    <button type="button" class="theme" id="themeBtn" aria-pressed="false">
-      <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
-      <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" style="display:none"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/></svg>
-      <span class="lbl">Modo oscuro</span>
-    </button>
   </div>
 </nav>
 
@@ -449,10 +453,15 @@ footer{margin-top:54px;padding-top:22px;border-top:1px solid var(--ln);font-size
   <p>El programa completo, con los tres bloques a 12 meses. No por volumen, sino porque <b>los tres comparten la misma producción</b>: un viaje al mes de cuatro días cubre los tres frentes, en lugar de tres viajes separados. Eso hace que tomarlos juntos cueste considerablemente menos que contratarlos uno por uno, y que el contenido de un bloque alimente a los otros.</p>
   <p class="note">Si se prefiere empezar con menos, recomendamos marca personal junto con Foret: son los dos que se alimentan mutuamente y donde el contenido de ella incide directamente en la venta.</p>
 
-  <h3>Calendario e hitos</h3>
-  <p>Por bloque, con los entregables exactos de cada etapa. El arranque se entrega en los primeros meses y el programa mensual empieza en el mes 2.</p>
+</section>
 
-  <h4>Bloque A · Marca personal</h4>
+<!-- CALENDARIO -->
+<section id="cal" hidden>
+  <h2>Calendario e hitos</h2>
+  <p class="lede">Por bloque, con los entregables exactos de cada etapa. El arranque se entrega en los primeros meses y el programa mensual empieza en el mes 2.</p>
+
+
+  <h3>Bloque A · Marca personal</h3>
   <table>
     <thead><tr><th>Momento</th><th>Entregables</th></tr></thead>
     <tbody>
@@ -462,7 +471,7 @@ footer{margin-top:54px;padding-top:22px;border-top:1px solid var(--ln);font-size
     </tbody>
   </table>
 
-  <h4>Bloque B · Aura Naranja</h4>
+  <h3>Bloque B · Aura Naranja</h3>
   <table>
     <thead><tr><th>Momento</th><th>Entregables</th></tr></thead>
     <tbody>
@@ -472,7 +481,7 @@ footer{margin-top:54px;padding-top:22px;border-top:1px solid var(--ln);font-size
     </tbody>
   </table>
 
-  <h4>Bloque C · Grupo Foret</h4>
+  <h3>Bloque C · Grupo Foret</h3>
   <table>
     <thead><tr><th>Momento</th><th>Entregables</th></tr></thead>
     <tbody>
@@ -483,7 +492,7 @@ footer{margin-top:54px;padding-top:22px;border-top:1px solid var(--ln);font-size
     </tbody>
   </table>
 
-  <h4>Hitos del programa</h4>
+  <h3>Hitos del programa</h3>
   <table>
     <thead><tr><th>Momento</th><th>Qué sucede</th></tr></thead>
     <tbody>
@@ -759,7 +768,7 @@ footer{margin-top:54px;padding-top:22px;border-top:1px solid var(--ln);font-size
       <tr><td>Revisión de los textos legales de foret.mx</td><td class="n">1</td><td>Corrige el aviso de privacidad y los textos de responsabilidad social</td></tr>
     </tbody>
   </table>
-  <p class="note">Cantidades del arranque con los tres bloques. El desglose por bloque está en la pestaña Propuesta, en el calendario.</p>
+  <p class="note">Cantidades del arranque con los tres bloques. El desglose por bloque está en la pestaña Calendario.</p>
 </section>
 
 <!-- ESPECIALES -->
