@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>No'j Studio · Prueba de scroll</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0A0A0A">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0A0A0A;--ink:#F4F2ED;--mu:#9A9890;--dim:#5E5C57;--ln:rgba(244,242,237,.14);--brand:#6FBDAA;--rec:#E5484D;
+  --f:'Inter',system-ui,-apple-system,sans-serif;--fs:'Instrument Serif',Georgia,serif;--pad:clamp(18px,3.2vw,44px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg)}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{background:var(--bg);color:var(--ink);font-family:var(--f);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.serif{font-family:var(--fs);font-weight:400;font-style:italic;letter-spacing:-.01em}
+
+/* barra superior */
+.top{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:18px var(--pad);mix-blend-mode:difference;pointer-events:none}
+.top .brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px;letter-spacing:-.02em;pointer-events:auto}
+.top .brand svg{width:22px;height:22px}
+.top .cta{pointer-events:auto;font-size:13px;border:1px solid rgba(255,255,255,.6);border-radius:100px;padding:9px 16px}
+
+/* 1 · hero con visor de cámara */
+.hero{position:relative;height:100vh;height:100svh;overflow:hidden}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero .shade{position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(10,10,10,0) 30%,rgba(10,10,10,.65) 100%),linear-gradient(to top,rgba(10,10,10,.7),rgba(10,10,10,0) 45%);pointer-events:none}
+.vf{position:absolute;inset:0;pointer-events:none}
+.vf .c{position:absolute;width:44px;height:44px;border-color:var(--ink);border-style:solid;border-width:0}
+.vf .tl{border-top-width:2px;border-left-width:2px}.vf .tr{border-top-width:2px;border-right-width:2px}
+.vf .bl{border-bottom-width:2px;border-left-width:2px}.vf .br{border-bottom-width:2px;border-right-width:2px}
+.mark{position:absolute;left:50%;top:50%;width:132px;height:132px;transform:translate(-50%,-50%)}
+.mark line{stroke:var(--ink);stroke-width:5;stroke-linecap:square}
+.mark .dot{fill:var(--brand)}
+.hud{position:absolute;font:500 11px/1 var(--f);letter-spacing:.14em;text-transform:uppercase;color:var(--ink);opacity:0;display:flex;align-items:center;gap:8px}
+.hud.rec{top:calc(var(--pad) + 46px);left:calc(var(--pad) + 20px)}
+.hud.rec i{width:9px;height:9px;border-radius:50%;background:var(--rec);animation:blink 1.2s steps(1) infinite}
+.hud.spec{top:calc(var(--pad) + 46px);right:calc(var(--pad) + 20px)}
+.hud.loc{bottom:calc(var(--pad) + 20px);left:calc(var(--pad) + 20px)}
+.hud.bar{bottom:calc(var(--pad) + 22px);right:calc(var(--pad) + 20px);width:min(220px,40vw);height:2px;background:var(--ln)}
+.hud.bar b{display:block;height:100%;width:0;background:var(--ink)}
+@keyframes blink{50%{opacity:0}}
+.intro{position:absolute;left:50%;top:calc(50% + 96px);transform:translateX(-50%);font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--mu);white-space:nowrap}
+.headline{position:absolute;left:var(--pad);right:var(--pad);bottom:clamp(150px,22vh,240px);font-size:clamp(46px,9.4vw,150px);line-height:.92;letter-spacing:-.045em;font-weight:600}
+.headline .ln{display:block;overflow:hidden;padding-bottom:.06em}
+.headline .ln span{display:inline-block;transform:translateY(110%)}
+.lead{position:absolute;left:var(--pad);right:var(--pad);bottom:clamp(64px,10vh,110px);max-width:520px;font-size:clamp(14px,1.25vw,17px);line-height:1.5;color:var(--ink);opacity:0}
+.scrollhint{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--mu)}
+
+/* 2 · manifiesto que se enciende palabra por palabra */
+.manifest{padding:22vh var(--pad);max-width:1400px;margin:0 auto}
+.manifest .k{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--brand);margin-bottom:32px}
+.manifest p{font-size:clamp(28px,4.4vw,64px);line-height:1.12;letter-spacing:-.03em;font-weight:500}
+.manifest .w{opacity:.14;transition:none}
+
+/* 3 · galería horizontal */
+.hgal{position:relative;height:100vh;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+.hgal .head{padding:0 var(--pad);display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:28px}
+.hgal h2{font-size:clamp(34px,5.2vw,76px);letter-spacing:-.04em;font-weight:600;line-height:1}
+.hgal .count{font-size:13px;color:var(--mu);letter-spacing:.1em;white-space:nowrap}
+.hgal .head{gap:16px}
+.track{display:flex;gap:clamp(12px,1.6vw,22px);padding:0 var(--pad);will-change:transform}
+.card{position:relative;flex:0 0 auto;width:clamp(240px,30vw,460px);aspect-ratio:4/5;border-radius:18px;overflow:hidden;background:#151515}
+.card img{width:100%;height:120%;object-fit:cover;display:block;transform:translateY(-8%)}
+.card figcaption{position:absolute;left:16px;right:16px;bottom:14px;display:flex;justify-content:space-between;font-size:13px;font-weight:500;text-shadow:0 1px 12px rgba(0,0,0,.6)}
+.card figcaption span{color:rgba(244,242,237,.7)}
+
+/* 4 · servicios apilados */
+.svc{padding:16vh var(--pad) 10vh;max-width:1400px;margin:0 auto}
+.svc .k{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--brand);margin-bottom:18px}
+.svc h2{font-size:clamp(34px,5.2vw,76px);letter-spacing:-.04em;font-weight:600;line-height:1;margin-bottom:6vh}
+.stack{position:relative}
+.sv{position:sticky;top:12vh;height:72vh;border-radius:24px;overflow:hidden;margin-bottom:6vh;background:#151515;box-shadow:0 -30px 60px rgba(0,0,0,.5)}
+.sv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.55)}
+.sv .in{position:absolute;inset:0;padding:clamp(22px,3.4vw,48px);display:flex;flex-direction:column;justify-content:space-between}
+.sv .n{font-size:13px;letter-spacing:.2em;color:rgba(244,242,237,.75)}
+.sv h3{font-size:clamp(40px,7vw,110px);letter-spacing:-.045em;font-weight:600;line-height:.95}
+.sv p{max-width:460px;font-size:clamp(14px,1.2vw,17px);line-height:1.5;color:rgba(244,242,237,.85)}
+
+/* 5 · cierre */
+.end{position:relative;padding:18vh 0 10vh;overflow:hidden;border-top:1px solid var(--ln)}
+.marq{display:flex;white-space:nowrap;font-size:clamp(70px,15vw,240px);font-weight:600;letter-spacing:-.05em;line-height:1}
+.marq span{padding-right:.35em}
+.marq .serif{color:var(--brand)}
+.end .row{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;padding:8vh var(--pad) 0}
+.end .btn{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:#0A0A0A;border-radius:100px;padding:16px 26px;font-weight:600;font-size:15px}
+.end .btn svg{width:18px;height:18px}
+.end small{color:var(--mu);font-size:13px}
+
+@media (max-width:700px){
+  .vf .c{width:30px;height:30px}
+  .hud.spec,.hud.loc{display:none}
+  .mark{width:104px;height:104px}
+  .headline{font-size:10.4vw;bottom:190px}
+  .lead{bottom:70px}
+  .sv{height:66vh}
+}
+@media (prefers-reduced-motion:reduce){
+  .headline .ln span{transform:none}.lead{opacity:1}.manifest .w{opacity:1}.hud.rec i{animation:none}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="/"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="square" aria-hidden="true"><polyline points="8,28 8,8 28,8"/><polyline points="72,8 92,8 92,28"/><polyline points="92,72 92,92 72,92"/><polyline points="28,92 8,92 8,72"/><line x1="20" y1="20" x2="80" y2="80"/><line x1="80" y1="20" x2="20" y2="80"/></svg>No'j Studio</a>
+  <a class="cta" href="https://wa.me/525574582059" target="_blank" rel="noopener">Cotizar</a>
+</header>
+
+<!-- 1 · HERO -->
+<section class="hero" id="hero" aria-label="No'j Studio">
+  <canvas id="cv" aria-hidden="true"></canvas>
+  <div class="shade"></div>
+  <div class="vf" aria-hidden="true">
+    <span class="c tl"></span><span class="c tr"></span><span class="c bl"></span><span class="c br"></span>
+    <svg class="mark" viewBox="0 0 100 100"><line class="x1" x1="20" y1="20" x2="80" y2="80"/><line class="x2" x1="80" y1="20" x2="20" y2="80"/><circle class="dot" cx="50" cy="50" r="5"/></svg>
+    <div class="hud rec"><i></i><span>Rec</span><span id="tc">00:00:00:00</span></div>
+    <div class="hud spec">4K · 24 fps · ISO 400</div>
+    <div class="hud loc">Producción · CDMX</div>
+    <div class="hud bar"><b id="bar"></b></div>
+  </div>
+  <p class="intro">Agencia y productora</p>
+  <h1 class="headline"><span class="ln"><span>Marcas que se ven</span></span><span class="ln"><span>como <em class="serif">piensan</em>.</span></span></h1>
+  <p class="lead">Definimos el concepto, el objetivo y lo producimos. Foto, video y activaciones congruentes con lo que tu marca quiere transmitir.</p>
+  <p class="scrollhint">Desliza</p>
+</section>
+
+<!-- 2 · MANIFIESTO -->
+<section class="manifest" aria-label="Quiénes somos">
+  <p class="k">Agencia y productora</p>
+  <p id="mf">Somos agencia y productora en un solo equipo. Del concepto a la entrega, con procesos claros, tecnología propia y una sola mirada cuidando que cada foto, cada video y cada activación digan lo mismo que tu marca.</p>
+</section>
+
+<!-- 3 · GALERÍA HORIZONTAL -->
+<section class="hgal" id="gal" aria-label="Portafolio">
+  <div class="head"><h2>Lo que hacemos <em class="serif">se ve</em>.</h2><span class="count" id="gcount">01 / 07</span></div>
+  <div class="track" id="track">
+    <figure class="card"><img src="/images/web/port-retrato.jpg" alt="Retrato"><figcaption>Retrato<span>Foto</span></figcaption></figure>
+    <figure class="card"><img src="/images/web/port-ciclismo.jpg" alt="Ciclismo"><figcaption>Ciclismo<span>Deportes</span></figcaption></figure>
+    <figure class="card"><img src="/images/web/port-reloj.jpg" alt="Reloj"><figcaption>Producto<span>Still</span></figcaption></figure>
+    <figure class="card"><img src="/images/web/port-boda.jpg" alt="Boda"><figcaption>Bodas<span>Eventos</span></figcaption></figure>
+    <figure class="card"><img src="/images/web/port-natacion.jpg" alt="Natación"><figcaption>Natación<span>Deportes</span></figcaption></figure>
+    <figure class="card"><img src="/images/web/port-fitness.jpg" alt="Fitness"><figcaption>Fitness<span>Campaña</span></figcaption></figure>
+    <figure class="card"><img src="/images/web/port-aranxa.jpg" alt="Editorial"><figcaption>Editorial<span>Foto</span></figcaption></figure>
+  </div>
+</section>
+
+<!-- 4 · SERVICIOS -->
+<section class="svc" aria-label="Servicios">
+  <p class="k">Servicios</p>
+  <h2>Un solo equipo, <em class="serif">cuatro frentes</em>.</h2>
+  <div class="stack">
+    <article class="sv"><img src="/images/web/svc-video.jpg" alt=""><div class="in"><span class="n">01</span><div><h3>Video</h3><p>Reels, campañas y piezas de marca. Dirección, rodaje y postproducción en casa.</p></div></div></article>
+    <article class="sv"><img src="/images/web/svc-fotografia.jpg" alt=""><div class="in"><span class="n">02</span><div><h3>Fotografía</h3><p>Retrato, producto, eventos y editorial, con la misma mirada en cada sesión.</p></div></div></article>
+    <article class="sv"><img src="/images/web/svc-marketing.jpg" alt=""><div class="in"><span class="n">03</span><div><h3>Marketing</h3><p>Estrategia, redes y sitios web conectados a lo que producimos.</p></div></div></article>
+    <article class="sv"><img src="/images/web/svc-btl.jpg" alt=""><div class="in"><span class="n">04</span><div><h3>Activaciones</h3><p>Experiencias en evento que generan contenido y datos para la marca.</p></div></div></article>
+  </div>
+</section>
+
+<!-- 5 · CIERRE -->
+<section class="end" aria-label="Contacto">
+  <div class="marq" id="marq" aria-hidden="true"><span>Hablemos</span><span class="serif">de tu marca</span><span>Hablemos</span><span class="serif">de tu marca</span></div>
+  <div class="row">
+    <a class="btn" href="https://wa.me/525574582059" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.6 7.3L3 21l2.2-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg>Escríbenos por WhatsApp</a>
+    <small>No'j Studio · CDMX · Prueba de animación</small>
+  </div>
+</section>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script>
+(function () {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  gsap.registerPlugin(ScrollTrigger);
+
+  // Scroll suave
+  if (!reduce && window.Lenis) {
+    const lenis = new Lenis({ lerp: 0.09, smoothWheel: true });
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add((t) => lenis.raf(t * 1000));
+    gsap.ticker.lagSmoothing(0);
+  }
+
+  // ---------- 1 · secuencia de cuadros en canvas ----------
+  const N = 55, frames = [], cv = document.getElementById('cv'), ctx = cv.getContext('2d');
+  const st = { f: 0, zoom: 1.18 };
+  for (let i = 1; i <= N; i++) { const im = new Image(); im.src = `frames/f${String(i).padStart(3, '0')}.webp`; frames.push(im); if (i === 1) im.onload = draw; }
+  function size() { const d = Math.min(devicePixelRatio || 1, 2); cv.width = innerWidth * d; cv.height = innerHeight * d; draw(); }
+  function cover(im, a) {
+    if (!im.complete || !im.naturalWidth) return;
+    const W = cv.width, H = cv.height, s = Math.max(W / im.naturalWidth, H / im.naturalHeight) * st.zoom;
+    const w = im.naturalWidth * s, h = im.naturalHeight * s;
+    ctx.globalAlpha = a; ctx.drawImage(im, (W - w) / 2, (H - h) / 2, w, h);
+  }
+  // Mezcla dos cuadros vecinos para que el scroll se sienta continuo aunque haya pocos cuadros.
+  function draw() {
+    const x = Math.max(0, Math.min(N - 1, st.f)), i = Math.floor(x), t = x - i;
+    ctx.globalAlpha = 1; ctx.fillStyle = '#0A0A0A'; ctx.fillRect(0, 0, cv.width, cv.height);
+    cover(frames[i], 1); if (t > 0.01 && frames[i + 1]) cover(frames[i + 1], t);
+    ctx.globalAlpha = 1;
+  }
+  addEventListener('resize', size); size();
+
+  const tc = document.getElementById('tc'), bar = document.getElementById('bar');
+  const pad2 = (n) => String(Math.floor(n)).padStart(2, '0');
+  const corners = { tl: '.vf .tl', tr: '.vf .tr', bl: '.vf .bl', br: '.vf .br' };
+  const m = 64; // las esquinas arrancan alrededor del logo (132 px)
+  const edge = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--pad')) || 24;
+  function placeCorners(p) {
+    // p: 0 = pegadas al logo, 1 = en las orillas de la pantalla (visor de cámara)
+    const e = edge(), cx = innerWidth / 2, cy = innerHeight / 2, s = 44;
+    const L = gsap.utils.interpolate(cx - m, e, p), R = gsap.utils.interpolate(cx + m - s, innerWidth - e - s, p);
+    const T = gsap.utils.interpolate(cy - m, e + 30, p), B = gsap.utils.interpolate(cy + m - s, innerHeight - e - s, p);
+    gsap.set(corners.tl, { x: L, y: T }); gsap.set(corners.tr, { x: R, y: T });
+    gsap.set(corners.bl, { x: L, y: B }); gsap.set(corners.br, { x: R, y: B });
+  }
+  const cs = { p: 0 }; placeCorners(0); addEventListener('resize', () => placeCorners(cs.p));
+  gsap.set('.vf .c', { left: 0, top: 0 });
+  gsap.set(cv, { opacity: 0 });
+
+  if (reduce) {
+    placeCorners(1); gsap.set(cv, { opacity: 1 }); gsap.set('.mark,.intro,.scrollhint', { opacity: 0 }); gsap.set('.hud', { opacity: 1 });
+  } else {
+    const tl = gsap.timeline({
+      defaults: { ease: 'none' },
+      scrollTrigger: { trigger: '#hero', start: 'top top', end: '+=320%', pin: true, scrub: true,
+        onUpdate: (s) => { const sec = s.progress * 12.8; tc.textContent = `00:00:${pad2(sec)}:${pad2((sec % 1) * 24)}`; bar.style.width = (s.progress * 100) + '%'; } },
+    });
+    tl.to('.scrollhint', { opacity: 0, duration: 0.05 }, 0)
+      .to('.intro', { opacity: 0, y: -10, duration: 0.08 }, 0)
+      // La X del logo se recoge y queda el punto: el logo se vuelve el visor.
+      .to('.mark .x1', { attr: { x1: 50, y1: 50, x2: 50, y2: 50 }, duration: 0.14 }, 0.02)
+      .to('.mark .x2', { attr: { x1: 50, y1: 50, x2: 50, y2: 50 }, duration: 0.14 }, 0.02)
+      .to(cs, { p: 1, duration: 0.22, ease: 'power2.inOut', onUpdate: () => placeCorners(cs.p) }, 0.08)
+      .to('.mark', { scale: 0.6, opacity: 0, duration: 0.1 }, 0.16)
+      .to(cv, { opacity: 1, duration: 0.14 }, 0.1)
+      .to('.hud', { opacity: 1, duration: 0.06, stagger: 0.02 }, 0.24)
+      .to(st, { f: N - 1, zoom: 1.0, duration: 0.76, onUpdate: draw }, 0.24)
+      .to('.headline .ln span', { y: 0, duration: 0.14, stagger: 0.06, ease: 'power3.out' }, 0.42)
+      .to('.hud.loc', { opacity: 0, duration: 0.06 }, 0.58)
+      .to('.lead', { opacity: 1, duration: 0.1 }, 0.62)
+      .to({}, { duration: 0.1 });
+  }
+
+  // ---------- 2 · manifiesto ----------
+  const mf = document.getElementById('mf');
+  mf.innerHTML = mf.textContent.trim().split(/\s+/).map((w) => `<span class="w">${w}</span>`).join(' ');
+  if (!reduce) gsap.to('#mf .w', { opacity: 1, stagger: 0.06, ease: 'none',
+    scrollTrigger: { trigger: '.manifest', start: 'top 70%', end: 'bottom 55%', scrub: true } });
+
+  // ---------- 3 · galería horizontal ----------
+  const track = document.getElementById('track'), cards = gsap.utils.toArray('.card'), gcount = document.getElementById('gcount');
+  if (!reduce) {
+    const dist = () => track.scrollWidth - innerWidth;
+    gsap.to(track, { x: () => -dist(), ease: 'none',
+      scrollTrigger: { trigger: '#gal', start: 'top top', end: () => '+=' + dist(), pin: true, scrub: 0.6, invalidateOnRefresh: true,
+        onUpdate: (s) => { gcount.textContent = `${String(Math.min(cards.length, 1 + Math.round(s.progress * (cards.length - 1)))).padStart(2, '0')} / ${String(cards.length).padStart(2, '0')}`; } } });
+    // Paralaje dentro de cada foto
+    cards.forEach((c) => gsap.fromTo(c.querySelector('img'), { yPercent: -8 }, { yPercent: 0, ease: 'none',
+      scrollTrigger: { trigger: '#gal', start: 'top top', end: () => '+=' + dist(), scrub: true } }));
+  }
+
+  // ---------- 4 · servicios apilados ----------
+  if (!reduce) gsap.utils.toArray('.sv').forEach((el, i, all) => {
+    if (i === all.length - 1) return;
+    gsap.to(el, { scale: 0.92, opacity: 0.45, ease: 'none',
+      scrollTrigger: { trigger: all[i + 1], start: 'top bottom', end: 'top 12%', scrub: true } });
+  });
+
+  // ---------- 5 · cierre: texto que corre con el scroll ----------
+  if (!reduce) gsap.fromTo('#marq', { xPercent: 0 }, { xPercent: -35, ease: 'none',
+    scrollTrigger: { trigger: '.end', start: 'top bottom', end: 'bottom top', scrub: true } });
+})();
+</script>
+</body>
+</html>
