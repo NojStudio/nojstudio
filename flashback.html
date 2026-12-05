@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head><script>if(location.hostname==="nojstudio.github.io"){location.replace("https://nojstudio.mx"+location.pathname.replace(/^\/nojstudio/,"")+location.search+location.hash)}</script>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flashback × No'j</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&family=Instrument+Serif:ital@0;1&display=swap">
+<style>
+/* Flashback × No'j · documento de trabajo. Lenguaje No'j OS: papel neutro, tinta, paneles con borde fino, esquinas suaves, verde No'j. */
+:root{
+  --bg:#EEEEEC;--panel:#F8F8F6;--card:#FFFFFF;--sunk:#EAEAE7;--hover:rgba(20,20,20,.05);
+  --ink:#151515;--ink-2:#2E2E2E;--mu:#5F5F5F;--dim:#8E8E8E;
+  --ln:#E4E4E1;--ln2:#D8D8D4;--ln3:#BDBDB8;
+  --accent:#1F5C50;--brand:#6FBDAA;--tint:#E1EFEA;--three:#3D6A9A;--neg:#B0413E;
+  --night:#151515;--night-2:#1E1E1E;--on-night:#F4F2ED;
+  --f:'Inter',ui-sans-serif,system-ui,-apple-system,sans-serif;--fs:'Instrument Serif',Georgia,serif;
+  --r:22px;--pad:clamp(18px,3vw,36px);
+  --line:var(--ln);--mute:var(--mu);--acc:var(--accent);--blue:var(--three);--panel2:var(--sunk);
+  color-scheme:light}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0A0A0A;--panel:#111111;--card:#161616;--sunk:#1C1C1C;--hover:rgba(255,255,255,.06);
+  --ink:#F4F2ED;--ink-2:#D6D4CF;--mu:#9A9890;--dim:#6E6C66;
+  --ln:#1E1E1E;--ln2:#2A2A2A;--ln3:#3A3A3A;--accent:#6FBDAA;--tint:#10231F;--three:#8CB4E0;--neg:#E07A72;
+  --night:#050505;--night-2:#0D0D0D;color-scheme:dark}}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:430 15px/1.55 var(--f);-webkit-font-smoothing:antialiased;font-feature-settings:"ss01","cv11";overflow-x:clip}
+a{color:var(--accent);text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1240px,100% - 2*clamp(12px,2vw,24px));margin-inline:auto}
+.serif{font-family:var(--fs);font-style:italic;font-weight:400;letter-spacing:-.01em;color:var(--accent);font-size:1.08em}
+h1,h2,h3{margin:0;text-wrap:balance}
+h1{font:650 clamp(40px,6vw,84px)/.95 var(--f);letter-spacing:-.055em}
+h2{font:650 clamp(28px,3.4vw,46px)/1.02 var(--f);letter-spacing:-.045em;margin-bottom:14px}
+h3{font:600 19px/1.2 var(--f);letter-spacing:-.02em;margin-bottom:6px}
+p{margin:0 0 12px;max-width:72ch}
+b,strong{font-weight:600}
+ul,ol{margin:0;padding-left:18px}li{margin-bottom:6px}
+.lead{font-size:clamp(16px,1.3vw,18px);color:var(--mu);max-width:64ch;line-height:1.5}
+.mute{color:var(--mu)}
+.small{font-size:13px;color:var(--mu)}
+.eyebrow{font-size:13px;color:var(--dim);margin-bottom:10px;display:flex;gap:8px;align-items:center}
+.eyebrow span{color:var(--accent);font-weight:600;font-variant-numeric:tabular-nums}
+/* encabezado y menú */
+.hero{margin-top:12px;background:var(--panel);border:1px solid var(--ln);border-radius:28px;padding:var(--pad);display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:11px;margin-bottom:26px}
+.mark{width:36px;height:36px;border-radius:10px;background:#6fbdaa;display:grid;place-items:center;flex-shrink:0}
+.mark svg{width:23px;height:23px;color:#151515}
+.brand b{font:600 15px/1 var(--f);letter-spacing:-.02em}
+.brand small{display:block;font-size:12px;color:var(--dim);margin-top:3px}
+.meta{font-size:13px;color:var(--mu);text-align:right}
+.chip{display:inline-block;font-size:12.5px;color:var(--mu);border:1px solid var(--ln2);border-radius:999px;padding:4px 11px;background:var(--card)}
+nav.top{position:sticky;top:0;z-index:20;padding:10px 0}
+.bar{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;background:color-mix(in srgb,var(--panel) 86%,transparent);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border:1px solid var(--ln);border-radius:18px;padding:6px}
+.bar a{flex:none;display:flex;align-items:center;min-height:40px;padding:0 14px;border-radius:12px;font-size:14px;color:var(--mu);text-decoration:none;white-space:nowrap;transition:background .15s,color .15s}
+.bar a:hover{background:var(--hover);color:var(--ink)}
+.bar a[aria-current=page]{background:var(--ink);color:var(--bg);font-weight:550}
+.view{display:none}.view.on{display:block}
+/* bloques */
+.band{padding-top:12px}
+.band>.wrap{background:var(--panel);border:1px solid var(--ln);border-radius:var(--r);padding:var(--pad)}
+.grid{display:grid;gap:10px}
+.grid>div{background:var(--card);border:1px solid var(--ln);border-radius:16px;padding:18px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.num,.big{font:650 clamp(34px,4.2vw,56px)/1 var(--f);letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.num{color:var(--accent)}
+.note{background:var(--tint);border-radius:14px;padding:16px 18px;max-width:none;color:var(--ink)}
+.inv{background:var(--accent)!important;border-color:var(--accent)!important;color:#fff}
+.inv .small,.inv h3{color:#fff}
+@media (prefers-color-scheme:dark){.inv{color:#0a0a0a}.inv .small,.inv h3{color:#0a0a0a}}
+.tag{display:inline-block;font-size:12px;font-weight:550;padding:2px 9px;border-radius:999px;border:1px solid currentColor;white-space:nowrap}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th{font-weight:550;text-align:left;color:var(--mu);font-size:12.5px;border-bottom:1px solid var(--ln3);padding:8px 10px;vertical-align:bottom}
+td{border-bottom:1px solid var(--ln);padding:10px;vertical-align:top}
+table.tight th,table.tight td{padding:8px 6px;font-size:13.5px}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.neg{color:var(--neg)}
+.scroll{overflow-x:auto;background:var(--card);border:1px solid var(--ln);border-radius:16px;padding:6px 8px}
+dl.gl{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:0;margin:0;border-top:1px solid var(--ln)}
+dl.gl dt,dl.gl dd{margin:0;padding:12px 0;border-bottom:1px solid var(--ln)}
+dl.gl dt{font-weight:600;padding-right:16px}
+dl.gl dd{color:var(--ink-2)}
+dl.gl code{font:inherit;background:var(--sunk);border-radius:6px;padding:1px 6px;color:var(--ink)}
+.pager{display:flex;justify-content:space-between;gap:12px;padding-block:16px 40px}
+.pager a{display:inline-flex;align-items:center;height:42px;padding:0 18px;border-radius:12px;border:1px solid var(--ln2);background:var(--card);color:var(--ink);text-decoration:none;font-weight:550;font-size:14.5px}
+.pager a:hover{border-color:var(--ln3)}
+/* flujo */
+.flow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.flow>div{border-radius:16px;padding:16px;border:1px solid var(--ln);background:var(--card)}
+.flow>div.n{background:var(--tint);border-color:transparent}
+.flow .who{font-size:12px;font-weight:600;margin-bottom:12px}
+.flow .k{font:650 34px/1 var(--f);letter-spacing:-.04em;margin-bottom:8px}
+/* tiempo */
+.tl{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:relative;margin-top:8px}
+.tl::before{content:"";position:absolute;left:0;right:0;top:52px;height:1px;background:var(--ln3)}
+.tl>div{padding-right:16px;position:relative}
+.tl .t{font:650 32px/1 var(--f);letter-spacing:-.04em;color:var(--accent)}
+.tl .dot{width:14px;height:14px;border-radius:50%;border:2px solid var(--ink);background:var(--panel);margin:12px 0 14px}
+.tl .dot.on{background:var(--accent);border-color:var(--accent)}
+/* cámara */
+.cam svg{width:100%;height:auto;display:block}
+.s-ink{fill:var(--ink)}.s-mu{fill:var(--mu)}.s-acc{fill:var(--accent)}.s-3{fill:var(--three)}.s-ln{stroke:var(--ln3)}.s-pole{stroke:var(--mu)}
+.rules{display:grid;gap:14px;align-content:start}
+.rules b{display:block;font-weight:600}
+/* escalera */
+.stairs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;align-items:end;height:400px}
+.stairs>div{padding:14px;display:flex;flex-direction:column;gap:6px;border-radius:16px;border:1px solid var(--ln)}
+.stairs .p{font:650 24px/1 var(--f);letter-spacing:-.04em}
+.stairs h3{font-size:16px}
+/* ideas */
+.idea{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.4fr) minmax(0,1.3fr);gap:20px}
+.idea h3{font-size:18px}
+.idea .cost{font-size:13px;color:var(--accent);font-weight:600;white-space:nowrap}
+.idea .lbl,.sala .lbl{font-size:12px;color:var(--dim);font-weight:550;margin-bottom:4px}
+.idea ul{font-size:14px;padding-left:16px}
+.idea a{overflow-wrap:anywhere}
+.grp{font:650 22px/1.1 var(--f)!important;letter-spacing:-.03em;background:transparent!important;border:0!important;padding:18px 4px 2px!important}
+.idx ul{list-style:none;padding:0;font-size:14px}.idx li{padding:5px 0;border-bottom:1px solid var(--ln);margin:0}.idx li:last-child{border:0}
+/* flujo técnico */
+.pipe{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.pipe>div{background:var(--card);border:1px solid var(--ln);border-radius:16px;padding:16px;position:relative}
+.pipe .t{font:650 22px/1 var(--f);letter-spacing:-.03em;color:var(--accent);margin-bottom:8px}
+.pipe h3{font-size:16px}
+.pipe.p4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:800px){.pipe.p4{grid-template-columns:repeat(2,1fr)}}
+/* resolver */
+.qgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.qgrid>div{background:var(--card);border:1px solid var(--ln);border-radius:16px;padding:18px;display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px}
+.qn{width:34px;height:34px;border-radius:10px;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:600;font-size:14px}
+ol.next{counter-reset:n;list-style:none;padding:0;margin:0}
+ol.next li{counter-increment:n;display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;padding:14px 0;border-bottom:1px solid var(--ln);font-size:17px;margin:0}
+ol.next li:last-child{border:0}
+ol.next li::before{content:counter(n,decimal-leading-zero);font:650 26px/1 var(--f);color:var(--dim);letter-spacing:-.04em}
+/* eventos */
+.ev h3{display:flex;align-items:center;gap:10px}
+.ev ul{list-style:none;padding:0}
+.ev li{padding:10px 0;border-bottom:1px solid var(--ln);margin:0}
+.ev li:last-child{border:0}
+.ev li b{display:block}
+.ev li span{font-size:13.5px;color:var(--mu)}
+.dotc{width:10px;height:10px;border-radius:50%;display:inline-block}
+/* izta */
+.night{--accent:#6FBDAA;--ink:#F4F2ED;--ink-2:#D6D4CF;--mu:#9A9890;--dim:#7E7C76;--ln:#2A2A2A;--card:#1E1E1E;background:#151515!important;border-color:#151515!important;color:var(--ink)}
+.salas{display:grid;gap:10px}
+.sala{background:var(--card);border:1px solid var(--ln);border-radius:16px;padding:18px;display:grid;grid-template-columns:110px minmax(0,1.3fr) minmax(0,1fr);gap:20px}
+.alt{font:650 26px/1 var(--f);letter-spacing:-.04em;color:var(--accent)}
+.sala h3{font-size:19px}
+.profile{position:relative;height:200px;margin:8px 0 4px}
+.profile svg{position:absolute;inset:0;width:100%;height:100%}
+.datos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.datos>div{background:var(--card);border:1px solid var(--ln);border-radius:16px;padding:18px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:900px){.g4,.datos{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:minmax(0,1fr)}.flow{grid-template-columns:repeat(3,minmax(0,1fr))}.stairs{grid-template-columns:repeat(2,minmax(0,1fr));height:auto;align-items:stretch}.stairs>div{height:auto!important}.idea{grid-template-columns:minmax(0,1fr)}.tl{grid-template-columns:minmax(0,1fr);gap:14px}.tl::before,.tl .dot{display:none}}
+@media(max-width:700px){.g2,.qgrid{grid-template-columns:minmax(0,1fr)}.sala{grid-template-columns:minmax(0,1fr)}dl.gl{grid-template-columns:minmax(0,1fr)}dl.gl dt{border:0;padding-bottom:0}}
+@media(max-width:600px){.g4,.datos,.flow{grid-template-columns:minmax(0,1fr)}.meta{text-align:left}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--ln)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mu);text-align:left}}
+@media(min-width:601px){.stack td:first-child{white-space:nowrap}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="logo" viewBox="0 0 100 100"><g stroke="currentColor" stroke-width="6" stroke-linecap="square" fill="none"><polyline points="8,28 8,8 28,8"/><polyline points="72,8 92,8 92,28"/><polyline points="92,72 92,92 72,92"/><polyline points="28,92 8,92 8,72"/><line x1="20" y1="20" x2="80" y2="80"/><line x1="80" y1="20" x2="20" y2="80"/></g><circle cx="50" cy="50" r="7" fill="#151515"/><circle cx="50" cy="50" r="3.8" fill="#6fbdaa"/></symbol></svg>
+
+<header class="wrap hero">
+  <div>
+    <div class="brand"><span class="mark"><svg aria-hidden="true"><use href="#logo"/></svg></span><div><b>No'j Studio</b><small>Experiencias y captura</small></div></div>
+    <h1>Flashback <span class="serif">×</span> No'j</h1>
+    <p class="lead" style="margin:12px 0 0">Experiencias de captura: ideas, números y lo que falta aterrizar juntos.</p>
+  </div>
+  <div class="meta"><span class="chip">Documento de trabajo</span><br><span style="display:inline-block;margin-top:8px">Diciembre 2026</span></div>
+</header>
+<nav class="top" aria-label="Secciones">
+  <div class="wrap bar" id="tabs">
+    <a href="#inicio">Inicio</a>
+    <a href="#experiencia">La experiencia</a>
+    <a href="#equipo">Equipo y flujo</a>
+    <a href="#ideas">Ideas</a>
+    <a href="#numeros">Números</a>
+    <a href="#patrocinio">Patrocinio</a>
+    <a href="#tribuna">Tribuna</a>
+    <a href="#eventos">Qué eventos</a>
+    <a href="#resolver">Por resolver</a>
+    <a href="#plan">Plan</a>
+    <a href="#izta">Más adelante</a>
+  </div>
+</nav>
+
+<main>
+<!-- INICIO -->
+<section class="view" id="v-inicio">
+  <div class="band"><div class="wrap">
+    <div class="eyebrow"><span>01</span> Inicio</div>
+    <h2>Cómo entendemos el <span class="serif">flujo</span></h2>
+    <p class="lead">Una foto en el evento que termina en un recuerdo impreso en 3D. Cada quien se queda con la parte que mejor sabe hacer, y la meta compartida es que todo sea lo más automático posible, con pocos operadores por evento.</p>
+    <div class="flow" style="margin-top:18px" id="flow"></div>
+    <div class="grid g2" style="margin-top:10px">
+      <div><h3>No'j</h3><p style="margin:0" class="mute">Diseño, montaje y operación de la experiencia; captura de la foto y entrega al repositorio con su código.</p></div>
+      <div><h3>Flashback · 3Dream</h3><p style="margin:0" class="mute">Código y QR, WhatsApp con Fili, galería, venta, impresión en PHA y envío.</p></div>
+    </div>
+  </div></div>
+  <div class="band"><div class="wrap">
+    <h2>En este documento</h2>
+    <div class="grid g3" id="toc"></div>
+  </div></div>
+</section>
+
+<!-- EXPERIENCIA -->
+<section class="view" id="v-experiencia">
+  <div class="band"><div class="wrap">
+    <div class="eyebrow"><span>02</span> La experiencia</div>
+    <h2>Un lugar de <span class="serif">paso</span>, no un set donde se posa</h2>
+    <div class="grid g3">
+      <div><div class="big">300–400</div><p class="small" style="margin:8px 0 0">personas por hora en un set donde se posa</p></div>
+      <div class="inv"><div class="big">2,500–5,000</div><p class="small" style="margin:8px 0 0">personas por hora en un túnel al paso</p></div>
+      <div><div class="big">4 s</div><p class="small" style="margin:8px 0 0">lo que dura la experiencia para cada persona</p></div>
+    </div>
+    <div class="grid g2" style="margin-top:10px">
+      <div><h3>Por qué un túnel en el acceso</h3><ul>
+        <li>En un estadio de 40 mil, solo la captura al paso alcanza a la gente.</li>
+        <li>Todos pasan por ahí, con emoción y sin prisa por salir.</li>
+        <li>Modular: la misma estructura con la piel de cada evento.</li></ul></div>
+      <div><h3>Qué lo hace funcionar</h3><ul>
+        <li>No hay fila: la foto se toma mientras la gente camina.</li>
+        <li>La señal de luz y sonido hace que volteen a la lente.</li>
+        <li>Ver su foto al salir es lo que hace que escaneen.</li></ul></div>
+    </div>
+  </div></div>
+  <div class="band"><div class="wrap">
+    <h2>Cuatro segundos que terminan en la <span class="serif">lente</span></h2>
+    <div class="tl" id="tl"></div>
+    <p class="note" style="margin-top:20px">La persona no posa, camina. La luz, el sonido y su propia imagen la hacen voltear justo cuando la cámara dispara. Al salir ve su foto, y ahí escanea: ese es el momento de captar el número.</p>
+  </div></div>
+  <div class="band"><div class="wrap">
+    <h2>Dónde va la <span class="serif">cámara</span></h2>
+    <div class="grid g2 cam">
+      <div>
+        <svg viewBox="0 0 560 360" role="img" aria-label="Vista lateral: persona sobre la marca a 3 metros, lente a 1.75 m con pantalla debajo y luz LED a 45 grados">
+          <line x1="20" y1="320" x2="540" y2="320" class="s-ln" stroke-width="1.5"/>
+          <rect x="70" y="316" width="70" height="6" rx="3" class="s-acc"/>
+          <text x="105" y="345" class="s-ink" font-size="13" font-family="Inter" text-anchor="middle">Marca y sensor a 3 m</text>
+          <circle cx="105" cy="128" r="16" class="s-ink"/>
+          <rect x="86" y="148" width="38" height="92" rx="12" class="s-ink"/>
+          <rect x="92" y="238" width="9" height="80" rx="3" class="s-ink"/><rect x="110" y="238" width="9" height="80" rx="3" class="s-ink"/>
+          <line x1="122" y1="128" x2="440" y2="134" class="s-pole" stroke-dasharray="6 6"/>
+          <text x="250" y="120" class="s-mu" font-size="13" font-family="Inter" text-anchor="middle">Mirada a la lente</text>
+          <line x1="470" y1="144" x2="470" y2="320" class="s-pole" stroke-width="4"/>
+          <rect x="440" y="122" width="56" height="26" rx="5" class="s-ink"/>
+          <circle cx="446" cy="135" r="9" class="s-acc"/>
+          <text x="468" y="110" class="s-ink" font-size="13" font-weight="600" font-family="Inter" text-anchor="middle">Lente a 1.75 m</text>
+          <rect x="446" y="156" width="6" height="44" rx="2" class="s-3"/>
+          <text x="436" y="182" class="s-mu" font-size="12" font-family="Inter" text-anchor="end">Pantalla a menos de 30 cm</text>
+          <rect x="360" y="48" width="44" height="14" rx="3" class="s-mu" transform="rotate(-30 382 55)"/>
+          <text x="352" y="40" class="s-mu" font-size="12" font-family="Inter" text-anchor="end">Luz LED a 45°</text>
+        </svg>
+      </div>
+      <div class="rules" id="rules"></div>
+    </div>
+  </div></div>
+</section>
+
+<!-- EQUIPO -->
+<section class="view" id="v-equipo">
+  <div class="band"><div class="wrap">
+    <div class="eyebrow"><span>03</span> Equipo y flujo</div>
+    <h2>Del disparo a la pantalla, <span class="serif">sin manos</span></h2>
+    <p class="lead">Cómo se resuelve de verdad: qué cámaras, cómo se disparan solas, cómo se elige la mejor foto y cómo aparece al final del túnel con su QR en menos de cinco segundos.</p>
+    <div class="pipe" id="pipe" style="margin-top:18px"></div>
+    <p class="small" style="margin-top:10px">Los tiempos son una meta de diseño. Se miden en la prueba técnica antes del primer evento.</p>
+  </div></div>
+
+  <div class="band"><div class="wrap">
+    <h2>Qué cámara para qué</h2>
+    <p>No hay una sola cámara para todo. Depende de si la gente camina o posa, y de cuántas horas tiene que aguantar.</p>
+    <div class="grid g3" style="margin-top:14px">
+      <div><span class="chip">Túnel · gente caminando</span><h3 style="margin-top:12px">Cámara industrial con obturador global</h3><p class="small" style="color:var(--ink-2)">Tipo Basler ace 2, de 12 a 24 MP. El obturador global congela a la persona sin deformarla aunque vaya caminando. Se dispara por cable desde un sensor, sin retraso, y con un solo cable de red recibe corriente y manda la foto (PoE). Aguanta horas encendida sin calentarse.</p><p class="small" style="margin:0"><b>Desde unos US$1,200</b> el cuerpo, más lente de montura C. <a href="https://www.baslerweb.com/en/products/" target="_blank" rel="noopener">Cámaras Basler</a></p></div>
+      <div><span class="chip">Espejo mágico · gente que posa</span><h3 style="margin-top:12px">Mirrorless controlada por computadora</h3><p class="small" style="color:var(--ink-2)">Una Sony α u otra mirrorless de buena resolución. Con el SDK de Sony un programa cambia ajustes, dispara y baja la foto a la PC por USB o red. Mejor calidad para imprimir y piel más bonita. Va con batería falsa a corriente.</p><p class="small" style="margin:0"><a href="https://support.d-imaging.sony.co.jp/app/sdk/en/index.html" target="_blank" rel="noopener">Sony Camera Remote SDK</a></p></div>
+      <div><span class="chip">Exprés · validar</span><h3 style="margin-top:12px">iPad o celular con app de photo booth</h3><p class="small" style="color:var(--ink-2)">LumaBooth o dslrBooth resuelven marco, cuenta regresiva y QR sin desarrollar nada. Sirve para medir el escaneo en eventos chicos antes de invertir.</p><p class="small" style="margin:0"><a href="https://apps.apple.com/us/app/lumabooth-event-photo-booth/id1162206015" target="_blank" rel="noopener">LumaBooth</a></p></div>
+    </div>
+    <div class="grid g2" style="margin-top:10px">
+      <div><h3>Para la tribuna (módulo estadio)</h3><p class="small" style="margin:0">Full frame de 61 MP con telefoto sobre cabezales robóticos, en lo alto del estadio, que barren todos los asientos en segundos. El detalle está en la pestaña Tribuna.</p></div>
+      <div><h3>Por qué no 360</h3><p class="small" style="margin:0">En un 8K 360 la resolución se reparte en toda la esfera: un rostro a 3 m queda con muy pocos píxeles para imprimir y para reconocerlo. El 360 sirve para video, no para la foto que se imprime.</p></div>
+    </div>
+  </div></div>
+
+  <div class="band"><div class="wrap">
+    <h2>Lente, luz y ajustes en el túnel</h2>
+    <div class="scroll"><table class="stack"><thead><tr><th>Qué</th><th>Ajuste</th><th>Por qué</th></tr></thead><tbody id="setRows"></tbody></table></div>
+  </div></div>
+
+  <div class="band"><div class="wrap">
+    <h2>Cómo se dispara <span class="serif">sola</span></h2>
+    <div class="grid g4">
+      <div><div class="num" style="font-size:30px">1</div><h3>Sensor en la marca</h3><p class="small" style="margin:0">Una barrera infrarroja o un sensor de distancia detecta que alguien llegó a los 3 m.</p></div>
+      <div><div class="num" style="font-size:30px">2</div><h3>Controlador</h3><p class="small" style="margin:0">Una pequeña caja (PLC o microcontrolador) recibe la señal y lanza la secuencia: luz, sonido, cámara.</p></div>
+      <div><div class="num" style="font-size:30px">3</div><h3>Señal para voltear</h3><p class="small" style="margin:0">Destello en el aro de la lente, sonido desde ahí y la cara de la persona en la pantalla de abajo.</p></div>
+      <div><div class="num" style="font-size:30px">4</div><h3>Ráfaga</h3><p class="small" style="margin:0">0.3 s después, 5 a 10 fotos. Las cámaras industriales reciben el disparo por un cable directo a su entrada de señal.</p></div>
+    </div>
+    <p class="note" style="margin-top:14px">Nadie aprieta un botón. El operador solo vigila que todo esté encendido, cambia la piel del evento y resuelve si algo falla.</p>
+  </div></div>
+
+  <div class="band"><div class="wrap">
+    <h2>Cómo se elige la mejor foto y llega a la pantalla</h2>
+    <dl class="gl">
+      <dt>PC del punto</dt><dd>Las fotos llegan por cable a una PC con tarjeta gráfica dentro de la caja de control. Todo se procesa ahí mismo, sin esperar a internet.</dd>
+      <dt>Selección automática</dt><dd>Un modelo de detección de rostros revisa la ráfaga y se queda con la foto donde la persona tiene los ojos abiertos, mira a la cámara y sale nítida. Se puede hacer local o en la nube: Amazon Rekognition, por ejemplo, devuelve si los ojos están abiertos, la sonrisa, la orientación de la cara y la nitidez.</dd>
+      <dt>Edición automática</dt><dd>Recorte, preset de color de No'j, marco del evento y marca del patrocinador. Siempre el mismo estilo, sin retoque a mano.</dd>
+      <dt>Código único</dt><dd>Cada toma recibe un código: evento, punto, hora y número. Ese código une la foto con la persona sin reconocimiento facial.</dd>
+      <dt>Revelado</dt><dd>La PC manda la foto al muro LED como si fuera un monitor (por HDMI al procesador del muro), con un QR grande. El QR abre WhatsApp con el código ya escrito; la persona solo presiona enviar.</dd>
+      <dt>Subida y repositorio</dt><dd>En paralelo, la foto sube a la nube por un router 5G con el código en el nombre. Fili recibe el mensaje, busca la foto por código y sigue el flujo de venta. Si se cae internet, la pantalla y el QR siguen funcionando y la subida queda en cola.</dd>
+    </dl>
+    <p class="small" style="margin-top:10px">Fuentes: <a href="https://docs.aws.amazon.com/rekognition/latest/APIReference/API_DetectFaces.html" target="_blank" rel="noopener">Amazon Rekognition DetectFaces</a> · <a href="https://faq.whatsapp.com/5913398998672934/" target="_blank" rel="noopener">WhatsApp: enlaces con mensaje prellenado</a></p>
+  </div></div>
+
+  <div class="band"><div class="wrap">
+    <h2>Qué se compra hecho y qué se desarrolla</h2>
+    <div class="grid g2">
+      <div><h3>Hecho (Exprés, Espejo, Espejo mágico)</h3><p class="small" style="color:var(--ink-2)">Software comercial de photo booth: controla la cámara, pone el marco y genera el QR de cada foto. Breeze DSLR Remote Pro, por ejemplo, puede meter el nombre o ID de cada foto dentro de su QR, que es justo lo que necesita el código por toma.</p><p class="small" style="margin:0"><a href="https://manuals.breezesoftware.com/DSLRRemotePro/help/qr_codes.html" target="_blank" rel="noopener">QR por foto en Breeze</a> · <a href="https://dslrbooth.com/blog/dslrbooth-for-windows-v6-36" target="_blank" rel="noopener">dslrBooth</a></p></div>
+      <div><h3>Desarrollo propio (túnel en adelante)</h3><p class="small" style="color:var(--ink-2)">Un programa ligero de No'j: recibe las fotos de las cámaras industriales, elige la mejor, aplica el estilo, genera el código y el QR, muestra el revelado en el navegador a pantalla completa y sube al repositorio. Reutiliza lo que ya tenemos del sistema de galerías.</p><p class="small" style="margin:0">Es el corazón técnico que aporta No'j y lo que permite operar con pocas personas.</p></div>
+    </div>
+  </div></div>
+
+  <div class="band"><div class="wrap">
+    <h2>Equipo por punto: túnel con revelado</h2>
+    <div class="scroll"><table class="stack"><thead><tr><th>Bloque</th><th>Qué lleva</th><th>Para qué</th></tr></thead><tbody id="kitRows"></tbody></table></div>
+    <p class="small" style="margin-top:10px">Precios de compra y renta de cada partida en el <a href="https://claude.ai/artifact/Lwo88UJVCjYUxnpnwo5uR6">plan de costos</a>.</p>
+  </div></div>
+
+  <div class="band"><div class="wrap">
+    <h2>Cómo lo hacen en estadios: <span class="serif">Fanpics</span> y Momento</h2>
+    <p class="lead">Ellos fotografían la tribuna, no un acceso. Es el modelo del módulo estadio y una buena referencia de operación.</p>
+    <div class="grid g3" style="margin-top:14px">
+      <div><h3>Equipo</h3><p class="small" style="margin:0">Fanpics instala cámaras robóticas en el perímetro alto: en Staples Center fueron 12, y en la arena de San Diego State unas 10 que cubren todo el recinto en segundos. Momento usa de 8 a 14 cámaras HD apuntando a la afición; solo toman fotos, no video.</p></div>
+      <div><h3>Disparo</h3><p class="small" style="margin:0">No es automático: una persona por recinto presiona el botón cuando pasa algo grande (un gol, una canasta) y las cámaras fotografían todos los asientos. Así solo se capturan los momentos de emoción.</p></div>
+      <div><h3>Procesamiento</h3><p class="small" style="margin:0">Las cámaras se calibran y cada asiento queda indexado. La foto se recorta por sección y asiento: el aficionado escribe su asiento y ve sus fotos. Fanpics las entregaba en unos 30 segundos; Momento, en minutos.</p></div>
+    </div>
+    <div class="grid g3" style="margin-top:10px">
+      <div><h3>Entrega</h3><p class="small" style="margin:0">App o sitio: eliges partido, escribes tu asiento y aparecen tus fotos para descargar y compartir. Momento permite que alguien saque su asiento de la búsqueda.</p></div>
+      <div><h3>Negocio</h3><p class="small" style="margin:0">Para el aficionado es gratis. El recinto lo usa como publicidad y para tener datos de sus asistentes; cada equipo decide qué vende: Sporting KC vende impresiones en el estadio y los Ravens ponen la foto en boletos de recuerdo y en una portada.</p></div>
+      <div><h3>Qué tomamos para Flashback</h3><p class="small" style="margin:0">El índice por asiento es una alternativa al reconocimiento facial en tribuna. En el túnel, el QR por toma hace lo mismo de forma más simple. Y su modelo confirma que el que paga suele ser el recinto o la marca.</p></div>
+    </div>
+    <p class="small" style="margin-top:12px">Fuentes: <a href="https://labusinessjournal.com/?p=60155" target="_blank" rel="noopener">LA Business Journal</a> · <a href="https://sdnews.com/?p=238221" target="_blank" rel="noopener">San Diego Downtown News</a> · <a href="https://www.sportsdestinations.com/management/marketing-sponsorships/joy-victory-now-available-photo-stream-9404" target="_blank" rel="noopener">Sports Destinations</a> · <a href="https://petapixel.com/2026/03/18/momento-captures-photos-of-sports-fans-celebrating-all-the-big-plays" target="_blank" rel="noopener">PetaPixel sobre Momento</a> · <a href="https://www.axios.com/local/kansas-city/2026/03/13/sporting-kc-fan-reactions-momento" target="_blank" rel="noopener">Axios</a></p>
+  </div></div>
+
+  <div class="band"><div class="wrap">
+    <h2>Prueba técnica antes del primer evento</h2>
+    <ol class="next">
+      <li>Montar un tramo de túnel en estudio con una cámara industrial, el sensor y la pantalla.</li>
+      <li>Medir: % de fotos con ojos abiertos y mirando a cámara, y tiempo del disparo a la pantalla.</li>
+      <li>Probar caminando rápido, en grupo, con gorra y con poca luz.</li>
+      <li>Cortar internet a propósito y confirmar que el revelado y el QR siguen funcionando.</li>
+      <li>Hacer el recorrido completo: escanear, mandar el WhatsApp y que Fili encuentre la foto por código.</li>
+    </ol>
+  </div></div>
+</section>
+
+<!-- IDEAS -->
+<section class="view" id="v-ideas">
+  <div class="band"><div class="wrap">
+    <div class="eyebrow"><span>03</span> Ideas</div>
+    <h2>Todas las ideas que estamos <span class="serif">contemplando</span></h2>
+    <p class="lead">Son tres familias que se combinan. Los <b>niveles</b> son la experiencia que se monta. Los <b>módulos</b> se suman a cualquier nivel en fechas grandes. Los <b>efectos especiales</b> van dentro del túnel o del espejo para que la foto sorprenda. Aparte, el escaneo 3D, que junta experiencia y producto.</p>
+    <div class="grid g4 idx" id="idx" style="margin-top:16px"></div>
+  </div></div>
+  <div class="band"><div class="wrap">
+    <h2>Niveles: de $10 mil a lo más alto</h2>
+    <p>Se empieza barato para medir, y cada nivel suma sobre el anterior. Inversión estimada de compra en pesos, ±30 %.</p>
+    <div class="stairs" id="stairs" style="margin-top:18px"></div>
+  </div></div>
+  <div class="band"><div class="wrap">
+    <h2>Módulos que se suman a cualquier nivel</h2>
+    <div class="grid g2">
+      <div><h3>Módulo premium · $0.4–0.8 M</h3><p class="small" style="margin-bottom:10px">Para fechas grandes, explanadas o marcas que patrocinan.</p><ul><li>Bullet time de 24 cámaras: el momento congelado que gira.</li><li>Chorros de CO2 y confeti en el disparo.</li><li>Espejo con realidad aumentada.</li><li>Ventiladores holográficos 3D.</li><li>Kit de flashes de estudio.</li></ul></div>
+      <div><h3>Módulo estadio · $0.4–1 M</h3><p class="small" style="margin-bottom:10px">Se vende al club o al patrocinador; requiere acuerdo con el recinto.</p><ul><li>Foto gigapixel de toda la tribuna con visor "encuéntrate".</li><li>Cámaras robóticas a la afición durante el partido (ver Tribuna).</li><li>IA generativa en tiempo real.</li><li>Proyección y mapping.</li></ul></div>
+    </div>
+  </div></div>
+  <div class="band"><div class="wrap">
+    <h2>Efectos especiales</h2>
+    <p>En un túnel la cámara siempre está en el mismo punto, así que podemos usar ilusiones que quien pasa no ve completas: las descubre en el revelado, y eso empuja a escanear. Cada idea trae ejemplos de cómo se ve y quién lo hace. Costos aproximados, por cotizar.</p>
+    <div class="note" style="margin:16px 0 8px"><h3>La que más conecta con 3Dream: escaneo 3D</h3><p style="margin:0">Una cabina de 60 a 100 cámaras genera tu modelo 3D y 3Dream lo imprime en PHA como figura coleccionable. Junta experiencia y producto en algo que nadie ofrece hoy en un estadio en México.</p></div>
+    <div class="grid" style="grid-template-columns:minmax(0,1fr)" id="ideaList"></div>
+    <p class="small" style="margin-top:14px">Detalle de cada partida, con precios de compra y renta, en el <a href="https://claude.ai/artifact/Lwo88UJVCjYUxnpnwo5uR6">plan de costos</a>.</p>
+  </div></div>
+</section>
+
+<!-- NUMEROS -->
+<section class="view" id="v-numeros">
+  <div class="band"><div class="wrap">
+    <div class="eyebrow"><span>04</span> Números</div>
+    <h2>De asistentes a <span class="serif">pedidos</span></h2>
+    <p class="lead">Todo el modelo sale de una cadena de porcentajes. Son supuestos conservadores; el piloto sirve para cambiarlos por datos reales.</p>
+    <div class="grid g4" style="margin-top:16px">
+      <div><div class="big">50 %</div><p class="small" style="margin:8px 0 0">de los asistentes pasa por el punto de captura</p></div>
+      <div><div class="big">35 %</div><p class="small" style="margin:8px 0 0">de los fotografiados escanea el QR</p></div>
+      <div><div class="big">20 %</div><p class="small" style="margin:8px 0 0">de los que escanean compra</p></div>
+      <div class="inv"><div class="big">3.5 %</div><p class="small" style="margin:8px 0 0">compra sobre el total de asistentes (50 % × 35 % × 20 %)</p></div>
+    </div>
+    <div class="grid g2" style="margin-top:10px">
+      <div><h3>El ticket de $218</h3><p class="small" style="color:var(--ink-2)">Sale del deck: es el pedido promedio de conciertos ($218.11) y casi igual al promedio de todo el plan ($218.92). Mezcla piezas sueltas (llavero $79, álbum $99, imán $109, charms $129, case $179, estuche $219, portaboleto $269, portavasos $299) con kits de $399 a $999; en conciertos, casi la mitad de la venta viene de kits.</p><p class="small" style="margin:0;color:var(--ink-2)">Por canal, según el deck: Liga MX y Diablos $170, Asdeporte $168, F1 $574, Tenis $425, y NFL y NBA con meta de $750. Por confirmar si el envío ($50 en pedidos de hasta $500) va aparte.</p></div>
+      <div><h3>Lo que todavía no sabemos</h3><p class="small" style="color:var(--ink-2)">El costo de cada pieza: material, horas de impresora, empaque, envío y comisión del pago. De ahí sale el margen de 3Dream, y no lo tenemos.</p><p class="small" style="margin:0;color:var(--ink-2)">Por eso aquí no restamos el costo de producir el merch: comparamos lo que <b>vende</b> la experiencia contra lo que <b>cuesta</b> montarla, y dejamos a la vista cuánto queda para producir, enviar y ganar.</p></div>
+    </div>
+    <div class="grid g2" style="margin-top:10px">
+      <div><h3>La galería, según el deck</h3><p class="small" style="margin:0;color:var(--ink-2)">Dos opciones al comprar: con <b>foto propia</b> (la persona sube la suya) no paga nada extra; la <b>galería completa</b> cuesta $90 y da acceso a todas sus fotos del evento, más 20 % de descuento en productos (hasta $100). De esos $90, el deck destinaba $20 a No'j y $26.40 al túnel. Las fotos de No'j no son gratis en el deck.</p></div>
+      <div><h3>Por decidir</h3><p class="small" style="margin:0;color:var(--ink-2)">Una foto digital gratis con marca de agua es el gancho más fuerte para que escaneen y dejen su número. La galería de $90 puede seguir como mejora. Esta venta de galerías no está sumada en los números de abajo.</p></div>
+    </div>
+  </div></div>
+
+  <div class="band"><div class="wrap">
+    <h2>Nivel por nivel: lo que vende contra lo que <span class="serif">cuesta</span></h2>
+    <p>Un evento típico para cada nivel. El tamaño del evento es un supuesto y se puede mover en el plan de costos.</p>
+    <div class="scroll"><table class="stack tight"><thead><tr><th>Nivel</th><th class="n">Evento de referencia</th><th class="n">Fotografiados</th><th class="n">Pedidos</th><th class="n">Venta</th><th class="n">Cuota (15 %)</th><th class="n">Costo experiencia</th><th class="n">Pesa</th><th class="n">Queda para 3Dream</th></tr></thead><tbody id="calcRows"></tbody></table></div>
+    <p class="note" style="margin-top:14px">La experiencia cuesta alrededor de un tercio de lo que vende en casi todos los niveles; en el inmersivo, casi la mitad. Lo que queda tiene que pagar la producción, el envío y la utilidad de 3Dream. Si producir y enviar cuesta más que eso, el nivel no se paga solo con merch y necesita patrocinio.</p>
+    <h3 style="margin-top:22px">Qué es cada columna</h3>
+    <dl class="gl">
+      <dt>Evento de referencia</dt><dd>Asistentes de un evento típico donde usaríamos ese nivel.</dd>
+      <dt>Fotografiados</dt><dd>El 50 % de los asistentes, con un tope: lo que el montaje alcanza a fotografiar en las horas de captura (<code>personas por hora × horas</code>). Por eso un túnel en un evento de 40 mil fotografía 15 mil, no 20 mil.</dd>
+      <dt>% escanea</dt><dd>35 % base. 50 % con revelado en muro LED y 55 % en el inmersivo, porque ver tu foto en grande empuja a escanear.</dd>
+      <dt>Pedidos</dt><dd><code>fotografiados × % escanea × 20 %</code></dd>
+      <dt>Venta</dt><dd><code>pedidos × $218</code></dd>
+      <dt>Cuota al recinto</dt><dd>15 % de la venta, como supuesto. Ver abajo cómo funciona.</dd>
+      <dt>Costo de la experiencia</dt><dd>Operadores y cuadrilla de montaje, flete, gráficos del evento, viáticos, seguro y permisos, software y nube, y el desgaste del equipo (inversión promedio ÷ 40 eventos de vida útil), más 10 % de imprevistos.</dd>
+      <dt>Pesa</dt><dd><code>costo de la experiencia ÷ venta</code>. Qué parte de cada peso vendido se va en montarla.</dd>
+      <dt>Queda para 3Dream</dt><dd><code>venta − cuota − costo de la experiencia</code>. De aquí sale producir, enviar y la utilidad.</dd>
+    </dl>
+  </div></div>
+
+  <div class="band"><div class="wrap">
+    <h2>Cuánto cuesta <span class="serif">cada</span> evento</h2>
+    <p class="lead">Montar, operar y desmontar, nivel por nivel. Este costo es el que decide desde qué tamaño de evento vale la pena y en cuáles conviene una sede fija.</p>
+    <div class="scroll" style="margin-top:14px"><table class="tight" id="costTable"></table></div>
+    <p class="small" style="margin-top:10px">Supuestos a validar con lo que paga No'j hoy: operador $1,800 por jornada, cuadrilla de montaje $1,200 por jornada, comidas y viáticos $350 por persona. Desgaste = inversión promedio ÷ 40 eventos de vida útil. En el inmersivo se suman $40 mil de renta de LED adicional.</p>
+  </div></div>
+
+  <div class="band"><div class="wrap">
+    <h2>Cuánta gente se necesita</h2>
+    <p>Con el disparo, la selección y el revelado automáticos, nadie toma fotos. El equipo en sitio vigila que todo funcione, invita a la gente a pasar y explica el QR.</p>
+    <div class="scroll" style="margin-top:14px"><table class="stack"><thead><tr><th>Nivel</th><th class="n">En el evento</th><th class="n">Montaje</th><th>Quién hace qué</th><th>Montaje y desmontaje</th></tr></thead><tbody id="staffRows"></tbody></table></div>
+    <p class="small" style="margin-top:10px">Tiempos estimados; se confirman en la prueba técnica y en el primer evento.</p>
+    <div class="grid g3" style="margin-top:14px">
+      <div><h3>Lo que más pesa</h3><p class="small" style="margin:0">En el túnel, la cuarta parte del costo es el desgaste del equipo y otra cuarta parte, la gente. Por eso importa tanto usarlo muchas veces.</p></div>
+      <div><h3>Sede fija = menos costo</h3><p class="small" style="margin:0">En una temporada en el mismo estadio, el túnel se queda montado: se ahorran cuadrilla, flete y buena parte de los gráficos en cada fecha.</p></div>
+      <div><h3>Rentar en lugar de comprar</h3><p class="small" style="margin:0">Al rentar el muro LED, el desgaste se cambia por renta: el costo por evento sube un poco, pero no hay que invertir antes de validar.</p></div>
+    </div>
+  </div></div>
+
+  <div class="band"><div class="wrap">
+    <h2>La cuota del <span class="serif">recinto</span></h2>
+    <p class="lead">En música en vivo es normal que el recinto se quede con una parte de la venta de merch. Hay que tenerlo considerado desde el principio.</p>
+    <div class="grid g3" style="margin-top:16px">
+      <div><div class="num">15–35 %</div><p class="small" style="margin:8px 0 0">de la venta de merch se queda el recinto; lo más común es <b>20 a 25 %</b>, según lo que ha reportado Billboard.</p></div>
+      <div><h3>Quién lo vende</h3><p class="small" style="margin:0">En arenas y estadios, el merch lo vende el personal de concesiones del propio recinto, y esa cuota paga sobre todo ese servicio.</p></div>
+      <div><h3>Sobre qué se cobra</h3><p class="small" style="margin:0">Sobre la venta, no sobre la utilidad. Por eso pesa más de lo que parece: un 25 % de la venta puede ser la mitad de la ganancia.</p></div>
+    </div>
+    <div class="grid g2" style="margin-top:10px">
+      <div><h3>En Flashback es distinto</h3><p class="small" style="margin:0">La venta pasa después, por WhatsApp, y no en un puesto ni con personal del recinto. Eso abre dos caminos: negociarlo como un servicio para los asistentes, sin cuota o con tarifa fija, o que el recinto pida lo mismo que por su merch. Aquí usamos 15 % como punto medio.</p></div>
+      <div><h3>Lo que deja cada pedido de $218 según la cuota</h3><div id="cuotaBars" style="margin-top:10px"></div></div>
+    </div>
+    <p class="small" style="margin-top:12px">Fuentes: <a href="https://www.tickpick.com/blog/organizer/selling-merch-at-events" target="_blank" rel="noopener">TickPick, con datos de Billboard</a> · <a href="https://www.billboard.com/pro/merch-fees-venues-artist-reps-bands-ripped-off" target="_blank" rel="noopener">Billboard</a></p>
+  </div></div>
+
+  <div class="band"><div class="wrap">
+    <h2>¿Desde qué tamaño de evento <span class="serif">vale la pena</span>?</h2>
+    <p>Para saber cuántos asistentes se necesitan para que el merch pague la experiencia, falta el margen real de 3Dream. Mientras lo conocemos, así cambia según el margen, con cuota de 15 %:</p>
+    <div class="scroll"><table class="stack"><thead><tr><th>Nivel</th><th class="n">Costo de la experiencia</th><th class="n">Margen 30 %</th><th class="n">Margen 40 %</th><th class="n">Margen 50 %</th></tr></thead><tbody id="sizeRows"></tbody></table></div>
+    <h3 style="margin-top:22px">Cómo se calcula</h3>
+    <dl class="gl">
+      <dt>Margen</dt><dd>Lo que le queda a 3Dream de cada venta después de producir y enviar la pieza. Es el dato que falta.</dd>
+      <dt>Asistentes mínimos</dt><dd><code>costo de la experiencia ÷ (50 % × % escanea × 20 % × $218 × (margen − cuota))</code>, redondeado a centenas. Debajo de ese número, el merch no paga el montaje.</dd>
+      <dt>No alcanza</dt><dd>Aunque el evento sea enorme, en las horas de captura no se fotografía a suficiente gente para cubrir el costo. Ese nivel solo se paga con patrocinio.</dd>
+    </dl>
+    <div class="grid g4" style="margin-top:16px">
+      <div><h3>Menos de 10 mil</h3><p class="small" style="margin:0">Solo con tarifa pagada: corporativos y ferias.</p></div>
+      <div><h3>10 a 20 mil</h3><p class="small" style="margin:0">Espejo y espejo mágico.</p></div>
+      <div><h3>30 mil o más</h3><p class="small" style="margin:0">Entra el túnel, con patrocinio.</p></div>
+      <div><h3>Varios días</h3><p class="small" style="margin:0">Festivales: se monta una vez y capta todos los días.</p></div>
+    </div>
+  </div></div>
+
+  <div class="band"><div class="wrap">
+    <h2>Comprar o rentar: cuándo conviene cada uno</h2>
+    <div class="scroll"><table class="stack"><thead><tr><th>Nivel</th><th class="n">Inversión de compra</th><th class="n">Renta por evento</th><th class="n">Comprar conviene después de</th></tr></thead><tbody id="buyRows"></tbody></table></div>
+    <h3 style="margin-top:22px">Qué es cada concepto</h3>
+    <dl class="gl">
+      <dt>Inversión de compra</dt><dd>La suma de todas las partidas del nivel, de la opción más barata a la más completa.</dd>
+      <dt>Renta por evento</dt><dd>Lo que costaría rentar en cada evento las partidas que sí existen en renta (pantallas, muro LED, luces, truss, efectos). Lo hecho a la medida no se renta y se compra igual.</dd>
+      <dt>Comprar conviene después de</dt><dd><code>lo que cuesta comprar esas mismas partidas ÷ su renta por evento</code>. Es el evento en el que ya pagaste en rentas lo que costaba comprar. Si el nivel se va a usar menos veces, conviene rentar.</dd>
+    </dl>
+    <div class="note" style="margin-top:16px"><h3>Ejemplo: espejo mágico</h3><p style="margin:0">Lo que se puede rentar (pantalla, cámara, tiras LED, luces, PC, sensor y bocina) cuesta unos <b>$73 mil</b> comprarlo, o <b>$12 mil</b> por evento rentarlo: en el <b>7.º evento</b> la renta ya pagó la compra. El vidrio a la medida, la caja, el tótem y los estuches se compran de todos modos.</p></div>
+  </div></div>
+</section>
+
+<!-- PATROCINIO -->
+<section class="view" id="v-patrocinio">
+  <div class="band"><div class="wrap night">
+    <div class="eyebrow"><span>05</span> Patrocinio</div>
+    <h2 style="font-size:clamp(34px,4.8vw,64px)">El patrocinio es lo que hace <span class="serif">grande</span> a Flashback</h2>
+    <p class="lead" style="color:var(--ink-2)">Con merch, cada evento depende de cuántos compran. Con un patrocinador, la experiencia ya está pagada antes de abrir puertas y toda la venta de merch queda para Flashback. Y entre más grande e impresionante sea la experiencia, más gente pasa, más fotos se comparten y más le vale a una marca estar ahí.</p>
+    <div class="grid g3" style="margin-top:20px">
+      <div><div class="num">15,000</div><p class="small" style="margin:8px 0 0">personas fotografiadas en un partido con el túnel, cada una con la marca en su foto</p></div>
+      <div><div class="num">$9</div><p class="small" style="margin:8px 0 0">por persona fotografiada cubre el túnel completo: operación y equipo pagado en 10 eventos</p></div>
+      <div><div class="num">100 %</div><p class="small" style="margin:8px 0 0">de la venta de merch, menos la cuota, queda para producir y ganar cuando la experiencia ya está pagada</p></div>
+    </div>
+  </div></div>
+  <div class="band"><div class="wrap">
+    <h2>Cuánto tendría que poner un patrocinador</h2>
+    <p>Lo que cubre la experiencia completa en cada evento: la operación más una décima parte del equipo, para que se pague en 10 eventos. Con eso no dependemos del merch.</p>
+    <div class="scroll"><table class="stack"><thead><tr><th>Nivel</th><th class="n">Personas fotografiadas</th><th class="n">Costo de la experiencia</th><th class="n">Equipo pagado en 10 eventos</th><th class="n">Patrocinio por evento</th><th class="n">Por persona fotografiada</th></tr></thead><tbody id="sponRows"></tbody></table></div>
+    <p class="small" style="margin-top:10px">Equipo pagado en 10 eventos = inversión promedio ÷ 10. Patrocinio por evento = costo de la experiencia + equipo. Son montos para cubrir costos; lo que se cobre a la marca por encima es utilidad y se define con referencias del mercado.</p>
+  </div></div>
+  <div class="band"><div class="wrap">
+    <h2>Cuánto pagan hoy las marcas: <span class="serif">benchmark</span></h2>
+    <p class="lead">Precios de mercado por escalón, de una cabina en una fiesta a un patrocinio de estadio. Dólares convertidos a $18.6 por dólar; son referencias públicas, no cotizaciones.</p>
+    <div class="scroll" style="margin-top:14px"><table class="stack"><thead><tr><th>Escalón</th><th>Qué es</th><th class="n">Precio de mercado</th><th class="n">En pesos, aprox.</th><th>Se compara con</th><th>Fuente</th></tr></thead><tbody id="benchRows"></tbody></table></div>
+    <h3 style="margin-top:22px">El tamaño del pastel</h3>
+    <div class="grid g4">
+      <div><div class="num" style="font-size:34px">$58 mil M</div><p class="small" style="margin:8px 0 0">pesos al año en BTL en México, según proyecciones de InformaBTL.</p></div>
+      <div><div class="num" style="font-size:34px">US$275 M+</div><p class="small" style="margin:8px 0 0">invierten las marcas en patrocinios de los equipos de Liga MX, según Jump.</p></div>
+      <div><div class="num" style="font-size:34px">$15–40 M</div><p class="small" style="margin:8px 0 0">pesos al año por el patrocinio principal de la playera de un club de Liga MX.</p></div>
+      <div><div class="num" style="font-size:34px">51 %</div><p class="small" style="margin:8px 0 0">de las marcas invirtió en activaciones en eventos deportivos en 2023, el primer lugar entre las estrategias de activación.</p></div>
+    </div>
+    <p class="small" style="margin-top:10px">Fuentes: <a href="https://www.merca20.com/?p=529080" target="_blank" rel="noopener">Merca2.0 con InformaBTL</a> · <a href="https://www.merca20.com/?p=754569" target="_blank" rel="noopener">Merca2.0 con Jump</a> · <a href="https://www.record.com.mx/futbol-liga-mx-noticias/liga-mx-empresas-de-que-sector-predominan-en-los-uniformes-este-apertura" target="_blank" rel="noopener">Récord con El Economista</a> · <a href="https://learn.g2.com/experiential-marketing-statistics?hsLang=en" target="_blank" rel="noopener">G2</a></p>
+  </div></div>
+  <div class="band"><div class="wrap">
+    <h2>Dónde cae Flashback</h2>
+    <p>Lo que tendría que poner una marca por evento para cubrir cada nivel (operación más equipo pagado en 10 eventos), contra lo que hoy se paga en el mercado por algo comparable.</p>
+    <div class="scroll"><table class="stack"><thead><tr><th>Nivel</th><th class="n">Patrocinio que necesita Flashback</th><th class="n">En dólares</th><th>Mercado comparable</th><th>Lectura</th></tr></thead><tbody id="fitRows"></tbody></table></div>
+    <p class="note" style="margin-top:14px">El túnel necesita unos US$7,600 por evento para pagarse solo: menos de lo que cuesta la activación más chica en un estadio (desde US$10 mil por evento o serie). Y a diferencia de un stand, le entrega a la marca miles de fotos con su logo y los contactos de quien escanea. Ese es el argumento de venta.</p>
+  </div></div>
+
+  <div class="band"><div class="wrap">
+    <h2>Por qué crece con el <span class="serif">tamaño</span></h2>
+    <div class="grid g3">
+      <div><h3>Más gente</h3><p class="small" style="margin:0">Un túnel fotografía a miles por hora. Cada persona se lleva una foto con la marca, no una impresión que pasa de largo.</p></div>
+      <div><h3>Más wow, más compartido</h3><p class="small" style="margin:0">Un revelado en muro LED o un efecto especial es lo que la gente sube a redes. La marca viaja en cada foto compartida.</p></div>
+      <div><h3>Marcas más grandes</h3><p class="small" style="margin:0">Un punto Exprés interesa a una marca local. Un túnel inmersivo en el acceso de un estadio es lo que buscan cerveceras, telefonía, bancos y autos.</p></div>
+    </div>
+  </div></div>
+  <div class="band"><div class="wrap">
+    <h2>Qué recibe la marca</h2>
+    <div class="grid g4">
+      <div><h3>Su marca en cada foto</h3><p class="small" style="margin:0">En el marco, el fondo o la piel del túnel.</p></div>
+      <div><h3>El nombre del túnel</h3><p class="small" style="margin:0">"Túnel [marca]" en el acceso, en la señalética y en la pantalla del estadio.</p></div>
+      <div><h3>Contenido en pantallas</h3><p class="small" style="margin:0">Su animación en el muro LED, entre foto y foto.</p></div>
+      <div><h3>Reporte de alcance</h3><p class="small" style="margin:0">Personas fotografiadas, escaneos y fotos compartidas por evento; contactos solo con consentimiento.</p></div>
+    </div>
+  </div></div>
+  <div class="band"><div class="wrap">
+    <h2>Tres formas de hacerlo</h2>
+    <div class="grid g3">
+      <div><h3>1 · La marca paga la experiencia</h3><p class="small" style="margin:0">Cubre el montaje completo y el merch se vende igual. El modelo más simple para arrancar.</p></div>
+      <div><h3>2 · Foto gratis, pagada por la marca</h3><p class="small" style="margin:0">El asistente recibe su foto digital sin costo y con la marca; el merch es opcional. Es el modelo de Fanpics en estadios de EE.UU.</p></div>
+      <div><h3>3 · Dentro del paquete del recinto</h3><p class="small" style="margin:0">El club o el organizador lo suma a lo que ya vende a sus patrocinadores.</p></div>
+    </div>
+    <p class="note" style="margin-top:14px">Por validar: cuánto pagan hoy las marcas por activaciones en accesos de estadio y arena. Con eso se fija el precio y se sabe cuánto queda de utilidad.</p>
+  </div></div>
+</section>
+
+<!-- TRIBUNA -->
+<section class="view" id="v-tribuna">
+  <div class="band"><div class="wrap night">
+    <div class="eyebrow"><span>07</span> Tribuna</div>
+    <h2 style="font-size:clamp(32px,4.4vw,58px)">Una foto de <span class="serif">cada</span> aficionado, en su asiento</h2>
+    <p class="lead" style="color:var(--ink-2)">El modelo de Fanpics y Momento llevado a México: cámaras de foto de alta resolución en lo alto del estadio que, en cada gol, barren la tribuna en segundos y le entregan a cada persona su reacción. No encontramos a nadie haciéndolo aquí. Lo pagan el club, la liga o la marca; para el aficionado es gratis, y el merch de Flashback entra como venta adicional.</p>
+    <div class="grid g4" style="margin-top:18px">
+      <div><div class="num" style="font-size:34px">61 MP</div><p class="small" style="margin:8px 0 0">sensor full frame por punto; la A7R V es la de prueba</p></div>
+      <div><div class="num" style="font-size:34px">~130</div><p class="small" style="margin:8px 0 0">asientos por foto, con cara de 145 a 185 px</p></div>
+      <div><div class="num" style="font-size:34px">10–20</div><p class="small" style="margin:8px 0 0">puntos de cámara según el estadio</p></div>
+      <div><div class="num" style="font-size:34px">~15 s</div><p class="small" style="margin:8px 0 0">para barrer todo el estadio después de un gol</p></div>
+    </div>
+  </div></div>
+
+  <div class="band"><div class="wrap">
+    <h2>La cámara</h2>
+    <p>Lo que define todo es la resolución del sensor: a la misma distancia, más megapíxeles dan una cara más grande o más asientos por foto. Una APS-C de 26 MP no alcanza. La A7R V tiene 61 MP y es justo el sensor que conviene.</p>
+    <div class="grid g3" style="margin-top:14px">
+      <div><span class="chip">Para probar</span><h3 style="margin-top:12px">Sony A7R V</h3><p class="small" style="margin:0">61 MP full frame. La de Monse sirve para la prueba en un estadio y para medir luz y nitidez reales. El SDK de Sony la controla desde una PC.</p></div>
+      <div class="inv"><span class="chip">Para instalar</span><h3 style="margin-top:12px">Sony ILX-LR1</h3><p class="small" style="margin:0">El mismo sensor de 61 MP de la A7R V en una caja de 243 g, sin pantalla ni batería, pensada para operarse a distancia por el SDK. Unos US$2,950. Dispara hasta 3 fotos por segundo, suficiente porque el robot toma una foto por posición.</p></div>
+      <div><span class="chip">Alternativas</span><h3 style="margin-top:12px">Otras de 45 a 61 MP</h3><p class="small" style="margin:0">Cualquier full frame de alta resolución controlable por computadora (Nikon, Canon) funciona. Conviene quedarse en un solo sistema para usar el mismo SDK, los mismos lentes y las mismas refacciones.</p></div>
+    </div>
+    <p class="small" style="margin-top:10px">Fuentes: <a href="https://www.dpreview.com/news/7855515647" target="_blank" rel="noopener">DPReview</a> · <a href="https://www.notebookcheck.net/Sony-launches-barebones-full-frame-Alpha-camera-for-industrial-drones.747115.0.html" target="_blank" rel="noopener">Notebookcheck</a> · <a href="https://www.diyphotography.net/?p=226122" target="_blank" rel="noopener">DIYPhotography</a></p>
+  </div></div>
+
+  <div class="band"><div class="wrap">
+    <h2>Los lentes</h2>
+    <p>El lente se elige por la distancia de la cámara a la tribuna que cubre: 400 mm entre 90 y 120 m, 600 mm entre 130 y 170 m. Así la cara mide de 145 a 185 px y entran unos 100 a 160 asientos por foto.</p>
+    <div class="scroll" style="margin-top:14px"><table class="stack"><thead><tr><th>Lente</th><th>Para qué</th><th class="n">Precio aprox.</th><th>Nota</th></tr></thead><tbody id="lensRows"></tbody></table></div>
+    <p class="small" style="margin-top:10px">Fuentes: <a href="https://www.sportsvideo.org/?p=321576" target="_blank" rel="noopener">SVG</a> · <a href="https://www.slrlounge.com/sony-reveals-200-600mm-f-5-6-6-3-and-600mm-f-4-super-tele-lenses/" target="_blank" rel="noopener">SLR Lounge</a> · <a href="https://www.mpb.com/es-es/categoria/objetivos-de-foto-y-video-segunda-mano/objetivos-mirrorless/objetivos-con-montura-sony-fe" target="_blank" rel="noopener">MPB</a></p>
+  </div></div>
+
+  <div class="band"><div class="wrap">
+    <h2>A qué f se tira: la luz manda, no la profundidad</h2>
+    <p class="lead">A 100 o 150 metros la zona nítida es muy profunda: aun a f/4.5 hay 6 a 10 m de foco, y una foto cubre unas 5 filas (unos 4 m). Todas las caras salen nítidas aunque el lente esté abierto. El límite real es la luz de noche.</p>
+    <div class="grid g2" style="margin-top:14px">
+      <div><h3>Profundidad nítida (61 MP)</h3><div class="scroll"><table class="tight"><thead><tr><th>Toma</th><th class="n">f/4.5</th><th class="n">f/5.6</th><th class="n">f/8</th></tr></thead><tbody><tr><td>400 mm a 90 m</td><td class="n">6.8 m</td><td class="n">8.5 m</td><td class="n">12.2 m</td></tr><tr><td>400 mm a 110 m</td><td class="n">10.2 m</td><td class="n">12.7 m</td><td class="n">18.3 m</td></tr><tr><td>600 mm a 130 m</td><td class="n">6.3 m</td><td class="n">7.9 m</td><td class="n">11.3 m</td></tr><tr><td>600 mm a 150 m</td><td class="n">8.4 m</td><td class="n">10.5 m</td><td class="n">15.0 m</td></tr></tbody></table></div></div>
+      <div><h3>ISO necesario a 1/500 s</h3><div class="scroll"><table class="tight"><thead><tr><th>Luz en la tribuna</th><th class="n">f/2.8</th><th class="n">f/4.5</th><th class="n">f/6.3</th></tr></thead><tbody><tr><td>200 lux</td><td class="n">4,900</td><td class="n">12,700</td><td class="n">24,800</td></tr><tr><td>400 lux</td><td class="n">2,450</td><td class="n">6,300</td><td class="n">12,400</td></tr><tr><td>800 lux</td><td class="n">1,200</td><td class="n">3,200</td><td class="n">6,200</td></tr><tr><td>1,500 lux</td><td class="n">650</td><td class="n">1,700</td><td class="n">3,300</td></tr></tbody></table></div></div>
+    </div>
+    <div class="grid g3" style="margin-top:10px">
+      <div><h3>De día</h3><p class="small" style="margin:0">f/5.6 a f/8, 1/800 s, ISO bajo. Sin problema con cualquier lente.</p></div>
+      <div><h3>De noche</h3><p class="small" style="margin:0">Lente totalmente abierto, 1/400 a 1/500 s, ISO 3,200 a 12,800 según la luz. Aquí es donde un 400 mm f/2.8 se paga solo: dos pasos menos de ISO que un f/4.5.</p></div>
+      <div><h3>La luz de la tribuna no está en ninguna norma</h3><p class="small" style="margin:0">UEFA pide hasta 1,400 lux en la cancha y 1,000 lux verticales hacia las cámaras en su categoría más alta; a la tribuna le llega menos. Hay que medirla en cada estadio.</p></div>
+    </div>
+    <p class="small" style="margin-top:10px">Cálculos de No'j con círculo de confusión de 0.015 mm y fotometría incidente estándar. Referencia de iluminación: <a href="https://documents.uefa.com/r/PxVtjcYr9Ntgwd0wYgq2xw/P1QRtOar3QJL_XQWZllUsg" target="_blank" rel="noopener">UEFA, Artículo 16</a>.</p>
+  </div></div>
+
+  <div class="band"><div class="wrap">
+    <h2>El robot y dónde va</h2>
+    <div class="grid g2">
+      <div><h3>Cabezal robótico</h3><ul class="small" style="color:var(--ink-2)">
+        <li>Pan y tilt con codificadores: vuelve exactamente a la misma posición cada vez. Sin eso no funciona el mapeo por asiento.</li>
+        <li>Rápido: los cabezales de grado broadcast de MRMC (Nikon) giran hasta 180° por segundo y cargan hasta 15 kg.</li>
+        <li>Carcasa contra lluvia y polvo, corriente y red por un solo cable o fibra.</li>
+        <li>Los Medias Rojas instalaron cinco Robotic Pods de MRMC en Fenway Park para foto y video.</li></ul>
+        <p class="small" style="margin:0"><a href="https://en.nikon.ca/c/mrmc" target="_blank" rel="noopener">MRMC</a> · <a href="https://nikonusa.com/press-room/red-sox-hit-a-home-run-with-ni" target="_blank" rel="noopener">Fenway</a></p></div>
+      <div><h3>Ubicación</h3><ul class="small" style="color:var(--ink-2)">
+        <li><span><b>Arriba:</b> anillo alto, orilla del techo o pasarela técnica.</span></li>
+        <li><span><b>Del otro lado:</b> cada cámara ve la tribuna de enfrente, porque la gente mira hacia la cancha.</span></li>
+        <li><span><b>10 a 20° hacia abajo:</b> ve por encima de la fila de adelante sin quedar en picada.</span></li>
+        <li><span><b>Repartidas:</b> cada punto cubre un sector con un poco de traslape, para que ningún asiento quede fuera.</span></li></ul></div>
+    </div>
+  </div></div>
+
+  <div class="band"><div class="wrap">
+    <h2>El mapeo del estadio</h2>
+    <p class="lead">Es lo que permite decir "esta foto es del asiento 14 de la fila F". Se hace una vez por estadio, al instalar.</p>
+    <ol class="next">
+      <li>Conseguir el plano de asientos del boletaje: sección, fila y número de cada lugar.</li>
+      <li>Programar el recorrido de cada cámara: una lista de posiciones (pan, tilt, foco) que cubre toda su zona con traslape.</li>
+      <li>Fotografiar cada posición con el estadio vacío y con buena luz.</li>
+      <li>Marcar los asientos: un programa detecta los respaldos y las filas, y una persona corrige y asigna los números. Cada asiento queda como un recuadro dentro de una foto de referencia.</li>
+      <li>Validar: gente sentada en asientos conocidos y revisar que el sistema los encuentre.</li>
+      <li>En cada partido, el robot repite las mismas posiciones; el sistema alinea cada foto nueva con su referencia y recorta cada asiento automáticamente.</li>
+      <li>El aficionado escribe su asiento o escanea su boleto y recibe sus recortes. Quien no quiera aparecer puede sacar su asiento de la búsqueda.</li>
+    </ol>
+    <p class="note" style="margin-top:14px">El mapeo es trabajo de instalación, no de cada partido. Es parte de lo que se cobra al instalar y una barrera para la competencia: el que ya mapeó un estadio tiene ventaja.</p>
+  </div></div>
+
+  <div class="band"><div class="wrap">
+    <h2>Cómo recibe el aficionado su foto</h2>
+    <p class="lead">Lo ideal es que la persona no tenga que escribir nada y que la foto le llegue cuando todavía siente el gol. Hay varias puertas de entrada; conviene combinar dos o tres.</p>
+    <div class="scroll" style="margin-top:14px"><table class="stack"><thead><tr><th>Puerta de entrada</th><th>Cómo funciona</th><th>Fricción</th><th>Qué hace falta</th></tr></thead><tbody>
+      <tr><td data-l="Puerta"><b>QR en el asiento</b></td><td data-l="Cómo">Una calcomanía en el respaldo de enfrente o en el portavasos. El QR ya trae la sección, fila y asiento: escaneas y te llegan tus fotos.</td><td data-l="Fricción">La más baja</td><td data-l="Qué hace falta">Instalar y mantener miles de calcomanías; se puede empezar por la tribuna principal.</td></tr>
+      <tr><td data-l="Puerta"><b>QR en pantalla gigante y tableros</b></td><td data-l="Cómo">"La foto del gol ya está lista": el QR abre WhatsApp con un mensaje ya escrito; el bot pregunta tu asiento o le mandas foto de tu boleto.</td><td data-l="Fricción">Baja</td><td data-l="Qué hace falta">Tiempo en pantalla, que es justo lo que la marca patrocina.</td></tr>
+      <tr><td data-l="Puerta"><b>Boleto digital</b></td><td data-l="Cómo">La boletera ya sabe quién está en cada asiento: manda una notificación o correo con tus fotos.</td><td data-l="Fricción">Ninguna</td><td data-l="Qué hace falta">Acuerdo e integración con la boletera o la app del club. Es la más difícil de negociar y la mejor a largo plazo.</td></tr>
+      <tr><td data-l="Puerta"><b>Abonados</b></td><td data-l="Cómo">Quien tiene abono se sienta en el mismo lugar toda la temporada: se registra una vez y recibe sus fotos solo, cada partido.</td><td data-l="Fricción">Una sola vez</td><td data-l="Qué hace falta">Base de abonados del club. Es el público más fiel y el que más compra.</td></tr>
+      <tr><td data-l="Puerta"><b>Buscar en la web</b></td><td data-l="Cómo">Eliges el partido, escribes tu asiento y ves tus fotos. Es lo que usan Fanpics y Momento.</td><td data-l="Fricción">Media</td><td data-l="Qué hace falta">Nada extra; es la base que respalda a todas las demás.</td></tr>
+      <tr><td data-l="Puerta"><b>Búsqueda por selfie (plan B)</b></td><td data-l="Cómo">Para quien se cambió de lugar o está en zona general: subes una selfie y el sistema te busca.</td><td data-l="Fricción">Media</td><td data-l="Qué hace falta">Consentimiento expreso y por escrito; ver plan B abajo.</td></tr>
+    </tbody></table></div>
+    <h3 style="margin-top:22px">En qué momento</h3>
+    <div class="grid g4">
+      <div><span class="chip">Al minuto</span><p class="small" style="margin:10px 0 0">Las fotos del gol quedan listas en 30 a 60 s. El QR sale en pantalla en la siguiente pausa, sin estorbar el juego.</p></div>
+      <div><span class="chip">Medio tiempo</span><p class="small" style="margin:10px 0 0">El llamado principal, con la marca: "Tus fotos del primer tiempo, cortesía de…".</p></div>
+      <div><span class="chip">Al final</span><p class="small" style="margin:10px 0 0">Quien ya dio su número recibe el resumen de su partido: todas sus reacciones en un solo mensaje.</p></div>
+      <div><span class="chip">Al día siguiente</span><p class="small" style="margin:10px 0 0">La oferta de merch: foto impresa, cuadro o figura 3D del momento.</p></div>
+    </div>
+    <p class="note" style="margin-top:16px">Propuesta: WhatsApp como canal principal, porque en México todos lo usan y deja el número del aficionado (el dato que más vale para la marca). Entradas: QR en pantalla para todos, QR en el asiento en la tribuna principal y registro de abonados. La web queda como respaldo. El primer mensaje del bot lleva el aviso de privacidad y la opción de no aparecer.</p>
+  </div></div>
+
+  <div class="band"><div class="wrap">
+    <h2>El flujo completo, del gol al celular</h2>
+    <p>Todo es automático salvo el primer paso: una persona dispara cuando pasa algo grande, como en Fanpics.</p>
+    <div class="pipe p4" style="margin-top:16px">
+      <div><div class="t">0 s</div><h3>Gol</h3><p class="small" style="margin:0">El operador presiona el botón. Se puede sumar un disparo automático por señal del marcador.</p></div>
+      <div><div class="t">0–15 s</div><h3>Barrido</h3><p class="small" style="margin:0">Cada robot recorre sus ~35 posiciones y la cámara dispara en cada una.</p></div>
+      <div><div class="t">15–30 s</div><h3>Recorte</h3><p class="small" style="margin:0">Un servidor en el estadio alinea cada foto con su referencia y recorta cada asiento, con el marco de la marca y el partido.</p></div>
+      <div><div class="t">30–60 s</div><h3>En la nube</h3><p class="small" style="margin:0">Las fotos suben y quedan listas para buscarse por asiento.</p></div>
+      <div><div class="t">Pausa</div><h3>Pantalla</h3><p class="small" style="margin:0">"La foto del gol ya está lista", con QR y la marca. En la tribuna principal, también el QR del asiento.</p></div>
+      <div><div class="t">Escaneo</div><h3>WhatsApp</h3><p class="small" style="margin:0">Se abre con un mensaje ya escrito que lleva el partido. El bot muestra el aviso de privacidad y pide el asiento o la foto del boleto.</p></div>
+      <div><div class="t">Entrega</div><h3>Su foto</h3><p class="small" style="margin:0">Recibe su reacción y un enlace a todas sus fotos del partido. Puede pedir recibirlas solo en los siguientes partidos.</p></div>
+      <div><div class="t">Después</div><h3>Merch</h3><p class="small" style="margin:0">Al final, su resumen; al día siguiente, la oferta de foto impresa o figura 3D, con entrega en tienda del estadio o a domicilio.</p></div>
+    </div>
+    <p class="small" style="margin-top:10px">Tiempos de diseño; se miden en la prueba. Cada contacto que entra por WhatsApp queda en la base que se acuerde en el contrato (club, marca o ambos).</p>
+  </div></div>
+
+  <div class="band"><div class="wrap">
+    <h2>Plan B: reconocimiento facial</h2>
+    <p class="lead">Buscar a la persona por su cara en vez de por su asiento. Es la opción más impresionante y sirve donde el asiento no ayuda: zonas generales, barras, gente que se cambia de lugar, accesos y explanadas. Va como plan B por la ley de datos personales.</p>
+    <div class="grid g2" style="margin-top:14px">
+      <div><h3>Cómo funcionaría</h3><ul class="small" style="color:var(--ink-2)">
+        <li>El aficionado se toma una selfie en WhatsApp o en la web.</li>
+        <li>El sistema compara esa cara solo contra las fotos de ese partido y le entrega las suyas.</li>
+        <li>Con servicios ya hechos (Amazon Rekognition y similares) no hay que desarrollar el reconocimiento desde cero.</li>
+        <li>Lo usan las plataformas de fotos de carreras y eventos masivos.</li></ul></div>
+      <div><h3>Por qué es plan B</h3><ul class="small" style="color:var(--ink-2)">
+        <li>La ley que aplica es la <b>Ley Federal de Protección de Datos Personales en Posesión de los Particulares</b> (LFPDPPP). La versión nueva está vigente desde el 21 de marzo de 2025.</li>
+        <li>La cara procesada para identificar a alguien es un dato biométrico, que se trata como dato <b>sensible</b>.</li>
+        <li>Para datos sensibles la ley pide consentimiento <b>expreso y por escrito</b>, con firma o un mecanismo de autenticación; no basta con que la persona no se oponga.</li>
+        <li>La autoridad ya no es el INAI: sus funciones pasaron a la Secretaría Anticorrupción y Buen Gobierno.</li></ul></div>
+    </div>
+    <div class="grid g3" style="margin-top:10px">
+      <div><h3>Cómo hacerlo bien</h3><p class="small" style="margin:0">Solo para quien lo pide: activa la búsqueda, acepta un aviso específico y confirma (por ejemplo, con un código en WhatsApp). Nunca escanear a todo el estadio por default.</p></div>
+      <div><h3>Borrar rápido</h3><p class="small" style="margin:0">La selfie y la huella facial se borran al terminar la búsqueda; no se guarda una base de caras.</p></div>
+      <div><h3>Revisión legal antes</h3><p class="small" style="margin:0">Aviso de privacidad y contrato con el club revisados por un abogado de datos personales antes del primer piloto con esta opción.</p></div>
+    </div>
+    <p class="note" style="margin-top:14px">Por eso el plan A es por asiento: no procesa caras para identificar a nadie y basta con un aviso de privacidad y la opción de no aparecer. El reconocimiento facial se suma después, como opción, cuando el producto ya esté probado y revisado en lo legal.</p>
+    <p class="small" style="margin-top:10px">Fuentes: <a href="https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPDPPP.pdf" target="_blank" rel="noopener">texto de la ley (Cámara de Diputados)</a> · <a href="https://www.ordenjuridico.gob.mx/Documentos/Federal/html/wo125102.html" target="_blank" rel="noopener">Orden Jurídico Nacional</a> · <a href="https://kpmg.com/mx/es/tendencias/2025/04/flash-nueva-ley-federal-de-proteccion-de-datos-personales-en-posesion-de-los-particulares.html" target="_blank" rel="noopener">KPMG</a> · <a href="https://usercentrics.com/es/knowledge-hub/lfpdppp-mexico/" target="_blank" rel="noopener">Usercentrics</a></p>
+  </div></div>
+
+  <div class="band"><div class="wrap">
+    <h2>Estadios de México: cuánto equipo</h2>
+    <p>Estimación con 61 MP, unos 130 asientos por foto y 35 fotos por cámara por barrido (unos 15 s). La inversión incluye cuerpo, lente f/4.5 o f/6.3, cabezal robótico y carcasa por punto (US$12 mil a 17 mil), más red, servidor, instalación y mapeo. Las distancias se miden en sitio.</p>
+    <div class="scroll" style="margin-top:14px"><table class="stack"><thead><tr><th>Recinto</th><th class="n">Aforo</th><th class="n">Distancia a la tribuna</th><th>Lentes</th><th class="n">Fotos por barrido</th><th class="n">Puntos de cámara</th><th class="n">Inversión estimada</th></tr></thead><tbody id="stadRows"></tbody></table></div>
+    <p class="small" style="margin-top:10px">Aforos: <a href="https://www.telediario.mx/comunidad/estadio-banorte-cuantas-personas-caben" target="_blank" rel="noopener">Banorte</a> · <a href="https://www.posta.com.mx/coahuila/mundial-2026-que-tan-grande-es-el-estadio-monterrey-comparado-con-los-estadios-de-coahuila/vl2214279" target="_blank" rel="noopener">BBVA</a> · <a href="https://futdados.com/mx/estadios-de-mexico/" target="_blank" rel="noopener">Akron y Olímpico Universitario</a> · <a href="https://ticketing.formula1.com/tickets/en/mexico/general-admission-f1-ciudad-de-mexico-waitlist" target="_blank" rel="noopener">GNP Seguros en F1</a>. Con lentes f/2.8 para partidos de noche, sumar unos US$9 mil a 12 mil por punto.</p>
+    <p class="note" style="margin-top:12px">Para empezar no hace falta cubrir todo: un piloto con 4 a 6 puntos sobre la tribuna principal ya demuestra el producto ante el club con una fracción de la inversión.</p>
+  </div></div>
+
+  <div class="band"><div class="wrap">
+    <h2>NFL y Fórmula 1</h2>
+    <div class="grid g2">
+      <div><h3>NFL en el Estadio Banorte</h3><p class="small" style="color:var(--ink-2)">Mismo montaje que un partido de Liga MX. Cada anotación es un disparo. Como es una fecha al año, conviene instalado de forma permanente y compartido con la temporada de futbol, o venderlo como paquete a la NFL o a su patrocinador.</p></div>
+      <div><h3>Fórmula 1 en el Autódromo</h3><p class="small" style="color:var(--ink-2)">La pista cruza el Estadio GNP Seguros, donde en fin de semana de carrera unos 40 mil aficionados llenan las gradas alrededor del final de la vuelta, y ahí mismo es el podio.</p>
+        <ul class="small" style="color:var(--ink-2)"><li>Cámaras del otro lado de la pista, viendo a las gradas del estadio.</li><li>Disparos en la arrancada, en cada rebase dentro del estadio, en la última vuelta y en el podio.</li><li>Tres días (viernes a domingo): el mismo montaje capta todo el fin de semana.</li><li>Las otras gradas del circuito, con puntos aparte o con el túnel Flashback en los accesos.</li></ul></div>
+    </div>
+  </div></div>
+
+  <div class="band"><div class="wrap">
+    <h2>El modelo de <span class="serif">Fanpics</span></h2>
+    <div class="grid g4">
+      <div><h3>Gratis para el aficionado</h3><p class="small" style="margin:0">Nadie paga por ver o descargar su foto. Así se maximiza cuánta gente la pide y la comparte.</p></div>
+      <div><h3>Paga el recinto o la marca</h3><p class="small" style="margin:0">El club lo usa como publicidad, para conocer a sus asistentes y como inventario para sus patrocinadores.</p></div>
+      <div><h3>El club decide qué vende</h3><p class="small" style="margin:0">Sporting KC vende impresiones en el estadio; los Ravens ponen la foto en boletos de recuerdo y portadas.</p></div>
+      <div><h3>Operación mínima</h3><p class="small" style="margin:0">Una persona por partido dispara en cada jugada grande; todo lo demás es automático.</p></div>
+    </div>
+    <p class="small" style="margin-top:12px">Flashback suma lo que ellos no tienen: el merch impreso y en 3D del momento. Fuentes en la pestaña Equipo y flujo.</p>
+  </div></div>
+
+  <div class="band"><div class="wrap">
+    <h2>Cuánto vale para una marca</h2>
+    <p class="lead">No hay un proveedor en México con el cual comparar, así que el valor se estima por tres caminos. Los tres llegan a una cifra parecida: <b>$3 a 6 millones de pesos al año por estadio</b>.</p>
+    <div class="grid g3" style="margin-top:14px">
+      <div><span class="chip">1 · Lo que ya se paga</span><h3 style="margin-top:12px">$2 a 8 M</h3><p class="small" style="margin:0">El patrocinio principal de la playera en Liga MX deja de 15 a 40 M al año. Esto es un activo secundario: vale de 10 a 25% de eso.</p></div>
+      <div><span class="chip">2 · Alcance</span><h3 style="margin-top:12px">$1.5 a 3 M</h3><p class="small" style="margin:0">20 partidos × 30 mil asistentes × 25% que pide su foto = 150 mil fotos. Si cada una la ven unas 200 personas al compartirse, son ~30 M de impresiones con la marca.</p></div>
+      <div class="inv"><span class="chip">3 · Datos</span><h3 style="margin-top:12px">$2 a 5 M</h3><p class="small" style="margin:0">Unos 100 mil contactos al año (WhatsApp, correo y asiento) a lo que cuesta conseguir uno por publicidad: $20 a 50. Es lo que más le importa a un banco.</p></div>
+    </div>
+    <p class="note" style="margin-top:14px">La variable que más mueve todo es cuánta gente pide su foto. Si en vez de 25% es 10%, el valor por alcance y datos baja a menos de la mitad. Eso solo lo confirma un piloto.</p>
+    <p class="small" style="margin-top:10px">Fuentes: <a href="https://www.record.com.mx/futbol-liga-mx-noticias/liga-mx-empresas-de-que-sector-predominan-en-los-uniformes-este-apertura" target="_blank" rel="noopener">Récord con datos de El Economista</a> · <a href="https://www.merca20.com/?p=759548" target="_blank" rel="noopener">Merca2.0</a> · <a href="https://amp.milenio.com/negocios/patrocinios-deportivos-impulsan-estrategia-comercial-bancos" target="_blank" rel="noopener">Milenio: bancos y deporte</a></p>
+  </div></div>
+
+  <div class="band"><div class="wrap">
+    <h2>Cómo venderlo</h2>
+    <ol class="next">
+      <li><span><b>Prueba con la A7R V.</b> Fotos reales de una tribuna de noche. Sin eso no avanza ninguna junta.</span></li>
+      <li><span><b>Empezar por el banco que ya tiene su nombre en el estadio.</b> Banorte tiene derechos de nombre, publicidad y señalización en el Estadio Banorte; BBVA, en el Estadio BBVA. Se les ofrece una forma nueva de aprovechar algo que ya pagaron: "la foto de tu gol, cortesía de…".</span></li>
+      <li><span><b>Entrar con el club, no saltárselo.</b> Al área comercial se le presenta como un activo nuevo que puede venderle a sus patrocinadores; Flashback lo instala y lo opera.</span></li>
+      <li><span><b>Piloto pagado por la marca:</b> 3 a 5 partidos, unos $300 mil a 500 mil en total, midiendo fotos entregadas, veces compartidas y contactos.</span></li>
+      <li><span><b>Contrato de temporada</b> con esos números, y el merch de Flashback como venta adicional.</span></li>
+    </ol>
+    <div class="grid g3" style="margin-top:16px">
+      <div><h3>La marca paga todo</h3><p class="small" style="margin:0">El esquema más simple: patrocinio de temporada.</p></div>
+      <div><h3>El club lo revende</h3><p class="small" style="margin:0">El club compra el servicio y lo vende a su patrocinador. Flashback cobra una cuota fija más un porcentaje.</p></div>
+      <div><h3>Por evento</h3><p class="small" style="margin:0">Para NFL, F1, conciertos y finales.</p></div>
+    </div>
+    <p class="small" style="margin-top:10px">Fuente: <a href="https://www.espn.com/soccer/story/_/id/44253209/estadio-azteca-banorte-new-name-world-cup-2026-remodel" target="_blank" rel="noopener">ESPN sobre el acuerdo Banorte–Ollamani</a></p>
+  </div></div>
+
+  <div class="band"><div class="wrap">
+    <h2>Precios por esquema (estimación)</h2>
+    <p>Con este equipo la inversión es mayor que la estimada al principio, así que los precios suben. Recuperando el equipo en tres años y con unos 20 partidos en casa por año:</p>
+    <div class="scroll" style="margin-top:14px"><table class="stack"><thead><tr><th>Esquema</th><th class="n">Precio estimado</th><th>Para quién</th></tr></thead><tbody>
+      <tr><td data-l="Esquema"><b>Piloto en tribuna principal</b></td><td data-l="Precio" class="n">$60 mil a 100 mil por partido</td><td data-l="Para quién">Club o marca que quiere probarlo, 3 a 5 partidos</td></tr>
+      <tr><td data-l="Esquema"><b>Temporada, estadio mediano</b></td><td data-l="Precio" class="n">$2.5 a 4 M al año</td><td data-l="Para quién">BBVA, Akron y similares</td></tr>
+      <tr><td data-l="Esquema"><b>Temporada, estadio grande</b></td><td data-l="Precio" class="n">$3.5 a 6 M al año</td><td data-l="Para quién">Banorte, Olímpico Universitario</td></tr>
+      <tr><td data-l="Esquema"><b>Evento grande</b></td><td data-l="Precio" class="n">$300 mil a 800 mil</td><td data-l="Para quién">NFL, F1 (fin de semana), conciertos en estadio</td></tr>
+    </tbody></table></div>
+    <p class="small" style="margin-top:10px">Estimaciones de No'j: ni Fanpics ni Momento publican sus precios. Se ajustan con cotizaciones reales del equipo y con la primera plática con un club.</p>
+  </div></div>
+
+  <div class="band"><div class="wrap">
+    <h2>Prueba con la A7R V</h2>
+    <ol class="next">
+      <li>Conseguir acceso a la parte alta de un estadio en un partido de noche.</li>
+      <li>Medir con luxómetro la luz que llega a la tribuna de enfrente.</li>
+      <li>Disparar con 200–600 o 400 mm a 1/500 s y probar ISO 3,200, 6,400 y 12,800.</li>
+      <li>Recortar caras y revisar cuántos píxeles miden y si se ven bien en celular e impresas chicas.</li>
+      <li>Con eso se decide el lente definitivo (f/2.8 o f/4.5) y cuántos puntos hacen falta.</li>
+    </ol>
+  </div></div>
+</section>
+
+<!-- EVENTOS -->
+<section class="view" id="v-eventos">
+  <div class="band"><div class="wrap">
+    <div class="eyebrow"><span>06</span> Qué eventos</div>
+    <h2>Qué eventos <span class="serif">sí</span>, cuáles con condición y cuáles no</h2>
+    <p class="lead">Lo decidimos con tres preguntas. Un evento entra en "sí" cuando cumple las tres; "con condición" cuando le falta una y alguien la cubre; "no" cuando no hay forma de cubrirla.</p>
+    <div class="grid g3" style="margin-top:16px">
+      <div><div class="num" style="font-size:30px">1</div><h3>¿Llega suficiente gente?</h3><p class="small" style="margin:0">Más de los asistentes mínimos del nivel que montaríamos (pestaña Números), o un patrocinador que cubra la experiencia.</p></div>
+      <div><div class="num" style="font-size:30px">2</div><h3>¿Se repite?</h3><p class="small" style="margin:0">Temporadas o varias fechas en el mismo lugar: se monta una vez y el equipo se paga más rápido.</p></div>
+      <div><div class="num" style="font-size:30px">3</div><h3>¿Quieren el recuerdo?</h3><p class="small" style="margin:0">Público que llega con emoción y tiempo, y sin restricciones de marca para vender merch.</p></div>
+    </div>
+  </div></div>
+  <div class="band"><div class="wrap">
+    <div class="grid g3 ev" id="evCols"></div>
+  </div></div>
+</section>
+
+<!-- POR RESOLVER -->
+<section class="view" id="v-resolver">
+  <div class="band"><div class="wrap">
+    <div class="eyebrow"><span>07</span> Por resolver</div>
+    <h2>Lo que necesitamos resolver juntos para <span class="serif">arrancar</span></h2>
+    <div class="qgrid" id="qgrid"></div>
+  </div></div>
+</section>
+
+<!-- PLAN -->
+<section class="view" id="v-plan">
+  <div class="band"><div class="wrap">
+    <div class="eyebrow"><span>08</span> Plan</div>
+    <h2>Validar barato antes de comprar equipo <span class="serif">grande</span></h2>
+    <div class="grid g4" id="phases"></div>
+    <p class="small" style="margin-top:12px">Cada fase pasa a la siguiente solo si se cumple su meta.</p>
+  </div></div>
+  <div class="band"><div class="wrap">
+    <h2>Siguientes pasos</h2>
+    <ol class="next">
+      <li>Elegir 2 o 3 eventos para validar en diciembre y enero.</li>
+      <li>Definir juntos el código por toma, el mensaje de WhatsApp y el consentimiento.</li>
+      <li>Acordar el formato del repositorio y los tiempos de entrega de fotos.</li>
+      <li>Cotizar con proveedores el espejo mágico y la renta del muro LED.</li>
+      <li>Revisar los acuerdos con recintos y el primer evento masivo.</li>
+    </ol>
+  </div></div>
+</section>
+
+<section class="view" id="v-izta">
+  <div class="band"><div class="wrap night">
+    <div class="eyebrow"><span>09</span> Más adelante</div>
+    <p class="small" style="color:#6FBDAA;margin-bottom:6px">Proyecto futuro · concepto inicial</p>
+    <h2 style="font-size:clamp(32px,4.4vw,56px)">Ascenso: una noche en la Mujer Dormida</h2>
+    <p class="lead">Una experiencia inmersiva que no se contempla: se sube. El público hace el ascenso al Iztaccíhuatl sala por sala, de La Joya a la cumbre, camina sobre el glaciar y al final descubre que ese glaciar está por desaparecer. Como el Van Gogh inmersivo, pero en lugar de entrar a una pintura, se hace un viaje.</p>
+    <div class="profile" id="perfil" role="img" aria-label="Perfil de la ruta: La Joya 3,950 m, Los Portillos, Refugio Grupo de los Cien 4,706 m, Tumbaburros, Glaciar de la Panza, Cumbre El Pecho 5,230 m"></div>
+    <p class="small">Perfil aproximado de la ruta de Los Portillos. Cada punto es una sala.</p>
+  </div></div>
+
+  <div class="band"><div class="wrap">
+    <h2>El recorrido: siete salas, la ruta real</h2>
+    <p>Unos 60 a 75 minutos. Al entrar cada persona recibe una lámpara de cabeza con luz UV: con ella descubre fauna, huellas y textos escondidos en cada sala.</p>
+    <div class="salas" id="salas"></div>
+  </div></div>
+
+  <div class="band"><div class="wrap">
+    <h2>Lo que se lleva la gente: el glaciar que caminaron se va</h2>
+    <div class="datos">
+      <div><div class="num">2018</div><p class="small" style="color:var(--ink);margin:6px 0 0">El glaciar Ayoloco, en la zona de la panza del Izta, desapareció. La UNAM colocó una placa: "A las generaciones futuras: aquí existió el glaciar Ayoloco".</p></div>
+      <div><div class="num">8 de 11</div><p class="small" style="color:var(--ink);margin:6px 0 0">Masas de hielo del Izta extintas. Quedan el sistema de la panza, el del pecho y uno pequeño, el suroriental.</p></div>
+      <div><div class="num">11.6 km²</div><p class="small" style="color:var(--ink);margin:6px 0 0">Glaciares de México en 1958. Hoy suman menos de un kilómetro cuadrado.</p></div>
+      <div><div class="num">5 años</div><p class="small" style="color:var(--ink);margin:6px 0 0">Plazo que estima la UNAM para que desaparezca el hielo glaciar de la Mujer Dormida, y quizá todo el de México.</p></div>
+    </div>
+    <div class="grid g2" style="margin-top:16px">
+      <div><h3>Pico de Orizaba: el último</h3><p>El glaciar Jamapa no está declarado extinto, pero su lengua ya desapareció por completo y está en estado crítico. Alimenta las cuencas que dan agua a ciudades de Veracruz y Puebla. Es el cierre perfecto: "el siguiente es el último".</p></div>
+      <div><h3>Fauna que solo existe aquí</h3><p>Teporingo o zacatuche (el conejo más pequeño de México, en peligro), gorrión serrano (en peligro), víbora de cascabel transvolcánica, salamandras y ajolotes de montaña, halcón cola roja, búho cornudo, coyote y lagartijas de alta montaña.</p></div>
+    </div>
+    <p class="small" style="margin-top:12px">Fuentes: <a href="https://www.gaceta.unam.mx/coloca-la-unam-placa-en-memoria-del-ayoloco/">Gaceta UNAM</a>, <a href="https://rebelion.org/ayoloco-el-corazon-del-agua-que-dejo-de-latir-en-mexico/">UNAM vía Rebelión</a>, <a href="https://www.excelsior.com.mx/nacional/glaciares-origen-agua-dulce-pais-cerca-desaparecer/1706424">Excélsior</a>, <a href="https://www.c3.unam.mx/pdf/noticias/Noticia338.pdf">C3 UNAM 2026</a>, <a href="https://www.uv.mx/prensa/tag/jamapa/">Universidad Veracruzana</a>, <a href="https://www.eluniversal.com.mx/estados/graban-aullidos-en-inmediaciones-del-volcan-popocatepetl/">CONANP vía El Universal</a>.</p>
+  </div></div>
+
+  <div class="band"><div class="wrap">
+    <h2>Merch 3D y activaciones: la experiencia también vende</h2>
+    <div class="grid g3">
+      <div><h3>Piezas en PHA</h3><ul>
+        <li>Maqueta topográfica del Izta en capas: el hielo de 1958 contra el de hoy.</li>
+        <li>Réplica a escala de la placa del Ayoloco.</li>
+        <li>Medalla de cumbre con tu nombre, fecha y 5,230 m.</li>
+        <li>Figuras de teporingo, gorrión serrano y víbora.</li>
+        <li>Llavero con la silueta de la Mujer Dormida.</li></ul></div>
+      <div><h3>Dentro del recorrido</h3><ul>
+        <li>Foto en la cumbre al amanecer, con revelado y QR como en Flashback.</li>
+        <li>Escaneo 3D con equipo de montaña: tu figura en la cumbre.</li>
+        <li>Tu nombre se suma a un muro de compromisos que se proyecta al final.</li></ul></div>
+      <div><h3>Sostenibilidad y alianzas</h3><ul>
+        <li>El PHA es bioplástico: coherente con el mensaje.</li>
+        <li>Un porcentaje de cada pieza para conservación del Izta-Popo.</li>
+        <li>Aliados posibles: Instituto de Geofísica de la UNAM, CONANP, guías y clubes de montaña.</li>
+        <li>Activaciones previas: domo itinerante en universidades y plazas.</li></ul></div>
+    </div>
+  </div></div>
+
+  <div class="band"><div class="wrap">
+    <h2>Referentes</h2>
+    <div class="grid g3" id="izRefs"></div>
+  </div></div>
+
+  <div class="band"><div class="wrap">
+    <h3>Siguientes pasos (cuando toque)</h3>
+    <ol style="padding-left:20px;margin:0">
+      <li>Guion del recorrido y duración por sala.</li>
+      <li>Plática con el Instituto de Geofísica de la UNAM y la CONANP para datos y aval.</li>
+      <li>Grabaciones de campo en el Izta: drone, 360°, sonido del viento y del deshielo.</li>
+      <li>Buscar sede y modelo: temporada fija o itinerante.</li>
+      <li>Presupuesto por sala con la misma lógica de niveles que Flashback.</li>
+    </ol>
+  </div></div>
+</section>
+</main>
+<div class="wrap pager" id="pager"></div>
+<script>
+{
+const $=id=>document.getElementById(id);
+const mx=n=>(n<0?'−':'')+'$'+Math.round(Math.abs(n)).toLocaleString('es-MX');
+const nf=n=>Math.round(n).toLocaleString('es-MX');
+
+const flow=[['No\'j','Experiencia','Montaje y momento wow en el acceso.'],['No\'j','Foto','Captura automática al paso.'],['No\'j','Repositorio','Fotos listas en la nube con su código.'],['Flashback · 3Dream','QR','Revelado con código único por toma.'],['Flashback · 3Dream','WhatsApp','Fili guía al asistente.'],['Flashback · 3Dream','Merch 3D','Personalización, pago, impresión y envío.']];
+$('flow').innerHTML=flow.map((f,i)=>`<div class="${i<3?'n':''}"><div class="who" style="color:${i<3?'var(--accent)':'var(--three)'}">${f[0]}</div><div class="k">${i+1}</div><h3>${f[1]}</h3><p class="small" style="margin:0">${f[2]}</p></div>`).join('');
+
+const toc=[['experiencia','La experiencia','Cómo hacer que la gente voltee a la lente sin detenerse, y dónde va la cámara.'],['equipo','Equipo y flujo','Qué cámaras, cómo se disparan solas y cómo llega la foto a la pantalla con su QR.'],['ideas','Ideas','Seis niveles, dos módulos, efectos especiales y escaneo 3D, con ejemplos y proveedores.'],['numeros','Números','Lo que vende la experiencia contra lo que cuesta, la cuota del recinto y cuándo comprar o rentar.'],['patrocinio','Patrocinio','Lo que hace grande a Flashback: cuánto tendría que poner una marca y qué recibe.'],['tribuna','Tribuna','Una foto de cada aficionado en su asiento: cámaras, lentes, mapeo y estadios de México.'],['eventos','Qué eventos','Cuáles sí, cuáles con condición y cuáles no, y por qué.'],['resolver','Por resolver','Once temas que necesitamos aterrizar juntos para arrancar.'],['plan','Plan','Fases con metas y los siguientes pasos.']];
+$('toc').innerHTML=toc.map(t=>`<div><h3><a href="#${t[0]}" style="color:var(--ink);text-decoration:none">${t[1]} →</a></h3><p class="small" style="margin:0">${t[2]}</p></div>`).join('');
+
+const tl=[['0.0 s','Entra','Luz tenue y música del evento.'],['1.5 s','El barrido','Una ola de luz corre por paredes y techo hacia el fondo.'],['2.5 s','Pisa la marca','Destello en la lente, sonido desde ahí y su cara en pantalla.'],['2.8 s','Ráfaga','5 a 10 fotos; el sistema elige la que mira a cámara.'],['4.0 s','Se ve y escanea','Su foto en grande con un QR único de esa toma.']];
+$('tl').innerHTML=tl.map((t,i)=>`<div><div class="t">${t[0]}</div><div class="dot${i===2?' on':''}"></div><h3>${t[1]}</h3><p class="small" style="margin:0">${t[2]}</p></div>`).join('');
+
+const rules=[['Donde ya miran','Al fondo del paso, de frente. La salida es por los lados.'],['Altura','Lente a 1.70–1.80 m, inclinada 5–10° hacia abajo.'],['Señal pegada a la lente','Pantalla, ojos LED o aro de luz a menos de 30 cm.'],['Disparo','Ráfaga 0.3 s después de la señal, a 1/500 s o más rápido.'],['Luz','LED continua de frente. Sin flash en el paso.']];
+$('rules').innerHTML=rules.map(r=>`<div><b>${r[0]}</b><span class="mute">${r[1]}</span></div>`).join('');
+
+/* Niveles: datos del plan de costos */
+const NETO=218*(0.5-0.15);
+const LV=[
+ {n:'0 · Exprés',inv:'$10–20k',d:'Arco de tela y aro de luz. Para validar.',asis:3000,h:6,cap:300,sc:.35,costo:8549.75,mn:9800,mxi:20000,renta:4000,conv:4,hgt:22,st:'card'},
+ {n:'1 · Espejo',inv:'$32–61k',d:'Te ves en pantalla; cuenta regresiva.',asis:8000,h:6,cap:400,sc:.35,costo:12608.75,mn:32000,mxi:61000,renta:7200,conv:5,hgt:32,st:'card'},
+ {n:'2 · Espejo mágico',inv:'$80–154k',d:'Vidrio tipo teleprompter con la lente detrás.',asis:15000,h:4,cap:1200,sc:.35,costo:21202.5,mn:80000,mxi:154000,renta:12050,conv:7,hgt:44,st:'tint'},
+ {n:'3 · Túnel reactivo',inv:'$0.5–0.8 M',d:'Barrido de luz, destello, sonido y aire.',asis:40000,h:3,cap:5000,sc:.35,costo:74731.25,mn:502000,mxi:817000,renta:50850,conv:10,hgt:58,st:'night'},
+ {n:'4 · Revelado',inv:'$0.8–1.4 M',d:'Túnel con muro LED y QR por toma.',asis:45000,h:3,cap:5000,sc:.5,costo:100196.25,mn:772000,mxi:1367000,renta:73350,conv:12,hgt:76,st:'night'},
+ {n:'5 · Inmersivo',inv:'$1.2–2.7 M',d:'Túnel forrado de LED, personaje e IA.',asis:60000,h:3,cap:6000,sc:.55,costo:208436.25,mn:1232000,mxi:2667000,renta:218750,conv:7,hgt:100,st:'acc'}];
+LV.forEach(l=>{l.fot=Math.min(l.asis*.5,l.h*l.cap);l.ped=l.fot*l.sc*.2;l.ing=l.ped*NETO;l.util=l.ing-l.costo;l.avg=(l.mn+l.mxi)/2;
+  l.porAsis=.5*l.sc*.2*NETO;l.ingMax=l.h*l.cap*l.sc*.2*NETO;
+  l.minAsis=l.ingMax<l.costo?null:Math.ceil(l.costo/l.porAsis/100)*100;
+  l.patro=Math.max(0,l.avg/10-l.util);l.rec=l.util<=0?null:Math.ceil(l.avg/l.util);});
+
+const sty={card:'background:var(--card);color:var(--ink)',tint:'background:var(--tint);color:var(--ink);border-color:transparent',night:'background:#151515;color:#F4F2ED;border-color:#151515',acc:'background:var(--accent);color:#fff;border-color:var(--accent)'};
+$('stairs').innerHTML=LV.map(l=>`<div style="height:max(170px,${l.hgt}%);${sty[l.st]}"><h3 style="color:inherit">${l.n}</h3><div class="p">${l.inv}</div><p class="small" style="margin:0;color:inherit;opacity:.8">${l.d}</p></div>`).join('');
+
+const IDX=[['Niveles · 6',LV.map(l=>l.n.replace(/^\d · /,''))],['Módulos · 2',['Premium: bullet time, CO2, confeti, RA','Estadio: gigapixel, fan cam, IA']],['Efectos especiales',['Anamórfico, pantalla secreta','Estelas de luz, maqueta desde arriba','Luz negra, túnel infinito, láser','Proyección que sigue, holograma','Cortina de niebla, esquina LED 3D','Techo cinético, túnel 100 % LED','Brazo robótico, IA en el revelado']],['Escaneo 3D',['Cabina de 60 a 100 cámaras','Figura coleccionable impresa en PHA']]];
+$('idx').innerHTML=IDX.map(g=>`<div><h3>${g[0]}</h3><ul>${g[1].map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+
+const cls=v=>v<0?' class="n neg"':' class="n"';
+const TK=218,CU=.15;
+LV.forEach(l=>{l.venta=l.ped*TK;l.cuota=l.venta*CU;l.queda=l.venta-l.cuota-l.costo;l.peso=l.costo/l.venta;l.spon=l.costo+l.avg/10;});
+$('calcRows').innerHTML=LV.map(l=>`<tr><td data-l="Nivel"><b>${l.n}</b></td><td data-l="Evento de referencia" class="n">${nf(l.asis)}</td><td data-l="Fotografiados" class="n">${nf(l.fot)}</td><td data-l="Pedidos" class="n">${nf(l.ped)}</td><td data-l="Venta" class="n">${mx(l.venta)}</td><td data-l="Cuota al recinto" class="n">${mx(l.cuota)}</td><td data-l="Costo de la experiencia" class="n">${mx(l.costo)}</td><td data-l="La experiencia pesa" class="n"><b>${Math.round(l.peso*100)} %</b></td><td data-l="Queda para 3Dream"${cls(l.queda)}>${mx(l.queda)}</td></tr>`).join('');
+const minA=(l,m)=>{const per=TK*(m-CU);const max=l.h*l.cap*l.sc*.2*per;if(max<l.costo)return 'No alcanza';return nf(Math.ceil(l.costo/(.5*l.sc*.2*per)/100)*100);};
+$('sizeRows').innerHTML=LV.map(l=>`<tr><td data-l="Nivel"><b>${l.n}</b></td><td data-l="Costo de la experiencia" class="n">${mx(l.costo)}</td><td data-l="Margen 30 %" class="n">${minA(l,.3)}</td><td data-l="Margen 40 %" class="n">${minA(l,.4)}</td><td data-l="Margen 50 %" class="n">${minA(l,.5)}</td></tr>`).join('');
+$('buyRows').innerHTML=LV.map(l=>`<tr><td data-l="Nivel"><b>${l.n}</b></td><td data-l="Inversión de compra" class="n">${l.inv}</td><td data-l="Renta por evento" class="n">${mx(l.renta)}</td><td data-l="Comprar después de" class="n">${l.conv} eventos</td></tr>`).join('');
+$('sponRows').innerHTML=LV.map(l=>`<tr><td data-l="Nivel"><b>${l.n}</b></td><td data-l="Personas fotografiadas" class="n">${nf(l.fot)}</td><td data-l="Costo de la experiencia" class="n">${mx(l.costo)}</td><td data-l="Equipo en 10 eventos" class="n">${mx(l.avg/10)}</td><td data-l="Patrocinio por evento" class="n"><b>${mx(l.spon)}</b></td><td data-l="Por persona" class="n">$${(l.spon/l.fot).toFixed(2)}</td></tr>`).join('');
+
+const FX=18.6;const mxu=n=>'US$'+Math.round(n).toLocaleString('es-MX');
+const BENCH=[
+ ['Cabina local','Photo booth o cabina 360 en México, por evento','$3,000–12,500 MXN','$3k–12.5k','Exprés, Espejo','<a href="https://www.cronoshare.com.mx/servicios/cabina-360" target="_blank" rel="noopener">Cronoshare</a>'],
+ ['Booth corporativo','Activación de photo booth para marcas en EE.UU.','US$1,500–5,000','$28k–93k','Espejo mágico','<a href="https://actionflipbooks.pages.dev/blog/photo-booth-rental-cost-guide-2026/" target="_blank" rel="noopener">Action Flipbooks</a>'],
+ ['Cabina con IA','Retratos con IA, por evento de 3 a 4 h','US$800–2,500','$15k–47k','IA en el revelado','<a href="https://main-website-gh5zohzh2-sniregos-projects.vercel.app/blog/photo-booth-market-2026-traditional-vs-ai" target="_blank" rel="noopener">Alive</a>'],
+ ['Brazo robótico','Glambot, unas 3 horas','US$2,750–3,500','$51k–65k','Módulo premium','<a href="https://www.partyslate.com/vendors/glambot-video-and-photo-booth-activation" target="_blank" rel="noopener">PartySlate</a> · <a href="https://quick-snap-events.checkcherry.com/reservation" target="_blank" rel="noopener">Quick Snap</a>'],
+ ['Activación en estadio','Fan zone, kioscos o experiencia en pasillos, por evento o serie','US$10,000–200,000+','$186k–3.7 M','Túnel, revelado, inmersivo','<a href="https://www.adquick.com/stadium-advertising" target="_blank" rel="noopener">AdQuick</a>'],
+ ['Activación a la medida','Pop-up o activación chica en un solo lugar','US$25,000–50,000','$465k–930k','Inmersivo, módulo estadio','<a href="https://actionflipbooks.pages.dev/blog/brand-activation-cost-guide/" target="_blank" rel="noopener">Action Flipbooks</a>'],
+ ['Activación mediana','Varias estaciones, varios días, captura de datos','US$150,000–300,000','$2.8–5.6 M','Temporada completa con un club','<a href="https://actionflipbooks.pages.dev/blog/brand-activation-cost-guide/" target="_blank" rel="noopener">Action Flipbooks</a>'],
+ ['Patrocinio de recinto','Naming rights o patrocinio presentador, por año','US$500,000–20 M+','$9.3–372 M','Socio presentador de Flashback en un estadio','<a href="https://www.adquick.com/stadium-advertising" target="_blank" rel="noopener">AdQuick</a>']];
+$('benchRows').innerHTML=BENCH.map(r=>`<tr><td data-l="Escalón"><b>${r[0]}</b></td><td data-l="Qué es">${r[1]}</td><td data-l="Mercado" class="n">${r[2]}</td><td data-l="En pesos" class="n">${r[3]}</td><td data-l="Se compara con" class="mute">${r[4]}</td><td data-l="Fuente" class="small">${r[5]}</td></tr>`).join('');
+const FIT=[['Cabina local, $3k–12.5k','En el rango de una cabina 360.'],['Cabina local, $3k–12.5k','Un poco arriba de una cabina; se justifica con el QR y los datos.'],['Booth corporativo, $28k–93k','En la parte baja de un booth corporativo.'],['Activación en estadio, desde $186k','Abajo del mínimo de una activación en estadio.'],['Activación en estadio, desde $186k','Justo en la parte baja del rango.'],['Activación en estadio, $186k–3.7 M','Dentro del rango; para marcas grandes.']];
+$('fitRows').innerHTML=LV.map((l,i)=>`<tr><td data-l="Nivel"><b>${l.n}</b></td><td data-l="Necesita" class="n"><b>${mx(l.spon)}</b></td><td data-l="En dólares" class="n">${mxu(l.spon/FX)}</td><td data-l="Mercado" class="mute">${FIT[i][0]}</td><td data-l="Lectura">${FIT[i][1]}</td></tr>`).join('');
+
+
+const CU_ROWS=[
+ ['Operadores en el evento (personas)',[2,2,2,3,4,5],'n'],
+ ['Cuadrilla de montaje (personas × jornadas)',['—','—','1 × 1','4 × 2','5 × 2','8 × 2'],'t'],
+ ['Personal',[3600,3600,4800,15000,19200,28200],'m'],
+ ['Transporte y flete',[1000,1500,3000,8000,10000,15000],'m'],
+ ['Gráficos del evento (tela, vinil, señalética)',[1500,2500,4000,15000,18000,30000],'m'],
+ ['Comidas y viáticos',[700,700,1050,2450,3150,4550],'m'],
+ ['Seguro, permisos y energía',[0,1000,2000,8000,10000,15000],'m'],
+ ['Software y nube',[600,1000,1500,3000,4000,8000],'m'],
+ ['Rentas extra',[0,0,0,0,0,40000],'m'],
+ ['Desgaste del equipo',[372.5,1162.5,2925,16487.5,26737.5,48737.5],'m'],
+ ['Imprevistos (10 %)',[777.25,1146.25,1927.5,6793.75,9108.75,18948.75],'m'],
+ ['Total por evento',LV.map(l=>l.costo),'tot']];
+const short=['Exprés','Espejo','Espejo mágico','Túnel','Revelado','Inmersivo'];
+$('costTable').innerHTML='<thead><tr><th>Concepto</th>'+short.map(x=>`<th class="n">${x}</th>`).join('')+'</tr></thead><tbody>'+CU_ROWS.map(r=>`<tr${r[2]==='tot'?' style="font-weight:600"':''}><td>${r[2]==='tot'?'<b>'+r[0]+'</b>':r[0]}</td>${r[1].map(v=>`<td class="n">${r[2]==='m'||r[2]==='tot'?(r[2]==='tot'?'<b>'+mx(v)+'</b>':mx(v)):v}</td>`).join('')}</tr>`).join('')+'</tbody>';
+const STAFF=[
+ ['0 · Exprés',2,'—','Técnico: cámara, app y conexión. Anfitrión: invita a pasar y explica el QR.','30 a 45 min; lo arma el mismo equipo.'],
+ ['1 · Espejo',2,'—','Técnico de captura y pantalla. Anfitrión en el punto.','Alrededor de 1 h; lo arma el mismo equipo.'],
+ ['2 · Espejo mágico',2,'1 persona, 1 jornada','Técnico de captura y software. Anfitrión que dirige el flujo de gente.','Medio día con una persona extra para la estructura.'],
+ ['3 · Túnel reactivo',3,'4 personas, 2 jornadas','Técnico de captura y software. Técnico de luz y sonido. Anfitrión a la salida con el QR.','Se monta el día anterior y se desmonta al terminar.'],
+ ['4 · Revelado',4,'5 personas, 2 jornadas','Lo del túnel más un operador del muro LED y del revelado.','Día anterior; el muro LED suma unas horas.'],
+ ['5 · Inmersivo',5,'8 personas, 2 jornadas','Lo del revelado más un jefe de producción que coordina con el recinto.','Uno a dos días antes, según el recinto.']];
+$('staffRows').innerHTML=STAFF.map(r=>`<tr><td data-l="Nivel"><b>${r[0]}</b></td><td data-l="En el evento" class="n">${r[1]} personas</td><td data-l="Montaje" class="n">${r[2]}</td><td data-l="Quién hace qué">${r[3]}</td><td data-l="Montaje y desmontaje" class="mute">${r[4]}</td></tr>`).join('');
+
+
+const LENS=[['Sony FE 200–600 mm f/5.6–6.3','La prueba y estadios de día','US$2,000','Zoom versátil; de noche se queda corto de luz.'],['Sony FE 400 mm f/4.5 GM','Cámaras a 90–120 m','US$2,700','Ligero (994 g) y nítido; buena base para instalar.'],['Sony FE 600 mm f/6.3 GM','Cámaras a 130–170 m','US$3,700','Ligero; para los puntos lejanos.'],['Sony FE 400 mm f/2.8 GM','Partidos de noche','unos €8,400 usado','Dos pasos más de luz que el f/4.5; pesado y caro.'],['Sony FE 600 mm f/4 GM','Noche y distancias largas','US$13,000','Solo si la medición de luz lo exige.']];
+$('lensRows').innerHTML=LENS.map(r=>`<tr><td data-l="Lente"><b>${r[0]}</b></td><td data-l="Para qué">${r[1]}</td><td data-l="Precio" class="n">${r[2]}</td><td data-l="Nota" class="mute">${r[3]}</td></tr>`).join('');
+const STAD=[['Estadio Banorte (CDMX)',87000,'100–170 m','400 y 600 mm',670,20,'$5.0–7.4 M'],['Olímpico Universitario (CDMX)',72000,'100–170 m','400 y 600 mm',554,16,'$4.1–6.2 M'],['Estadio BBVA (Monterrey)',53500,'90–140 m','400 mm, algunos 600',412,12,'$3.2–4.9 M'],['Estadio Akron (Guadalajara)',46232,'90–140 m','400 mm, algunos 600',356,11,'$3.0–4.6 M'],['Estadio GNP Seguros (F1)',40000,'60–120 m','400 mm',308,9,'$2.6–4.0 M']];
+$('stadRows').innerHTML=STAD.map(r=>`<tr><td data-l="Recinto"><b>${r[0]}</b></td><td data-l="Aforo" class="n">${nf(r[1])}</td><td data-l="Distancia" class="n">${r[2]}</td><td data-l="Lentes">${r[3]}</td><td data-l="Fotos por barrido" class="n">${r[4]}</td><td data-l="Puntos" class="n">${r[5]}</td><td data-l="Inversión" class="n"><b>${r[6]}</b></td></tr>`).join('');
+
+$('cuotaBars').innerHTML=[[0,'Sin cuota'],[.15,'15 % (supuesto)'],[.25,'25 %'],[.35,'35 %']].map(c=>{const v=TK*(1-c[0]);return `<div style="display:grid;grid-template-columns:120px minmax(0,1fr) 56px;gap:10px;align-items:center;margin-bottom:8px;font-size:13.5px"><span class="mute">${c[1]}</span><div style="height:22px;background:var(--sunk);border-radius:6px;overflow:hidden"><i style="display:block;height:100%;width:${v/TK*100}%;background:${c[0]===.15?'var(--accent)':'var(--ln3)'};border-radius:6px"></i></div><b style="text-align:right;font-variant-numeric:tabular-nums">${mx(v)}</b></div>`}).join('')+'<p class="small" style="margin:4px 0 0">Antes de producir y enviar la pieza.</p>';
+
+const EV=[['Sí','var(--accent)','Cumplen las tres preguntas.',[['Liga MX en estadio grande','30 a 60 mil por partido y temporada con muchas fechas: el túnel se monta una vez y se repite.'],['Béisbol y temporadas largas','10 a 20 mil por juego y decenas de fechas en el mismo estadio: ideal para un espejo mágico fijo.'],['Conciertos en arena','15 a 20 mil personas que quieren un recuerdo del show.'],['Festivales de varios días','Se monta una vez y capta todos los días; mucha gente por punto.'],['Convenciones y ferias','Además del merch, el organizador o las marcas pagan la experiencia.']]],
+['Con condición','var(--three)','Les falta una pregunta y alguien tiene que cubrirla.',[['NFL, Selección, internacionales','Mucho público, pero fechas únicas y licencias estrictas: solo con un patrocinador que pague la foto.'],['Fórmula 1 y eventos premium','Ticket alto, pero el acceso lo controla la marca: como activación pagada por una marca.'],['Lucha libre y arenas chicas','3 a 10 mil por función: vale con espejo o espejo mágico y varias fechas seguidas.'],['Corporativos','Poca gente: vale si nos pagan la experiencia como servicio, no por merch.'],['Plazas comerciales','Tráfico constante pero con menos emoción: más adelante, como punto fijo de bajo costo.']]],
+['No','var(--neg)','No hay forma razonable de cubrir lo que falta.',[['Carreras','La gente llega dispersa durante horas y se va rápido; pocos por punto y compra baja. Ahí funciona mejor la galería por número de corredor.'],['Conciertos en foro chico','Con menos de 3 mil personas ni el nivel Exprés se paga con merch.'],['Bodas, XV años y fiestas','Ya tienen fotógrafo contratado, poco volumen y no es el público del merch.']]]];
+$('evCols').innerHTML=EV.map(c=>`<div><h3><i class="dotc" style="background:${c[1]}"></i>${c[0]}</h3><p class="small" style="margin-bottom:6px">${c[2]}</p><ul>${c[3].map(e=>`<li><b>${e[0]}</b><span>${e[1]}</span></li>`).join('')}</ul></div>`).join('');
+
+
+const PIPE=[['0 s','Llega a la marca','El sensor detecta a la persona a 3 m.'],['0–0.3 s','Señal y ráfaga','Destello, sonido y 5 a 10 fotos.'],['~1 s','Elige la mejor','Ojos abiertos, mirando a cámara, nítida.'],['~2 s','Estilo y código','Color, marco, patrocinador y código único.'],['2–4 s','Revelado','Su foto en el muro LED con su QR.'],['En paralelo','A la nube','Sube al repositorio; Fili la encuentra por código.']];
+$('pipe').innerHTML=PIPE.map(p=>`<div><div class="t">${p[0]}</div><h3>${p[1]}</h3><p class="small" style="margin:0">${p[2]}</p></div>`).join('');
+const SET=[['Altura de la lente','1.70–1.80 m, 5–10° hacia abajo','A la altura de los ojos; favorece y ve a casi todos.'],['Distancia','Marca y sensor a 3 m de la lente','Cabe un grupo y la cara queda grande.'],['Lente','Equivalente a 35–50 mm (unos 25–33 mm en APS-C)','Cubre unos 2.2 m de ancho sin deformar caras.'],['Velocidad','1/500 s o más rápido','Congela a la persona caminando.'],['Diafragma','f/5.6','Todo el grupo enfocado.'],['ISO','800–1600','Con luz LED continua alcanza sin ruido notorio.'],['Luz','LED continua de frente, a 45° y unos 2.2 m','Sin flash en el paso: no deslumbra y no hay que esperar recarga.'],['Fondo','Piel del túnel en tonos oscuros con la marca','La persona resalta y el marco se ve limpio.']];
+$('setRows').innerHTML=SET.map(r=>`<tr><td data-l="Qué"><b>${r[0]}</b></td><td data-l="Ajuste">${r[1]}</td><td data-l="Por qué" class="mute">${r[2]}</td></tr>`).join('');
+const KIT=[['Captura','4 cámaras industriales de 12 MP con lente, 1 cámara alta para grupos','La foto principal y un segundo ángulo.'],['Disparo','Sensores en la marca, controlador, aro de luz y bocina en la lente','Que voltee y se dispare solo.'],['Luz','Barras LED de píxel (DMX), nodo Art-Net y paneles LED para rostros','El barrido de luz y la cara bien iluminada.'],['Caja de control','Mini PC con tarjeta gráfica, switch PoE, router 5G, UPS y SSD','Procesar en sitio, subir a la nube y aguantar un apagón.'],['Revelado','Muro LED de 3 × 2 m con procesador y 2 tótems verticales con QR','Que se vea su foto y escanee.'],['Estructura','Truss de 6 m, pieles de tela del evento y estuches','Se arma rápido y cambia de piel por evento.'],['Software','Programa de No\'j: selección, estilo, código, QR, pantalla y subida','El flujo completo sin operador.']];
+$('kitRows').innerHTML=KIT.map(r=>`<tr><td data-l="Bloque"><b>${r[0]}</b></td><td data-l="Qué lleva">${r[1]}</td><td data-l="Para qué" class="mute">${r[2]}</td></tr>`).join('');
+
+const qs=[['Recintos','¿Qué acuerdos hay hoy y cuál sería el primer evento real?'],['Cómo se paga cada evento','¿Venta de merch, tarifa del organizador o patrocinio que pague la foto?'],['Tasa de compra','¿Cómo medimos en el piloto escaneo, compra y ticket por evento y punto?'],['Repositorio','¿Formato, resolución, tiempos y códigos que necesita el flujo de Fili?'],['Reconocimiento y galería','¿Quién hace la búsqueda por rostro o dorsal? No\'j ya tiene un sistema.'],['Privacidad','Aviso y consentimiento en el QR y WhatsApp, sobre todo para datos biométricos.'],['Licencias','Marcas de clubes y artistas en el merch: ¿con quién se negocian?'],['Impresión y drones','¿Capacidad real para envíos en 24 h? Los drones sobre público requieren permisos difíciles de la AFAC.'],['Costo por pieza y margen','Material, impresión, empaque, envío y comisión de pago de cada pieza: de ahí sale el margen real de 3Dream.'],['Cuota de cada recinto','¿Cuánto pide cada recinto u organizador de la venta, y si se puede negociar como servicio sin cuota?'],['Foto gratis o galería de $90','¿Damos la foto digital gratis con marca de agua para que escaneen, y la galería completa como mejora?']];
+$('qgrid').innerHTML=qs.map((q,i)=>`<div><div class="qn">${i+1}</div><div><h3>${q[0]}</h3><p class="small" style="margin:0">${q[1]}</p></div></div>`).join('');
+
+const phases=[['Validar','Dic–ene','Exprés y Espejo en 2 a 4 eventos chicos o corporativos.','30 % escanea y 15 % compra'],['Piloto masivo','Feb–abr','Espejo mágico con muro LED rentado en eventos de 15 mil o más.','3 % de compra y utilidad positiva'],['Túnel','May–dic','Túnel con revelado cuando haya fechas fijas con un recinto.','Recuperar en 12 eventos o menos'],['Premium','2028','Módulos premium o estadio.','Patrocinador que cubra la mitad']];
+$('phases').innerHTML=phases.map(p=>`<div><span class="chip">${p[1]}</span><h3 style="margin-top:12px">${p[0]}</h3><p class="small" style="color:var(--ink-2)">${p[2]}</p><p class="small" style="margin:0;color:var(--ink);background:var(--tint);padding:10px 12px;border-radius:10px"><b>Meta:</b> ${p[3]}</p></div>`).join('');
+
+const IDEAS=[
+['Solo para la cámara'],
+['Anamórfico en piso y paredes','$8–25k','Vinil o pintura deformada que solo se arma en 3D desde un punto: el de la lente. Caminando se ven manchas; en la foto, la persona al borde de un precipicio sobre la cancha.',[['Joe Hill (3D Joe and Max) para Coca-Cola en el Mundial','https://www.trendhunter.com/trends/anamorphic-3d-street-art'],['Piso 3D para Toyota en Daytona 500','https://graffiti-artist.net/?p=8102'],['Cómo se pinta uno','https://medium.com/@tqvinn/the-secret-to-anamorphic-illusions-853e3674209a']],'Artistas de 3D street art y estudios de gran formato. Se puede diseñar en casa e imprimir en vinil de piso.'],
+['Pantalla secreta','$15–40k','Una pantalla sin su filtro polarizador se ve blanca a simple vista. Con un filtro polarizador en la lente, la cámara sí ve la imagen: aparece el estadio o la portada de la gira.',[['Cómo se hace un monitor "invisible" (New Atlas)','https://newatlas.com/stealth-computer-display-lcd-polarizing-glasses/29700'],['Pantalla con mensaje oculto que usó Google en un evento (Hackaday)','https://hackaday.com/2015/07/15/trick-google-used-hides-secret-messages-on-lcd-screens'],['Demostración de una pantalla polarizada secreta','https://laurawaller.com/optics-fun/secret-polarized-screens']],'Desarrollo propio: modificar una pantalla y probar con la cámara.'],
+['Estelas de luz con flash','$10–30k','Exposición larga y flash al final: la persona sale congelada y detrás quedan estelas de luz de colores. Light painting automático.',[['Light painting en photo booth, sin carpa (Breeze Systems)','https://blog.breezesys.com/tag/light-painting/'],['Flash a la segunda cortinilla y movimiento (SLR Lounge)','https://www.slrlounge.com/artistic-motion-blur-in-the-studio-how-i-shot-and-edited-it/'],['Obturador lento con flash en estudio (Adorama)','https://www.adorama.com/alc/episode/using-a-slow-shutter-in-the-studio-to-create-interesting-portraits-mark-wallace']],'Desarrollo propio de No\'j: es técnica fotográfica más que equipo.'],
+['Maqueta desde arriba','$20–60k','Cámara cenital con efecto tilt-shift y piso impreso como estadio de juguete: los aficionados salen como figuritas.',[['GENIC: cabinas con cámara desde arriba en Los Ángeles (PetaPixel)','https://petapixel.com/2025/04/30/this-high-angle-photo-booth-is-the-latest-gen-z-trend-in-los-angeles'],['StoryStage de FoxTales: plataforma con cámara aérea (BizBash)','https://www.bizbash.com/style-decor/event-design/media-gallery/13482481/8-new-photo-booth-ideas-for-events']],'Desarrollo propio.'],
+['Luz y atmósfera'],
+['Luz negra con profundidad 3D','$30–150k','El túnel parece blanco y con luz UV aparece un mural neón. Con ciertos colores y lentes ChromaDepth, los colores se separan en capas y parece 3D. La ropa blanca brilla.',[['Túnel de luz negra en Haus Huth, Festival of Lights Berlín','https://festival-of-lights.de/en/?p=41900'],['SEA LIFE Scheveningen: túnel y gráficos UV','https://blooloop.com/news/sealife-scheveningen-the-sea-at-night'],['Instalación con lentes ChromaDepth (Joshua Davis)','https://joshuadavis.com/the-Deepest-of-Space']],'Muralistas de pintura UV, Chambers Design Associates (temáticos).'],
+['Túnel infinito','$80–300k','Espejos y un espejo espía forman un pasillo de luces que no termina. La cámara va oculta detrás del espejo espía.',[['Infinity Mirror Rooms de Yayoi Kusama','https://hirshhorn.si.edu/kusama/infinity-rooms'],['The Broad, Los Ángeles','https://www.thebroad.org/visit/mirror-rooms']],'Fabricantes de escenografía y talleres de vidrio; es construible localmente.'],
+['Túnel de láser con humo','$100–400k','Haces de luz sólidos que en la foto se ven como arquitectura de luz. Requiere operador certificado y cuidar la seguridad ocular.',[['Escultura de láser con bailarines cruzando los haces (Cape Lasers)','https://www.capelasers.co.za/?p=1888'],['Seguridad con láser sobre el público (Pangolin)','https://pangolin.com/blogs/news/audience-scanning-safety-2'],['Guía oficial de seguridad en shows con láser (HSE, Reino Unido)','https://www.hse.gov.uk/pubns/indg224.htm']],'Empresas de show láser para conciertos; en México, las que dan servicio a festivales.'],
+['Proyección que sigue a cada persona','$150–500k','Un sensor detecta a cada persona y la proyección reacciona a su paso: su sombra se vuelve confeti, un personaje o el escudo del equipo.',[['"Voice Tunnel" de Rafael Lozano-Hemmer en Nueva York','https://hyperallergic.com/giving-a-voice-to-a-usually-off-limits-tunnel/'],['teamLab Borderless','https://www.theartnewspaper.com/2024/05/09/in-tokyo-teamlabs-giant-new-immersive-space']],'Estudios de arte interactivo; desarrollo propio con TouchDesigner y sensores de profundidad.'],
+['Hologramas y pantallas'],
+['Fantasma de Pepper','$150–600k','Un vidrio o tela especial refleja una pantalla oculta: un jugador o personaje flota junto a ti y en la foto salen juntos. Es la técnica detrás de los "hologramas" de conciertos.',[['Lexus con hologramas de VNTANA en estadios de EE. UU.','https://www.ama.org/marketing-news/how-lexus-doubled-leads-with-an-interactive-hologram/'],['Cómo funcionan los "hologramas" de conciertos (NPR)','https://www.npr.org/2024/03/17/1239078698/whats-behind-the-so-called-hologram-celebrity-concerts']],'VNTANA, Musion; en Lexus, una sola activación juntó 1,225 registros.'],
+['Cortina de niebla','$200–700k','Proyección sobre una lámina de vapor seco que la gente atraviesa. Fotos a contraluz espectaculares.',[['FogScreen: pantalla que se atraviesa','https://www.tomshardware.com/news/fogscreen-projects-thin-air,526.html'],['FogScreen en la gira europea de Disney Enchanted (New Atlas)','https://newatlas.com/fogscreen-walkthrough-screen-used-on-disney-enchanted-promo-tour/6764/']],'FogScreen (Finlandia) y distribuidores de efectos especiales.'],
+['Esquina LED con efecto 3D','$500k–1.5 M','Pantalla LED en ángulo con contenido en perspectiva forzada: desde la cámara, algo sale de la pared hacia la persona.',[['Pantalla en esquina para Hochland (VuFinder)','https://lbbonline.com/news/breaking-the-frame-vufinder-studios-brings-hochland-to-life-with-anamorphic-3d-animation'],['Los mejores espectaculares 3D (The Drum)','https://www.thedrum.com/news/2021/11/18/5-the-best-3d-billboards-they-re-blurring-lines-between-content-ooh-experiential'],['15 ejemplos de pantallas 3D y qué requieren (Look Digital Signage)','https://www.lookdigitalsignage.com/blog/15-examples-of-3d-digital-billboards-that-will-blow-your-mind']],'Estudios de animación 3D anamórfica; pantalla de Syscom o MWDisplay.'],
+['Lo más alto'],
+['Techo cinético','$1.5–5 M','Cientos de esferas o barras de luz que suben y bajan en coreografía cuando pasa la gente.',[['WHITEvoid: 200 esferas en Reign, Dubái','https://www.whitevoid.com/2015/05/18/permanent-kinetic-lights-installation-for-reign-restaurant-dubai/'],['HAKKASAN GRID en Las Vegas','https://whitevoid.com/hakkasan-grid'],['Video de "The Wave"','https://vimeo.com/35136920']],'WHITEvoid y Kinetic Lights (Berlín), con motores DMX que se pueden rentar.'],
+['Túnel 100 % LED','$2–8 M','Piso, paredes y techo de pantalla que cambian según quién pasa y lo que pasa en el partido.',[['"Power Portal" de ANC en una arena','https://invidis.com/sixteen-nine/2021/08/20/cleveland-sports-fans-get-amped-for-games-walking-through-led-power-portal/'],['Túnel de 112 OLED en Klima Arena','https://www.sixteen-nine.net/?p=20746']],'ANC, Daktronics, LG, Samsung; en México, integradores de LED.'],
+['Brazo robótico de cine','desde $155k','Movimiento de cámara repetible y rápido: una toma de película en cada pasada. La puerta al video.',[['Qué es el Glambot (Wikipedia)','https://en.wikipedia.org/wiki/Glambot'],['Robotic Arm Studio para marcas (The Bosco)','https://www.thebosco.com/info/robotic-arm'],['Glambot en una arena de Reino Unido (Event Rhino)','https://eventrhino.co.uk/photo-booth-hire/glambot/']],'GlamArm desde US$8,200; para cine, sistemas de motion control.'],
+['IA en el revelado','$100–300k','Tu foto convertida en portada de gira, estampa de jugador o póster de película, en segundos.',[['AT&T en el MexTour de la Selección: aficionados convertidos en jugadores','https://interactiveparty.com/blog/still-scoring-ai-photo-booth-returns-for-mextour/'],['AT&T en el CPKC Stadium de Kansas City','https://interactiveparty.com/blog/from-fan-to-footballer-att-activation-turns-dreams-into-digital-reality/'],['Cómo funciona una cabina con IA (Snapbar)','https://snapbar.com/blog/ai-photo-booth-technology']],'Desarrollo propio sobre modelos de imagen.'],
+['Escaneo 3D y figura impresa'],
+['Cabina de escaneo 3D','$600k–2 M','60 a 100 cámaras disparan al mismo tiempo, se genera tu modelo 3D y 3Dream lo imprime como figura coleccionable.',[['Doob Group: cabinas en conciertos y deportes','https://all3dp.com/3d-selfie-studios-from-doob-are-on-the-rise/'],['Twindom y Kodak: cabina móvil para grupos','https://3dprintingindustry.com/news/kodak-twindom-launch-3d-scanning-booth-ces-2018-127163/'],['Figured You: estudio de escaneo en una van','https://www.addtoevent.co.uk/suppliers/figured-you-design-studios']],'Doob, Twindom, Scanologics; también se puede armar con cámaras propias y software de fotogrametría.']
+];
+$('ideaList').innerHTML=IDEAS.map(d=>d.length===1?`<div class="grp">${d[0]}</div>`:`<div class="idea"><div><h3>${d[0]}</h3><div class="cost">${d[1]}</div></div><div><div class="lbl">Qué es y cómo se ve en la foto</div><p style="font-size:15px;margin:0">${d[2]}</p></div><div><div class="lbl">Ejemplos y quién lo hace</div>${d[3].length?'<ul>'+d[3].map(l=>`<li><a href="${l[1]}" target="_blank" rel="noopener">${l[0]}</a></li>`).join('')+'</ul>':''}<p class="small" style="margin:6px 0 0">${d[4]}</p></div></div>`).join('');
+const SALAS=[
+['3,950 m','La Joya, 2 a.m.','Oscuridad total, frío real y un cielo estrellado en domo. A lo lejos, las luces de la Ciudad de México. Te entregan tu lámpara de cabeza y arranca el ascenso.','Domo de proyección, clima controlado a unos 5 °C, sonido envolvente.'],
+['4,200 m','Los Portillos','El zacatonal de alta montaña. Con la lámpara UV aparecen huellas, el teporingo que se esconde, el gorrión serrano, la víbora de cascabel. Especies que solo existen aquí.','Proyección que reacciona al paso, pintura UV, figuras escondidas en la escenografía.'],
+['4,706 m','Refugio Grupo de los Cien','Una pausa en un refugio real: viento afuera, té caliente adentro, historias de montañistas en audio. El respiro antes de lo más duro.','Escenografía física, audio direccional, aroma.'],
+['4,850 m','El tumbaburros','El tramo más duro: piso inclinado, viento de frente, la respiración propia amplificada. Se siente la altura.','Rampas, ventiladores, sonido binaural, luz que baja.'],
+['5,000 m','Glaciar de la Panza','Caminas sobre el glaciar: piso que cruje, grietas de luz azul, el sonido real del hielo derritiéndose. Es la sala más bella del recorrido.','Piso LED o espejo, techo cinético, grabaciones de campo del deshielo.'],
+['5,230 m','Cumbre de El Pecho','Amanece en 360°: el Popocatépetl, el Pico de Orizaba, La Malinche. Aquí se toma tu foto de cumbre.','Domo o túnel LED, foto con revelado y QR.'],
+['—','A las generaciones futuras','Todo se apaga. Aparece la placa del Ayoloco. Luego, una frase: "El glaciar que acabas de cruzar va a desaparecer en los próximos años". Cierra con el Jamapa, el último, y con qué puede hacer cada quien.','Sala oscura, una sola luz, silencio. Muro de compromisos y salida a la tienda.']
+];
+$('salas').innerHTML=SALAS.map((s,i)=>`<div class="sala"><div><div class="alt">${s[0]}</div><p class="small" style="margin:6px 0 0">Sala ${i+1}</p></div><div><h3>${s[1]}</h3><p style="margin:0">${s[2]}</p></div><div><div class="lbl">Tecnología</div><p class="small" style="color:var(--ink);margin:0">${s[3]}</p></div></div>`).join('');
+
+const REFS=[['Van Gogh inmersivo y Culturespaces','La referencia que todos conocen: entrar a una obra con proyección.','https://www.creativeboom.com/news/teamlab-borderless/'],['teamLab Borderless','Salas que reaccionan al visitante y se mezclan entre sí.','https://time.com/6992362/teamlab-borderless-digital-art-museum'],['Meow Wolf','Narrativa que se recorre y se descubre, no solo se mira.','https://blooloop.com/technology/in-depth/immersive-art-experiences/'],['Klima Arena: "The Glacier"','Túnel de 112 pantallas OLED sobre el cambio climático.','https://www.sixteen-nine.net/?p=20746'],['Glaciar Dachstein (Ars Electronica)','Instalaciones sobre el deshielo en la propia montaña.','https://ars.electronica.art/solutions/en/planai-dachstein'],['Museo del Glaciar, Noruega','Secuencia inmersiva del clima del pasado al futuro.','https://blooloop.com/museum/news/sarner-international-glacier-museum-exhibition-upgrade/']];
+$('izRefs').innerHTML=REFS.map(r=>`<div><h3><a href="${r[2]}" target="_blank" rel="noopener" style="color:var(--ink)">${r[0]}</a></h3><p class="small" style="margin:0;color:var(--ink)">${r[1]}</p></div>`).join('');
+
+const P2=[[0,3950,'La Joya'],[1,4200,'Portillos'],[2,4706,'Refugio'],[3,4850,'Tumbaburros'],[4,5000,'Panza'],[5,5230,'El Pecho']];
+const pf=$('perfil');
+const drawP=()=>{const W=pf.clientWidth,H=pf.clientHeight;if(!W)return;const sm=W<520,L=8,R=8,T=34,B=28;const x=i=>L+i*(W-L-R)/5,y=a=>T+(5300-a)/(5300-3800)*(H-T-B);
+  const pts=P2.map(p=>`${x(p[0])},${y(p[1])}`).join(' ');
+  pf.innerHTML=`<svg viewBox="0 0 ${W} ${H}" aria-hidden="true"><polygon points="${L},${H-B} ${pts} ${W-R},${H-B}" fill="#1F3A35"/><polyline points="${pts}" fill="none" stroke="#6FBDAA" stroke-width="2"/>`+P2.map((p,i)=>`<circle cx="${x(p[0])}" cy="${y(p[1])}" r="5" fill="${i===5?'#F26A2B':'#f4f2ed'}"/><text x="${x(p[0])}" y="${y(p[1])-12}" fill="#f4f2ed" font-size="13" font-family="Inter" text-anchor="${i===0?'start':i===5?'end':'middle'}">${sm?p[1].toLocaleString('es-MX'):p[2]+' · '+p[1].toLocaleString('es-MX')}</text>`).join('')+`</svg>`;};
+const roP=new ResizeObserver(drawP);roP.observe(pf);
+
+const ids=['inicio','experiencia','equipo','ideas','numeros','patrocinio','tribuna','eventos','resolver','plan','izta'];
+const names={};document.querySelectorAll('#tabs a').forEach(a=>names[a.getAttribute('href').slice(1)]=a.textContent);
+const show=()=>{let h=(location.hash||'').slice(1);if(!ids.includes(h))h='inicio';
+  ids.forEach(i=>$('v-'+i).classList.toggle('on',i===h));
+  document.querySelectorAll('#tabs a').forEach(a=>a.getAttribute('href')==='#'+h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  const k=ids.indexOf(h),pv=ids[k-1],nx=ids[k+1];
+  $('pager').innerHTML=(pv?`<a href="#${pv}">← ${names[pv]}</a>`:'<span></span>')+(nx?`<a href="#${nx}">${names[nx]} →</a>`:'<span></span>');
+  if(h==='izta')drawP();};
+ids.forEach((id,i)=>{const e=document.querySelector('#v-'+id+' .eyebrow span');if(e)e.textContent=String(i+1).padStart(2,'0');});
+addEventListener('hashchange',()=>{show();scrollTo(0,0)});
+addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,textarea'))return;const h=(location.hash||'#inicio').slice(1),k=Math.max(0,ids.indexOf(h));if(e.key==='ArrowRight'&&ids[k+1])location.hash=ids[k+1];if(e.key==='ArrowLeft'&&k>0)location.hash=ids[k-1];});
+show();
+}
+</script>
+</body>
+</html>

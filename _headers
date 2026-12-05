@@ -47,6 +47,9 @@
 /brief*
   X-Robots-Tag: noindex, nofollow
 
+/flashback*
+  X-Robots-Tag: noindex, nofollow
+
 /images/propuesta*
   X-Robots-Tag: noindex, nofollow
 
