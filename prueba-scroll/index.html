@@ -101,7 +101,7 @@ a{color:inherit;text-decoration:none}
   .sv{height:66vh}
 }
 @media (prefers-reduced-motion:reduce){
-  .headline .ln span{transform:none}.lead{opacity:1}.manifest .w{opacity:1}.hud.rec i{animation:none}
+  .hud.rec i{animation:none}
 }
 </style>
 </head>
@@ -176,11 +176,14 @@ a{color:inherit;text-decoration:none}
 <script src="vendor/lenis.min.js"></script>
 <script>
 (function () {
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Las animaciones van ligadas al scroll (solo se mueven si la persona hace scroll), así que se mantienen
+  // aunque Windows o el sistema tengan «reducir movimiento». En ese caso solo se quita el scroll suave.
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduce = false;
   gsap.registerPlugin(ScrollTrigger);
 
   // Scroll suave
-  if (!reduce && window.Lenis) {
+  if (!calm && window.Lenis) {
     const lenis = new Lenis({ lerp: 0.09, smoothWheel: true });
     lenis.on('scroll', ScrollTrigger.update);
     gsap.ticker.add((t) => lenis.raf(t * 1000));
