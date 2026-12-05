@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>No'j Studio · Motion</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0A0A0A">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..900&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0A0A0A;--ink:#F4F2ED;--mu:#8F8D86;--ln:rgba(244,242,237,.14);--brand:#6FBDAA;
+  --f:'Inter',system-ui,-apple-system,sans-serif;--fs:'Instrument Serif',Georgia,serif;--pad:clamp(18px,3.2vw,44px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg)}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{background:var(--bg);color:var(--ink);font-family:var(--f);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body.loading{overflow:hidden;height:100vh}
+a{color:inherit;text-decoration:none}
+.serif{font-family:var(--fs);font-weight:400;font-style:italic;letter-spacing:-.01em}
+::selection{background:var(--brand);color:#0A0A0A}
+
+/* grano de película sobre todo */
+.grain{position:fixed;inset:-50%;z-index:90;pointer-events:none;opacity:.07;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  animation:grain .8s steps(4) infinite}
+@keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-4%,3%)}50%{transform:translate(3%,-5%)}75%{transform:translate(-2%,-3%)}100%{transform:translate(4%,2%)}}
+
+/* cursor */
+.cur{position:fixed;left:0;top:0;z-index:95;pointer-events:none;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--ink);mix-blend-mode:difference;transition:width .3s,height .3s,margin .3s}
+.cur.big{width:84px;height:84px;margin:-42px 0 0 -42px}
+.cur span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:700 11px var(--f);letter-spacing:.14em;color:#0A0A0A;opacity:0;transition:opacity .2s}
+.cur.big span{opacity:1}
+@media (hover:none){.cur{display:none}}
+
+/* intro con contador */
+.loader{position:fixed;inset:0;z-index:100;background:var(--bg);display:flex;flex-direction:column;justify-content:space-between;padding:var(--pad)}
+.loader .row{display:flex;justify-content:space-between;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--mu)}
+.loader .num{font-size:clamp(90px,22vw,330px);font-weight:800;letter-spacing:-.06em;line-height:.8;font-variant-numeric:tabular-nums}
+.loader .bar{height:2px;background:var(--ln);margin-top:18px}.loader .bar b{display:block;height:100%;width:0;background:var(--brand)}
+
+/* barra */
+.top{position:fixed;inset:0 0 auto;z-index:60;display:flex;align-items:center;justify-content:space-between;padding:18px var(--pad);mix-blend-mode:difference}
+.top .brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px;letter-spacing:-.02em}
+.top .brand svg{width:22px;height:22px}
+.top nav{display:flex;gap:26px;font-size:13px}
+.top nav a{position:relative}
+.top nav a::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .4s}
+.top nav a:hover::after{transform:scaleX(1);transform-origin:left}
+@media (max-width:700px){.top nav{display:none}}
+
+/* 1 · el reel dentro de las letras */
+.mask{position:relative;height:100vh;height:100svh;overflow:hidden}
+.mask{background:#111 url(reel-hero.jpg) center/cover}
+.mask video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s}
+.mask video.on{opacity:1}
+.mask .cut{position:absolute;inset:0;width:100%;height:100%;overflow:visible;will-change:transform}
+.mask .cut text{font-family:var(--f);font-weight:900;letter-spacing:-.07em}
+.mask .over{position:absolute;inset:0;pointer-events:none}
+.mask .tag{position:absolute;left:var(--pad);right:var(--pad);bottom:var(--pad);display:flex;justify-content:space-between;align-items:flex-end;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--mu)}
+.mask .big{position:absolute;left:var(--pad);right:var(--pad);bottom:clamp(90px,14vh,150px);font-size:clamp(48px,8.6vw,148px);line-height:.92;letter-spacing:-.05em;font-weight:700;opacity:0}
+.mask .big .w{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.05em}
+.mask .big .w i{display:inline-block;font-style:normal;transform:translateY(105%)}
+.mask .big .serif i{font-family:var(--fs);font-style:italic;font-weight:400}
+.mask .shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(10,10,10,.75),rgba(10,10,10,0) 55%);opacity:0}
+
+/* 2 · frase cinética */
+.say{padding:24vh var(--pad);text-align:center}
+.say p{font-size:clamp(38px,7.4vw,128px);line-height:.98;letter-spacing:-.05em;font-weight:700}
+.say .ch{display:inline-block;opacity:.1}
+.say .sm{display:block;margin-top:40px;font:500 12px var(--f);letter-spacing:.22em;text-transform:uppercase;color:var(--brand)}
+
+/* 3 · galería WebGL en cilindro */
+.ring{position:relative;height:100vh;height:100svh;overflow:hidden}
+.ring canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ring .hud{position:absolute;inset:auto var(--pad) var(--pad);display:flex;justify-content:space-between;align-items:flex-end;pointer-events:none}
+.ring h2{position:absolute;left:var(--pad);top:calc(var(--pad) + 60px);font-size:clamp(34px,5vw,76px);letter-spacing:-.045em;font-weight:700;line-height:1;pointer-events:none}
+.ring .ttl{position:relative;width:60vw;font-size:clamp(26px,3.6vw,54px);letter-spacing:-.04em;font-weight:600;line-height:1;height:1.1em;overflow:hidden}
+.ring .ttl span{position:absolute;left:0;top:0;white-space:nowrap}
+.ring .meta{text-align:right;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--mu);line-height:1.8}
+.ring .meta b{color:var(--ink);font-weight:600}
+
+/* 4 · servicios gigantes con foto que sigue al cursor */
+.svc{padding:18vh 0 14vh;border-top:1px solid var(--ln)}
+.svc .k{padding:0 var(--pad);font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--brand);margin-bottom:5vh}
+.svc ul{list-style:none}
+.svc li{position:relative;border-bottom:1px solid var(--ln);padding:1.6vh var(--pad);display:flex;align-items:baseline;justify-content:space-between;gap:20px;overflow:hidden}
+.svc li .t{font-size:clamp(46px,9.4vw,168px);font-weight:800;letter-spacing:-.06em;line-height:.95;color:transparent;-webkit-text-stroke:1.5px rgba(244,242,237,.55);transition:color .35s,-webkit-text-stroke-color .35s}
+.svc li .d{max-width:300px;font-size:14px;line-height:1.5;color:var(--mu);text-align:right;transition:color .35s}
+.svc li.on .t{color:var(--ink);-webkit-text-stroke-color:var(--ink)}
+.svc li.on .d{color:var(--ink)}
+.float{position:fixed;left:0;top:0;z-index:40;width:min(30vw,380px);aspect-ratio:4/5;border-radius:16px;overflow:hidden;pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(.8)}
+.float img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .25s}
+.float img.on{opacity:1}
+@media (max-width:700px){.mask .big{font-size:9.4vw}.svc li{flex-direction:column;gap:6px}.svc li .d{text-align:left}.float{display:none}}
+
+/* 5 · cierre */
+.end{position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:center;overflow:hidden;border-top:1px solid var(--ln)}
+.end .marq{display:flex;white-space:nowrap;font-size:clamp(80px,17vw,280px);font-weight:800;letter-spacing:-.06em;line-height:1}
+.end .marq span{padding-right:.3em}
+.end .marq .serif{font-weight:400;color:var(--brand)}
+.end .cta{display:flex;justify-content:center;margin-top:7vh}
+.mag{position:relative;display:inline-flex;align-items:center;justify-content:center;width:clamp(150px,16vw,210px);aspect-ratio:1;border-radius:50%;background:var(--ink);color:#0A0A0A;font-weight:700;font-size:15px;letter-spacing:-.01em;text-align:center;line-height:1.2}
+.end .foot{position:absolute;left:var(--pad);right:var(--pad);bottom:var(--pad);display:flex;justify-content:space-between;font-size:12px;color:var(--mu);letter-spacing:.06em}
+</style>
+</head>
+<body class="loading">
+<div class="grain" aria-hidden="true"></div>
+<div class="cur" id="cur" aria-hidden="true"><span id="curt">Ver</span></div>
+
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="row"><span>No'j Studio</span><span>Agencia y productora · CDMX</span></div>
+  <div><div class="num" id="num">00</div><div class="bar"><b id="lbar"></b></div></div>
+</div>
+
+<header class="top">
+  <a class="brand" href="/"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="square" aria-hidden="true"><polyline points="8,28 8,8 28,8"/><polyline points="72,8 92,8 92,28"/><polyline points="92,72 92,92 72,92"/><polyline points="28,92 8,92 8,72"/><line x1="20" y1="20" x2="80" y2="80"/><line x1="80" y1="20" x2="20" y2="80"/></svg>No'j Studio</a>
+  <nav><a href="#trabajo" data-cur="Ver">Trabajo</a><a href="#servicios" data-cur="Ver">Servicios</a><a href="#contacto" data-cur="Hola">Contacto</a></nav>
+</header>
+
+<!-- 1 · REEL DENTRO DE LAS LETRAS -->
+<section class="mask" id="mask" aria-label="No'j Studio">
+  <video id="reel" src="reel-hero.mp4" poster="reel-hero.jpg" autoplay muted loop playsinline preload="auto"></video>
+  <div class="shade" id="shade"></div>
+  <!-- Capa negra con las letras recortadas: el reel se ve a través de ellas -->
+  <svg class="cut" id="cut" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+    <defs><mask id="hole" maskUnits="userSpaceOnUse" x="-6000" y="-6000" width="13600" height="12900">
+      <rect x="-6000" y="-6000" width="13600" height="12900" fill="#fff"/>
+      <text id="word" x="800" y="450" text-anchor="middle" dominant-baseline="central" font-size="560" fill="#000">NO'J</text>
+    </mask></defs>
+    <rect x="-6000" y="-6000" width="13600" height="12900" fill="#0A0A0A" mask="url(#hole)"/>
+  </svg>
+  <h1 class="big" id="big"><span class="w"><i>Marcas</i></span> <span class="w"><i>que</i></span> <span class="w"><i>se</i></span> <span class="w"><i>ven</i></span><br><span class="w"><i>como</i></span> <span class="w serif"><i>piensan.</i></span></h1>
+  <div class="tag" id="tag"><span>Agencia y productora</span><span>Desliza</span></div>
+</section>
+
+<!-- 2 · FRASE -->
+<section class="say" aria-label="Quiénes somos">
+  <p id="say">Del concepto a la entrega, un solo equipo.</p>
+  <span class="sm">Foto · Video · Marketing · Activaciones</span>
+</section>
+
+<!-- 3 · ANILLO WEBGL -->
+<section class="ring" id="trabajo" aria-label="Trabajo">
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <h2>Trabajo <em class="serif">reciente</em></h2>
+  <div class="hud"><div class="ttl" id="ttl"></div><div class="meta"><b id="idx">01</b> / 07<br><span id="cat">Foto</span></div></div>
+</section>
+
+<!-- 4 · SERVICIOS -->
+<section class="svc" id="servicios" aria-label="Servicios">
+  <p class="k">Lo que hacemos</p>
+  <ul id="svl">
+    <li data-i="0" data-cur="Video"><span class="t">Video</span><span class="d">Reels, campañas y piezas de marca. Dirección, rodaje y postproducción en casa.</span></li>
+    <li data-i="1" data-cur="Foto"><span class="t">Fotografía</span><span class="d">Retrato, producto, eventos y editorial con una sola mirada.</span></li>
+    <li data-i="2" data-cur="Redes"><span class="t">Marketing</span><span class="d">Estrategia, redes y sitios conectados a lo que producimos.</span></li>
+    <li data-i="3" data-cur="Vivo"><span class="t">Activaciones</span><span class="d">Experiencias en evento que generan contenido y datos.</span></li>
+  </ul>
+</section>
+<div class="float" id="float" aria-hidden="true">
+  <img src="/images/web/svc-video.jpg" alt=""><img src="/images/web/svc-fotografia.jpg" alt=""><img src="/images/web/svc-marketing.jpg" alt=""><img src="/images/web/svc-btl.jpg" alt="">
+</div>
+
+<!-- 5 · CIERRE -->
+<section class="end" id="contacto" aria-label="Contacto">
+  <div class="marq" id="marq" aria-hidden="true"><span>Hablemos</span><span class="serif">de tu marca</span><span>Hablemos</span><span class="serif">de tu marca</span></div>
+  <div class="cta"><a class="mag" id="mag" href="https://wa.me/525574582059" target="_blank" rel="noopener" data-cur="Hola">Escríbenos<br>por WhatsApp</a></div>
+  <div class="foot"><span>No'j Studio · CDMX</span><span>@nojstudiomx</span></div>
+</section>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script type="module">
+import * as THREE from './vendor/three-0.160.0.module.min.js';
+gsap.registerPlugin(ScrollTrigger);
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
+const $ = (s) => document.querySelector(s);
+
+// ---------- scroll suave ----------
+let lenis = null;
+if (!calm && window.Lenis) {
+  lenis = new Lenis({ lerp: 0.085 });
+  lenis.on('scroll', ScrollTrigger.update);
+  gsap.ticker.add((t) => lenis.raf(t * 1000));
+  gsap.ticker.lagSmoothing(0);
+  lenis.stop();
+}
+document.querySelectorAll('a[href^="#"]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); const t = $(a.getAttribute('href')); lenis ? lenis.scrollTo(t) : t.scrollIntoView(); }));
+
+// ---------- cursor ----------
+const cur = $('#cur'), curt = $('#curt');
+const mouse = { x: innerWidth / 2, y: innerHeight / 2 };
+if (fine) {
+  const qx = gsap.quickTo(cur, 'x', { duration: 0.35, ease: 'power3' }), qy = gsap.quickTo(cur, 'y', { duration: 0.35, ease: 'power3' });
+  addEventListener('pointermove', (e) => { mouse.x = e.clientX; mouse.y = e.clientY; qx(e.clientX); qy(e.clientY); });
+  document.querySelectorAll('[data-cur]').forEach((el) => {
+    el.addEventListener('pointerenter', () => { curt.textContent = el.dataset.cur; cur.classList.add('big'); });
+    el.addEventListener('pointerleave', () => cur.classList.remove('big'));
+  });
+}
+
+// ---------- intro ----------
+const intro = gsap.timeline({ onComplete: () => { document.body.classList.remove('loading'); lenis && lenis.start(); ScrollTrigger.refresh(); } });
+const cnt = { v: 0 };
+intro.to(cnt, { v: 100, duration: 1.6, ease: 'power2.inOut', onUpdate: () => { $('#num').textContent = String(Math.round(cnt.v)).padStart(2, '0'); $('#lbar').style.width = cnt.v + '%'; } })
+  .to('#loader', { yPercent: -100, duration: 0.9, ease: 'power4.inOut' }, '+=0.15')
+  .from('#word', { attr: { y: 640 }, duration: 1.2, ease: 'power4.out' }, '-=0.45')
+  .from('#tag span', { opacity: 0, y: 12, stagger: 0.1, duration: 0.6 }, '-=0.6');
+
+// ---------- 1 · zoom a través de las letras ----------
+// Encuadre de las letras: en vertical se acerca para que NO'J llene el ancho del celular.
+const cutSvg = $('#cut');
+function fitCut() { const ar = innerWidth / innerHeight; if (ar < 1.4) { const w = 1180, hh = w / ar; cutSvg.setAttribute('viewBox', `${800 - w / 2} ${450 - hh / 2} ${w} ${hh}`); } else cutSvg.setAttribute('viewBox', '0 0 1600 900'); }
+// El zoom entra por el trazo izquierdo de la O, así la pantalla se llena de video y no de negro.
+function originCut() { const pt = cutSvg.createSVGPoint(); pt.x = 662; pt.y = 450; const m = cutSvg.getScreenCTM(); if (!m) return; const s = pt.matrixTransform(m), r = cutSvg.getBoundingClientRect(); gsap.set(cutSvg, { transformOrigin: `${s.x - r.left}px ${s.y - r.top}px` }); }
+fitCut(); originCut(); addEventListener('resize', () => { fitCut(); originCut(); });
+// Clip del reel sin los títulos en negro del inicio.
+const reel = $('#reel');
+reel.addEventListener('playing', () => reel.classList.add('on'));
+reel.play().catch(() => {});
+gsap.timeline({ scrollTrigger: { trigger: '#mask', start: 'top top', end: '+=220%', pin: true, scrub: true } })
+  .to('#cut', { scale: 34, ease: 'power2.in', duration: 1 }, 0)
+  .to('#cut', { opacity: 0, duration: 0.18 }, 0.82)
+  .to('#tag', { opacity: 0, duration: 0.2 }, 0)
+  .to('#shade', { opacity: 1, duration: 0.3 }, 0.9)
+  .to('#big', { opacity: 1, duration: 0.01 }, 0.95)
+  .to('#big .w i', { y: 0, stagger: 0.05, duration: 0.4, ease: 'power3.out' }, 0.95)
+  .to({}, { duration: 0.35 });
+
+// ---------- 2 · frase letra por letra ----------
+const say = $('#say');
+say.innerHTML = say.textContent.split(' ').map((w) => `<span style="display:inline-block;white-space:nowrap">${[...w].map((c) => `<span class="ch">${c}</span>`).join('')}</span>`).join(' ');
+gsap.to('#say .ch', { opacity: 1, stagger: 0.02, ease: 'none', scrollTrigger: { trigger: '.say', start: 'top 75%', end: 'center 45%', scrub: true } });
+gsap.fromTo('#say', { scale: 0.92 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: '.say', start: 'top bottom', end: 'center center', scrub: true } });
+
+// ---------- 3 · anillo de fotos en WebGL ----------
+const WORKS = [
+  ['port-retrato.jpg', 'Retrato', 'Foto'], ['port-ciclismo.jpg', 'Ciclismo', 'Deportes'], ['port-reloj.jpg', 'Producto', 'Still'],
+  ['port-boda.jpg', 'Bodas', 'Eventos'], ['port-natacion.jpg', 'Natación', 'Deportes'], ['port-fitness.jpg', 'Fitness', 'Campaña'], ['port-aranxa.jpg', 'Editorial', 'Foto'],
+];
+const cv = $('#gl');
+const renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 100);
+const ring = new THREE.Group(); scene.add(ring);
+const N = WORKS.length, R = 4.6, step = (Math.PI * 2) / N;
+const VERT = `
+  uniform float uVel; uniform float uTime; varying vec2 vUv; varying float vDepth;
+  void main(){
+    vUv = uv; vec3 p = position;
+    // las fotos se doblan con la velocidad del scroll
+    p.z += sin(uv.x * 3.14159) * uVel * 0.35 + sin(uv.y * 3.14159) * abs(uVel) * 0.12;
+    vec4 mv = modelViewMatrix * vec4(p, 1.0); vDepth = -mv.z;
+    gl_Position = projectionMatrix * mv;
+  }`;
+const FRAG = `
+  uniform sampler2D uTex; uniform vec2 uScale; uniform float uVel; uniform float uDim; varying vec2 vUv; varying float vDepth;
+  void main(){
+    vec2 uv = (vUv - 0.5) * uScale + 0.5;
+    float s = uVel * 0.02;  // separación RGB al moverse rápido
+    vec3 c = vec3(texture2D(uTex, uv + vec2(s, 0.0)).r, texture2D(uTex, uv).g, texture2D(uTex, uv - vec2(s, 0.0)).b);
+    float fog = smoothstep(7.5, 13.5, vDepth);
+    c = mix(c, vec3(0.039), fog * 0.85 + uDim);
+    gl_FragColor = vec4(c, 1.0);
+    #include <colorspace_fragment>
+  }`;
+const loader = new THREE.TextureLoader(), mats = [];
+const PW = 2.3, PH = PW * 1.25;
+WORKS.forEach(([src], i) => {
+  const mat = new THREE.ShaderMaterial({ vertexShader: VERT, fragmentShader: FRAG, side: THREE.DoubleSide,
+    uniforms: { uTex: { value: null }, uScale: { value: new THREE.Vector2(1, 1) }, uVel: { value: 0 }, uTime: { value: 0 }, uDim: { value: 0 } } });
+  loader.load('/images/web/' + src, (t) => {
+    t.colorSpace = THREE.SRGBColorSpace; t.minFilter = THREE.LinearFilter;
+    const ia = t.image.width / t.image.height, pa = PW / PH;   // recorte tipo "cover"
+    mat.uniforms.uScale.value.set(ia > pa ? pa / ia : 1, ia > pa ? 1 : ia / pa);
+    mat.uniforms.uTex.value = t;
+  });
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(PW, PH, 32, 32), mat);
+  const a = i * step; m.position.set(Math.sin(a) * R, 0, Math.cos(a) * R); m.rotation.y = a;
+  ring.add(m); mats.push(mat);
+});
+function sizeGL() {
+  const w = cv.clientWidth, h = cv.clientHeight; renderer.setSize(w, h, false);
+  camera.aspect = w / h; camera.position.set(0, 0, R + (w < 700 ? 9.5 : 7.2)); camera.lookAt(0, 0, 0); camera.updateProjectionMatrix();
+}
+addEventListener('resize', sizeGL); sizeGL();
+const G = { rot: 0, vel: 0, tilt: 0 };
+let active = -1;
+const ttl = $('#ttl'), idx = $('#idx'), cat = $('#cat');
+function setActive(i) {
+  if (i === active) return; active = i;
+  const sp = document.createElement('span'); sp.textContent = WORKS[i][1];
+  [...ttl.children].forEach((o) => gsap.to(o, { yPercent: -110, duration: 0.45, ease: 'power3.out', onComplete: () => o.remove() }));
+  ttl.appendChild(sp);
+  gsap.fromTo(sp, { yPercent: 110 }, { yPercent: 0, duration: 0.45, ease: 'power3.out' });
+  idx.textContent = String(i + 1).padStart(2, '0'); cat.textContent = WORKS[i][2];
+}
+setActive(0);
+ScrollTrigger.create({ trigger: '#trabajo', start: 'top top', end: '+=360%', pin: true, scrub: 0.8,
+  onUpdate: (s) => { G.rot = -s.progress * step * (N - 1); } });
+gsap.ticker.add((t) => {
+  const r = cv.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;  // solo dibuja si se ve
+  const v = gsap.utils.clamp(-3, 3, (lenis ? lenis.velocity : 0) / 18);
+  G.vel += (v - G.vel) * 0.1;
+  ring.rotation.y += (G.rot - ring.rotation.y) * 0.12;
+  setActive(gsap.utils.clamp(0, N - 1, Math.round(-ring.rotation.y / step)));
+  const tx = fine ? (mouse.y / innerHeight - 0.5) * 0.12 : 0, ty = fine ? (mouse.x / innerWidth - 0.5) * 0.18 : 0;
+  ring.rotation.x += (tx - ring.rotation.x) * 0.06; ring.position.x += (ty - ring.position.x) * 0.06;
+  mats.forEach((m) => { m.uniforms.uVel.value = G.vel; m.uniforms.uTime.value = t; });
+  renderer.render(scene, camera);
+});
+renderer.render(scene, camera);
+
+// ---------- 4 · servicios ----------
+const items = [...document.querySelectorAll('#svl li')], fl = $('#float'), imgs = [...fl.querySelectorAll('img')];
+items.forEach((li, i) => {
+  gsap.from(li.querySelector('.t'), { xPercent: i % 2 ? 18 : -18, ease: 'none', scrollTrigger: { trigger: li, start: 'top bottom', end: 'top 55%', scrub: true } });
+  ScrollTrigger.create({ trigger: li, start: 'top 60%', end: 'bottom 40%', onToggle: (s) => li.classList.toggle('on', s.isActive) });
+});
+if (fine) {
+  const fx = gsap.quickTo(fl, 'x', { duration: 0.6, ease: 'power3' }), fy = gsap.quickTo(fl, 'y', { duration: 0.6, ease: 'power3' });
+  addEventListener('pointermove', (e) => { fx(e.clientX); fy(e.clientY); });
+  items.forEach((li) => {
+    li.addEventListener('pointerenter', () => { imgs.forEach((im, j) => im.classList.toggle('on', j === +li.dataset.i)); gsap.to(fl, { opacity: 1, scale: 1, rotate: (Math.random() - 0.5) * 8, duration: 0.4, ease: 'power3.out' }); });
+    li.addEventListener('pointerleave', () => gsap.to(fl, { opacity: 0, scale: 0.8, duration: 0.3 }));
+  });
+}
+
+// ---------- 5 · cierre ----------
+gsap.fromTo('#marq', { xPercent: 0 }, { xPercent: -38, ease: 'none', scrollTrigger: { trigger: '.end', start: 'top bottom', end: 'bottom top', scrub: true } });
+const mag = $('#mag');
+if (fine) {
+  mag.addEventListener('pointermove', (e) => { const r = mag.getBoundingClientRect(); gsap.to(mag, { x: (e.clientX - r.left - r.width / 2) * 0.35, y: (e.clientY - r.top - r.height / 2) * 0.35, duration: 0.4, ease: 'power3' }); });
+  mag.addEventListener('pointerleave', () => gsap.to(mag, { x: 0, y: 0, duration: 0.7, ease: 'elastic.out(1,0.4)' }));
+}
+gsap.from(mag, { scale: 0, rotate: -40, ease: 'back.out(1.6)', duration: 1, scrollTrigger: { trigger: '.end', start: 'top 55%' } });
+</script>
+</body>
+</html>
