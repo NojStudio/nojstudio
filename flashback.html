@@ -158,6 +158,7 @@ ol.next li::before{content:counter(n,decimal-leading-zero);font:650 26px/1 var(-
 @media(max-width:700px){.g2,.qgrid{grid-template-columns:minmax(0,1fr)}.sala{grid-template-columns:minmax(0,1fr)}dl.gl{grid-template-columns:minmax(0,1fr)}dl.gl dt{border:0;padding-bottom:0}}
 @media(max-width:600px){.g4,.datos,.flow{grid-template-columns:minmax(0,1fr)}.meta{text-align:left}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--ln)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mu);text-align:left}}
 @media(min-width:601px){.stack td:first-child{white-space:nowrap}}
+.btn{display:inline-block;background:var(--accent);color:#fff!important;text-decoration:none!important;padding:10px 16px;border-radius:999px;font-weight:600;font-size:14px;margin-right:8px}.btn:hover{opacity:.9}
 </style>
 </head>
 <body>
@@ -429,6 +430,7 @@ ol.next li::before{content:counter(n,decimal-leading-zero);font:650 26px/1 var(-
     <h2>Cuánto cuesta <span class="serif">cada</span> evento</h2>
     <p class="lead">Montar, operar y desmontar, nivel por nivel. Este costo es el que decide desde qué tamaño de evento vale la pena y en cuáles conviene una sede fija.</p>
     <div class="scroll" style="margin-top:14px"><table class="tight" id="costTable"></table></div>
+    <p style="margin-top:10px"><a href="https://claude.ai/artifact/Lwo88UJVCjYUxnpnwo5uR6#sheet-sht_9fvqvz3bs2.0" target="_blank" rel="noopener">Ver la hoja de costos con todas las partidas y fórmulas</a> <span class="small mute">(se abre con acceso compartido por No'j)</span></p>
     <p class="small" style="margin-top:10px">Supuestos a validar con lo que paga No'j hoy: operador $1,800 por jornada, cuadrilla de montaje $1,200 por jornada, comidas y viáticos $350 por persona. Desgaste = inversión promedio ÷ 40 eventos de vida útil. En el inmersivo se suman $40 mil de renta de LED adicional.</p>
   </div></div>
 
@@ -498,15 +500,30 @@ ol.next li::before{content:counter(n,decimal-leading-zero);font:650 26px/1 var(-
     <p class="lead" style="color:var(--ink-2)">Con merch, cada evento depende de cuántos compran. Con un patrocinador, la experiencia ya está pagada antes de abrir puertas y toda la venta de merch queda para Flashback. Y entre más grande e impresionante sea la experiencia, más gente pasa, más fotos se comparten y más le vale a una marca estar ahí.</p>
     <div class="grid g3" style="margin-top:20px">
       <div><div class="num">15,000</div><p class="small" style="margin:8px 0 0">personas fotografiadas en un partido con el túnel, cada una con la marca en su foto</p></div>
-      <div><div class="num">$9</div><p class="small" style="margin:8px 0 0">por persona fotografiada cubre el túnel completo: operación y equipo pagado en 10 eventos</p></div>
+      <div><div class="num">$8</div><p class="small" style="margin:8px 0 0">por persona fotografiada cubre el túnel completo: operación y equipo pagado en 10 eventos</p></div>
       <div><div class="num">100 %</div><p class="small" style="margin:8px 0 0">de la venta de merch, menos la cuota, queda para producir y ganar cuando la experiencia ya está pagada</p></div>
     </div>
   </div></div>
   <div class="band"><div class="wrap">
     <h2>Cuánto tendría que poner un patrocinador</h2>
-    <p>Lo que cubre la experiencia completa en cada evento: la operación más una décima parte del equipo, para que se pague en 10 eventos. Con eso no dependemos del merch.</p>
-    <div class="scroll"><table class="stack"><thead><tr><th>Nivel</th><th class="n">Personas fotografiadas</th><th class="n">Costo de la experiencia</th><th class="n">Equipo pagado en 10 eventos</th><th class="n">Patrocinio por evento</th><th class="n">Por persona fotografiada</th></tr></thead><tbody id="sponRows"></tbody></table></div>
-    <p class="small" style="margin-top:10px">Equipo pagado en 10 eventos = inversión promedio ÷ 10. Patrocinio por evento = costo de la experiencia + equipo. Son montos para cubrir costos; lo que se cobre a la marca por encima es utilidad y se define con referencias del mercado.</p>
+    <p>Lo que cubre la experiencia completa en cada evento, sin depender del merch. Se suman dos cosas: lo que cuesta operar ese evento y una parte del equipo, para que la inversión quede pagada en 10 eventos.</p>
+    <div class="grid g2" style="margin-top:14px">
+      <div><h3>Operación por evento</h3><p class="small" style="margin:0">Solo lo que se gasta cada vez que se monta: personal y cuadrilla, transporte, gráficos del evento (telas y vinil de esa fecha), comidas, seguro, permisos y energía, software y nube, rentas del día y 10 % de imprevistos. No lleva hardware.</p></div>
+      <div><h3>Inversión (el hardware)</h3><p class="small" style="margin:0">Lo que se compra o fabrica una vez y se reutiliza: cámaras, sensores, luces, caja de control, pantallas, estructura y el desarrollo del software. Se toma el promedio entre la inversión mínima y la máxima, y se reparte en 10 eventos.</p></div>
+    </div>
+    <div class="scroll" style="margin-top:14px"><table class="stack"><thead><tr><th>Nivel</th><th class="n">Inversión promedio</th><th class="n">Personas fotografiadas</th><th class="n">Operación por evento</th><th class="n">Equipo por evento (÷ 10)</th><th class="n">Patrocinio por evento</th><th class="n">Por persona fotografiada</th></tr></thead><tbody id="sponRows"></tbody></table></div>
+    <h3 style="margin-top:22px">Ejemplo: el Túnel reactivo, paso a paso</h3>
+    <div class="scroll"><table class="tight"><tbody>
+      <tr><td><b>1. Personas fotografiadas</b></td><td>Lo menor entre la mitad de los asistentes (40,000 ÷ 2 = 20,000) y lo que el túnel alcanza a fotografiar (3 h × 5,000 por hora = 15,000)</td><td class="n"><b>15,000</b></td></tr>
+      <tr><td><b>2. Operación por evento</b></td><td>Personal $15,000 + transporte $8,000 + gráficos $15,000 + comidas $2,450 + seguro, permisos y energía $8,000 + software $3,000 = $51,450, más 10 % de imprevistos</td><td class="n"><b>$56,595</b></td></tr>
+      <tr><td><b>3. Inversión promedio</b></td><td>Entre $502,000 y $817,000</td><td class="n"><b>$659,500</b></td></tr>
+      <tr><td><b>4. Equipo por evento</b></td><td>$659,500 ÷ 10 eventos</td><td class="n"><b>$65,950</b></td></tr>
+      <tr><td><b>5. Patrocinio por evento</b></td><td>$56,595 + $65,950</td><td class="n"><b>$122,545</b></td></tr>
+      <tr><td><b>6. Por persona fotografiada</b></td><td>$122,545 ÷ 15,000</td><td class="n"><b>$8.17</b></td></tr>
+      <tr><td><b>7. Desde el evento 11</b></td><td>El equipo ya está pagado: cubrir el evento cuesta solo la operación. Si la marca sigue pagando lo mismo, la diferencia es utilidad</td><td class="n"><b>$56,595</b></td></tr>
+    </tbody></table></div>
+    <p class="small" style="margin-top:10px">Son montos para cubrir costos; lo que se cobre a la marca por encima es utilidad y se define con las referencias del mercado de abajo. El costo por evento de la pestaña Números incluye un renglón de desgaste (inversión ÷ 40 eventos); aquí no se usa, porque el equipo se cobra completo en la columna de equipo.</p>
+    <p style="margin-top:14px"><a class="btn" href="https://claude.ai/artifact/Lwo88UJVCjYUxnpnwo5uR6#sheet-sht_9fvqvz3bs2.0" target="_blank" rel="noopener">Ver la hoja de costos completa</a> <span class="small mute">Partidas, costo por evento, eventos y fases, con fórmulas. Se abre con acceso compartido por No'j.</span></p>
   </div></div>
   <div class="band"><div class="wrap">
     <h2>Cuánto pagan hoy las marcas: <span class="serif">benchmark</span></h2>
@@ -525,7 +542,7 @@ ol.next li::before{content:counter(n,decimal-leading-zero);font:650 26px/1 var(-
     <h2>Dónde cae Flashback</h2>
     <p>Lo que tendría que poner una marca por evento para cubrir cada nivel (operación más equipo pagado en 10 eventos), contra lo que hoy se paga en el mercado por algo comparable.</p>
     <div class="scroll"><table class="stack"><thead><tr><th>Nivel</th><th class="n">Patrocinio que necesita Flashback</th><th class="n">En dólares</th><th>Mercado comparable</th><th>Lectura</th></tr></thead><tbody id="fitRows"></tbody></table></div>
-    <p class="note" style="margin-top:14px">El túnel necesita unos US$7,600 por evento para pagarse solo: menos de lo que cuesta la activación más chica en un estadio (desde US$10 mil por evento o serie). Y a diferencia de un stand, le entrega a la marca miles de fotos con su logo y los contactos de quien escanea. Ese es el argumento de venta.</p>
+    <p class="note" style="margin-top:14px">El túnel necesita unos US$6,600 por evento para pagarse solo: menos de lo que cuesta la activación más chica en un estadio (desde US$10 mil por evento o serie). Y a diferencia de un stand, le entrega a la marca miles de fotos con su logo y los contactos de quien escanea. Ese es el argumento de venta.</p>
   </div></div>
 
   <div class="band"><div class="wrap">
@@ -957,12 +974,12 @@ $('idx').innerHTML=IDX.map(g=>`<div><h3>${g[0]}</h3><ul>${g[1].map(x=>`<li>${x}<
 
 const cls=v=>v<0?' class="n neg"':' class="n"';
 const TK=218,CU=.15;
-LV.forEach(l=>{l.venta=l.ped*TK;l.cuota=l.venta*CU;l.queda=l.venta-l.cuota-l.costo;l.peso=l.costo/l.venta;l.spon=l.costo+l.avg/10;});
+LV.forEach(l=>{l.venta=l.ped*TK;l.cuota=l.venta*CU;l.queda=l.venta-l.cuota-l.costo;l.peso=l.costo/l.venta;l.des=l.avg/40;l.op=l.costo-l.des*1.1;l.eq=l.avg/10;l.spon=l.op+l.eq;});
 $('calcRows').innerHTML=LV.map(l=>`<tr><td data-l="Nivel"><b>${l.n}</b></td><td data-l="Evento de referencia" class="n">${nf(l.asis)}</td><td data-l="Fotografiados" class="n">${nf(l.fot)}</td><td data-l="Pedidos" class="n">${nf(l.ped)}</td><td data-l="Venta" class="n">${mx(l.venta)}</td><td data-l="Cuota al recinto" class="n">${mx(l.cuota)}</td><td data-l="Costo de la experiencia" class="n">${mx(l.costo)}</td><td data-l="La experiencia pesa" class="n"><b>${Math.round(l.peso*100)} %</b></td><td data-l="Queda para 3Dream"${cls(l.queda)}>${mx(l.queda)}</td></tr>`).join('');
 const minA=(l,m)=>{const per=TK*(m-CU);const max=l.h*l.cap*l.sc*.2*per;if(max<l.costo)return 'No alcanza';return nf(Math.ceil(l.costo/(.5*l.sc*.2*per)/100)*100);};
 $('sizeRows').innerHTML=LV.map(l=>`<tr><td data-l="Nivel"><b>${l.n}</b></td><td data-l="Costo de la experiencia" class="n">${mx(l.costo)}</td><td data-l="Margen 30 %" class="n">${minA(l,.3)}</td><td data-l="Margen 40 %" class="n">${minA(l,.4)}</td><td data-l="Margen 50 %" class="n">${minA(l,.5)}</td></tr>`).join('');
 $('buyRows').innerHTML=LV.map(l=>`<tr><td data-l="Nivel"><b>${l.n}</b></td><td data-l="Inversión de compra" class="n">${l.inv}</td><td data-l="Renta por evento" class="n">${mx(l.renta)}</td><td data-l="Comprar después de" class="n">${l.conv} eventos</td></tr>`).join('');
-$('sponRows').innerHTML=LV.map(l=>`<tr><td data-l="Nivel"><b>${l.n}</b></td><td data-l="Personas fotografiadas" class="n">${nf(l.fot)}</td><td data-l="Costo de la experiencia" class="n">${mx(l.costo)}</td><td data-l="Equipo en 10 eventos" class="n">${mx(l.avg/10)}</td><td data-l="Patrocinio por evento" class="n"><b>${mx(l.spon)}</b></td><td data-l="Por persona" class="n">$${(l.spon/l.fot).toFixed(2)}</td></tr>`).join('');
+$('sponRows').innerHTML=LV.map(l=>`<tr><td data-l="Nivel"><b>${l.n}</b></td><td data-l="Inversión promedio" class="n">${mx(l.avg)}</td><td data-l="Personas fotografiadas" class="n">${nf(l.fot)}</td><td data-l="Operación por evento" class="n">${mx(l.op)}</td><td data-l="Equipo por evento (÷ 10)" class="n">${mx(l.eq)}</td><td data-l="Patrocinio por evento" class="n"><b>${mx(l.spon)}</b></td><td data-l="Por persona" class="n">$${(l.spon/l.fot).toFixed(2)}</td></tr>`).join('');
 
 const FX=18.6;const mxu=n=>'US$'+Math.round(n).toLocaleString('es-MX');
 const BENCH=[
@@ -975,7 +992,7 @@ const BENCH=[
  ['Activación mediana','Varias estaciones, varios días, captura de datos','US$150,000–300,000','$2.8–5.6 M','Temporada completa con un club','<a href="https://actionflipbooks.pages.dev/blog/brand-activation-cost-guide/" target="_blank" rel="noopener">Action Flipbooks</a>'],
  ['Patrocinio de recinto','Naming rights o patrocinio presentador, por año','US$500,000–20 M+','$9.3–372 M','Socio presentador de Flashback en un estadio','<a href="https://www.adquick.com/stadium-advertising" target="_blank" rel="noopener">AdQuick</a>']];
 $('benchRows').innerHTML=BENCH.map(r=>`<tr><td data-l="Escalón"><b>${r[0]}</b></td><td data-l="Qué es">${r[1]}</td><td data-l="Mercado" class="n">${r[2]}</td><td data-l="En pesos" class="n">${r[3]}</td><td data-l="Se compara con" class="mute">${r[4]}</td><td data-l="Fuente" class="small">${r[5]}</td></tr>`).join('');
-const FIT=[['Cabina local, $3k–12.5k','En el rango de una cabina 360.'],['Cabina local, $3k–12.5k','Un poco arriba de una cabina; se justifica con el QR y los datos.'],['Booth corporativo, $28k–93k','En la parte baja de un booth corporativo.'],['Activación en estadio, desde $186k','Abajo del mínimo de una activación en estadio.'],['Activación en estadio, desde $186k','Justo en la parte baja del rango.'],['Activación en estadio, $186k–3.7 M','Dentro del rango; para marcas grandes.']];
+const FIT=[['Cabina local, $3k–12.5k','En el rango de una cabina 360.'],['Cabina local, $3k–12.5k','Un poco arriba de una cabina; se justifica con el QR y los datos.'],['Booth corporativo, $28k–93k','En la parte baja de un booth corporativo.'],['Activación en estadio, desde $186k','Abajo del mínimo de una activación en estadio.'],['Activación en estadio, desde $186k','Apenas abajo del mínimo de una activación en estadio.'],['Activación en estadio, $186k–3.7 M','Dentro del rango; para marcas grandes.']];
 $('fitRows').innerHTML=LV.map((l,i)=>`<tr><td data-l="Nivel"><b>${l.n}</b></td><td data-l="Necesita" class="n"><b>${mx(l.spon)}</b></td><td data-l="En dólares" class="n">${mxu(l.spon/FX)}</td><td data-l="Mercado" class="mute">${FIT[i][0]}</td><td data-l="Lectura">${FIT[i][1]}</td></tr>`).join('');
 
 
