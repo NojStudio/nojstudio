@@ -1,0 +1,13 @@
+BEGIN:VCARD
+VERSION:3.0
+N:Rodríguez;Luis;;;
+FN:Luis Rodríguez
+ORG:No'j Studio
+TITLE:Dirección de video y tecnología
+EMAIL;TYPE=WORK,INTERNET:luis@nojstudio.mx
+TEL;TYPE=WORK,VOICE,CELL:+525574582059
+URL:https://nojstudio.mx
+X-SOCIALPROFILE;TYPE=instagram:https://instagram.com/nojstudiomx
+ADR;TYPE=WORK:;;Ciudad de México;;;;México
+NOTE:Agencia y productora de foto, video, dron y eventos en CDMX.
+END:VCARD
